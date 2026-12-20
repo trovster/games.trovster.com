@@ -424,6 +424,48 @@ svg {
         box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.6);
     }
 
+    /* The screenshot scales up into the popover and back down; display and overlay keep it showing until it has. */
+    &,
+    &::backdrop,
+    > img {
+        transition:
+            opacity 0.3s var(--game-ease),
+            scale 0.3s var(--game-ease),
+            display 0.3s allow-discrete,
+            overlay 0.3s allow-discrete;
+    }
+
+    &,
+    &::backdrop {
+        opacity: 0;
+    }
+
+    > img {
+        scale: 0.5;
+    }
+
+    &:popover-open {
+        &,
+        &::backdrop {
+            opacity: 1;
+        }
+
+        > img {
+            scale: 1;
+        }
+
+        @starting-style {
+            &,
+            &::backdrop {
+                opacity: 0;
+            }
+
+            > img {
+                scale: 0.5;
+            }
+        }
+    }
+
     .project__screenshot-pagination > button {
         position: absolute;
         inset-block-start: 50%;
@@ -452,6 +494,20 @@ svg {
     [data-project-screenshot="next"] {
         inset-inline-start: calc(100% + 1.5rem);
     }
+}
+
+/* Swapping screenshots is instant; the animation is for opening and closing. */
+:root[data-screenshot-swap] .game__lightbox {
+    &,
+    &::backdrop,
+    > img {
+        transition: none;
+    }
+}
+
+/* Popover backdrops let clicks through (the browser forces pointer-events: none on them), which would open the screenshot underneath. */
+body:has(:popover-open) :is(a, button):not(:popover-open *) {
+    pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

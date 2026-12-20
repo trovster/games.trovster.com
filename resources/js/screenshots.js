@@ -53,9 +53,12 @@ buttons.forEach(button => {
     // Focus is restored to this trigger when the popover closes. Moving it first stops the page scrolling mid-swap.
     document.querySelector(`.project__screenshot-trigger[popovertarget="${target.id}"]`)?.focus({ preventScroll: true })
 
+    // fitArrows measures the layout, which applies the swap before the transitions come back.
+    document.documentElement.dataset.screenshotSwap = ''
     current.hidePopover()
     target.showPopover()
     fitArrows(target)
+    delete document.documentElement.dataset.screenshotSwap
     target.querySelector(`[data-project-screenshot="${button.dataset.projectScreenshot}"]`)?.focus()
   })
 })
