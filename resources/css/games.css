@@ -378,7 +378,7 @@ svg {
     aspect-ratio: 16 / 9;
     overflow: hidden;
     padding: 0;
-    border: 0;
+    border: 0.25rem solid var(--game-accent);
     background: none;
     cursor: zoom-in;
     outline-offset: 0.25rem;
@@ -420,6 +420,7 @@ svg {
     > img {
         inline-size: 100%;
         block-size: auto;
+        border: 0.25rem solid var(--game-accent);
         box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.6);
     }
 
