@@ -1,0 +1,462 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Each game page and card sets these from the game's own colours (Game::style). */
+:root {
+    --game-background: #f2f2e8;
+    --game-text: #222;
+    --game-accent: #222;
+    --game-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    color-scheme: light dark;
+
+    @media (prefers-color-scheme: dark) {
+        --game-background: #1a1a1a;
+        --game-text: #eee;
+        --game-accent: #eee;
+    }
+}
+
+body {
+    position: relative;
+    margin: 0;
+    background-color: var(--game-background);
+    color: var(--game-text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-inline-size: 100%;
+}
+
+a {
+    color: var(--game-accent);
+}
+
+h1,
+h2 {
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+svg {
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+}
+
+/* Header: "TM Games", sitting over the hero on a game page. */
+.games-header {
+    display: flex;
+    inline-size: 100%;
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    a[rel~="external"] {
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.35em;
+
+        &:is(:hover, :focus-visible) {
+            text-decoration-line: underline;
+        }
+    }
+
+    body:has(.game__hero) & {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline: 0;
+        z-index: 1;
+        text-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+    }
+}
+
+.games-header__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    > span:first-child {
+        display: grid;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        place-items: center;
+        border: 2px solid currentColor;
+        letter-spacing: 0;
+        transition: rotate 0.2s var(--game-ease);
+    }
+
+    small {
+        display: block;
+        font-size: 0.625rem;
+        opacity: 0.75;
+    }
+
+    &:is(:hover, :focus-visible) > span:first-child {
+        rotate: -4deg;
+    }
+}
+
+/* Index: featured game cards. */
+.games {
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding: 1.5rem 1.5rem 5rem;
+
+    h1 {
+        margin: 0;
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        text-wrap: balance;
+    }
+}
+
+.games__summary {
+    margin: 0.5rem 0 3rem;
+    max-width: 65ch;
+
+    strong {
+        text-wrap: nowrap;
+    }
+}
+
+.games__grid {
+    display: grid;
+    gap: 3rem 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+
+/* The card zooms, while the artwork zooms within its frame and the logo lifts on its own. */
+.game-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    aspect-ratio: 2 / 1;
+    padding: 1.5rem;
+    filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 0.35));
+    outline-offset: 0.75rem;
+    transition: scale 0.3s var(--game-ease);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: var(--game-background);
+        transition: background-color 0.3s var(--game-ease);
+    }
+
+    &:is(:hover, :focus-visible) {
+        z-index: 1;
+        scale: 1.05;
+
+        &::before {
+            background-color: var(--game-accent);
+        }
+
+        .game-card__artwork img {
+            scale: 1.1;
+        }
+
+        .game-card__logo {
+            scale: 1.12;
+            translate: 0 -0.5rem;
+        }
+    }
+}
+
+.game-card__artwork {
+    position: absolute;
+    inset: 0.5rem;
+    overflow: hidden;
+
+    img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        transition: scale 0.5s var(--game-ease);
+    }
+}
+
+.game-card__logo {
+    position: relative;
+    inline-size: 60%;
+    filter: drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 0.5));
+    transition: scale 0.25s var(--game-ease), translate 0.25s var(--game-ease);
+}
+
+/* Detail: hero, information, then screenshots. */
+.game__hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    block-size: clamp(24rem, 50vw, 90vh); /* 2:1 across the full width, within sensible limits */
+    overflow: hidden;
+    padding: 6rem 1.5rem 3rem;
+
+    /* Darken the top for the header, and fade the bottom into the page. */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+            to bottom,
+            rgb(0 0 0 / 0.55),
+            transparent 30%,
+            transparent 60%,
+            var(--game-background)
+        );
+    }
+}
+
+.game__artwork {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+
+.game__logo {
+    position: relative;
+    z-index: 1;
+    inline-size: min(40rem, 75%);
+    margin: 0;
+
+    img {
+        inline-size: 100%;
+        filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 0.5));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .game__artwork {
+        animation: game-artwork 1.5s var(--game-ease) both;
+    }
+
+    .game__logo {
+        animation: game-logo 0.8s 0.3s var(--game-ease) both;
+    }
+}
+
+@keyframes game-artwork {
+    from {
+        scale: 1.1;
+    }
+}
+
+@keyframes game-logo {
+    from {
+        opacity: 0;
+        scale: 0.9;
+        translate: 0 1.5rem;
+    }
+}
+
+.game__information,
+.game__screenshots {
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.game__information {
+    display: grid;
+    gap: 2rem 4rem;
+    font-size: 1.125rem;
+
+    @media (min-width: 48rem) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+
+.game__content > :first-child {
+    margin-block-start: 0;
+}
+
+.game__summary {
+    color: var(--game-accent);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.game__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.game__button,
+.game__code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.game__button {
+    padding: 1rem 1.75rem;
+    border-radius: 0.25rem;
+    background-color: var(--game-accent);
+    color: var(--game-background);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: scale 0.2s var(--game-ease);
+
+    &:is(:hover, :focus-visible) {
+        scale: 1.05;
+    }
+}
+
+.game__code {
+    margin-block-start: 1rem;
+
+    &:is(:hover, :focus-visible) {
+        text-decoration: underline;
+    }
+}
+
+.game__screenshots {
+    padding-block-start: 0;
+
+    h2 {
+        font-size: 1.75rem;
+    }
+}
+
+/* Screenshots keep their 16:9 shape; the first spans two columns and two rows. */
+.game__gallery {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (min-width: 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        > :first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+
+            .game__thumbnail {
+                aspect-ratio: auto;
+                block-size: 100%;
+            }
+        }
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    figcaption {
+        margin-block-start: 0.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+.game__thumbnail {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    outline-offset: 0.25rem;
+
+    img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        transition: scale 0.4s var(--game-ease);
+    }
+
+    &:is(:hover, :focus-visible) img {
+        scale: 1.05;
+    }
+}
+
+/* Wide enough to leave room for the arrows beside it; js/projects/screenshots.js hides them when they don't fit. */
+.game__lightbox {
+    position: fixed;
+    inset: 0;
+    inline-size: min(calc(100vw - 2rem), calc((100vh - 2rem) * 16 / 9));
+    max-inline-size: none;
+    block-size: fit-content;
+    max-block-size: none;
+    overflow: visible;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    @media (min-width: 48rem) {
+        inline-size: min(calc(100vw - 12rem), calc((100vh - 4rem) * 16 / 9), 96rem);
+    }
+
+    &::backdrop {
+        background-color: rgb(0 0 0 / 0.85);
+    }
+
+    > img {
+        inline-size: 100%;
+        block-size: auto;
+        box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.6);
+    }
+
+    .project__screenshot-pagination > button {
+        position: absolute;
+        inset-block-start: 50%;
+        display: grid;
+        place-items: center;
+        inline-size: 3rem;
+        block-size: 3rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background-color: var(--game-accent);
+        color: var(--game-background);
+        cursor: pointer;
+        translate: 0 -50%;
+
+        svg {
+            inline-size: 1.5rem;
+            block-size: 1.5rem;
+        }
+    }
+
+    [data-project-screenshot="previous"] {
+        inset-inline-end: calc(100% + 1.5rem);
+    }
+
+    [data-project-screenshot="next"] {
+        inset-inline-start: calc(100% + 1.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}

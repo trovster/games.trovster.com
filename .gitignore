@@ -1,0 +1,13 @@
+/build_local/
+/build_production/
+/build_testing/
+/cache/
+/node_modules/
+/source/assets/build/
+/vendor/
+/.phpunit.cache/
+/.idea/
+/.vscode/
+.DS_Store
+npm-debug.log
+hot

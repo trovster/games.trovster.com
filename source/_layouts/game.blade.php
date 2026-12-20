@@ -1,0 +1,103 @@
+@php($screenshots = $page->screenshotList())
+<x-layout
+    :$page
+    :title="$page->metaTitle()"
+    :description="$page->metaDescription()"
+    :image="$page->image ? $page->baseUrl . $page->image : null"
+    :style="$page->style()">
+
+    <article class="game">
+        <header class="game__hero">
+            <img src="{{ $page->artwork }}" alt="" class="game__artwork" />
+            <h1 class="game__logo">
+                <img src="{{ $page->logo }}" alt="{{ $page->title }}" />
+            </h1>
+        </header>
+
+        <div class="game__information">
+            <div class="game__content">
+                @if (trim((string) $page->summary) !== '')
+                <p class="game__summary">{{ trim($page->summary) }}</p>
+                @endif
+
+                @yield('content')
+
+                @if ($page->repository)
+                <a href="{{ $page->repository }}" rel="external" class="game__code">
+                    <x-icon name="github" />
+                    View the code
+                </a>
+                @endif
+            </div>
+
+            <aside class="game__actions">
+                @if ($page->url)
+                <a href="{{ $page->url }}" rel="external" class="game__button">
+                    <x-icon name="play-square" />
+                    Play the Game
+                </a>
+                @endif
+            </aside>
+        </div>
+
+        @if ($screenshots !== [])
+        {{-- The project__screenshot-* classes and data-project-screenshot are the hooks for screenshots.js. --}}
+        <section class="game__screenshots" aria-labelledby="game-screenshots">
+            <h2 id="game-screenshots">Screenshots</h2>
+
+            <div class="game__gallery">
+                @foreach ($screenshots as $screenshot)
+                @php($screenshotId = "game-screenshot-{$loop->iteration}")
+                <figure>
+                    <button
+                        type="button"
+                        class="game__thumbnail project__screenshot-trigger"
+                        aria-haspopup="dialog"
+                        aria-controls="{{ $screenshotId }}"
+                        popovertarget="{{ $screenshotId }}">
+                        <img src="{{ $screenshot['image'] }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
+                    </button>
+
+                    @if ($screenshot['caption'] !== '')
+                    <figcaption>{{ $screenshot['caption'] }}</figcaption>
+                    @endif
+
+                    <dialog
+                        id="{{ $screenshotId }}"
+                        popover="auto"
+                        class="game__lightbox project__screenshot-popover"
+                        aria-label="Screenshot {{ $loop->iteration }} of {{ $loop->count }}">
+                        <img src="{{ $screenshot['image'] }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
+
+                        @if ($loop->count > 1)
+                        <nav class="project__screenshot-pagination" aria-label="Screenshots" hidden>
+                            <button
+                                type="button"
+                                popovertarget="game-screenshot-{{ $loop->first ? $loop->count : $loop->index }}"
+                                popovertargetaction="show"
+                                data-project-screenshot="previous"
+                                aria-label="Previous screenshot">
+                                <x-icon name="arrow-left-02" />
+                            </button>
+                            <button
+                                type="button"
+                                popovertarget="game-screenshot-{{ $loop->last ? 1 : $loop->iteration + 1 }}"
+                                popovertargetaction="show"
+                                data-project-screenshot="next"
+                                aria-label="Next screenshot">
+                                <x-icon name="arrow-right-02" />
+                            </button>
+                        </nav>
+                        @endif
+                    </dialog>
+                </figure>
+                @endforeach
+            </div>
+        </section>
+
+        @push('scripts')
+            <script type="module" src="{{ vite('source/_assets/js/screenshots.js') }}"></script>
+        @endpush
+        @endif
+    </article>
+</x-layout>

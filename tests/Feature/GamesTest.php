@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature;
+
+use PHPUnit\Framework\Attributes\Test;
+
+final class GamesTest extends TestCase
+{
+    #[Test]
+    public function indexShowsTheGamesAsCardsInOrder(): void
+    {
+        $html = self::page('/');
+
+        preg_match_all('/<a href="https:\/\/games\.trovster\.com\/([a-z0-9-]+)" class="game-card"/', $html, $matches);
+
+        self::assertSame(['turbo-poly-rally', 'backcountry-run', 'crazy-cube-golf'], $matches[1]);
+        self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
+        self::assertStringContainsString('<small>AI-Built</small>', $html);
+        self::assertStringContainsString(
+            '<a href="https://games.trovster.com/turbo-poly-rally" class="game-card" style="--game-background: #3b2a6b; --game-text: #fbf3e4; --game-accent: #ff9a1f;">',
+            $html
+        );
+        self::assertStringContainsString(
+            '<img src="/img/games/turbo-poly-rally/logo.webp" alt="Turbo Poly Rally" class="game-card__logo" />',
+            $html
+        );
+        self::assertStringContainsString('<img src="/img/games/backcountry-run/artwork.webp" alt="" />', $html);
+        self::assertStringContainsString('<body id="games" style="">', $html);
+        self::assertStringContainsString('<title>AI-Built Games</title>', $html);
+        self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com" />', $html);
+        self::assertStringContainsString('<meta property="og:image" content="https://games.trovster.com/og-image.webp" />', $html);
+        self::assertStringContainsString('<meta property="og:image:width" content="1200" />', $html);
+        self::assertStringContainsString('<meta name="twitter:card" content="summary_large_image" />', $html);
+    }
+
+    #[Test]
+    public function ogImage(): void
+    {
+        $size = getimagesize(self::buildPath('og-image.webp'));
+
+        self::assertIsArray($size);
+        self::assertSame([1200, 630], [$size[0], $size[1]]);
+        self::assertSame('image/webp', $size['mime']);
+    }
+
+    #[Test]
+    public function showUsesTheGameColoursAndLinks(): void
+    {
+        $html = self::page('/backcountry-run');
+
+        self::assertStringContainsString('<title>“Backcountry Run” a game by Trevor Morris</title>', $html);
+        self::assertStringContainsString(
+            '<body id="games" style="--game-background: #192e2c; --game-text: #f5f0da; --game-accent: #ffb52e;">',
+            $html
+        );
+        self::assertStringContainsString(
+            '<meta property="og:image" content="https://games.trovster.com/img/games/backcountry-run/og-image.jpg" />',
+            $html
+        );
+        self::assertStringContainsString('<meta name="twitter:card" content="summary" />', $html);
+        self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/backcountry-run" />', $html);
+        self::assertStringContainsString('<img src="/img/games/backcountry-run/logo.webp" alt="Backcountry Run" />', $html);
+        self::assertStringContainsString('<p class="game__summary">An Open-World Driving Experience.</p>', $html);
+        self::assertStringContainsString('<meta name="description" content="An open-world buggy game:', $html);
+        self::assertStringContainsString('<a href="https://backcountry-run.games.trovster.com" rel="external" class="game__button">', $html);
+        self::assertStringContainsString('Play the Game', $html);
+        self::assertStringContainsString('<a href="https://github.com/trovster/backcountry-run" rel="external" class="game__code">', $html);
+        self::assertStringContainsString('View the code', $html);
+        self::assertStringContainsString('aria-label="Screenshot 1 of 6"', $html);
+        self::assertStringContainsString('<img src="/img/games/backcountry-run/screenshot-1.webp" alt="The Backcountry Run opening screen', $html);
+    }
+
+    #[Test]
+    public function screenshotsOpenInPopoversThatLoopRound(): void
+    {
+        $html = self::page('/turbo-poly-rally');
+
+        self::assertStringContainsString('popovertarget="game-screenshot-1"', $html);
+        self::assertStringContainsString('id="game-screenshot-6"', $html);
+        self::assertStringContainsString('popovertarget="game-screenshot-6"', $html);
+        self::assertStringContainsString('data-project-screenshot="previous"', $html);
+        self::assertStringContainsString('data-project-screenshot="next"', $html);
+        self::assertStringContainsString('<svg width="26" height="26" class="icon hugeicon"', $html);
+        self::assertSame(6, substr_count($html, 'class="game__lightbox project__screenshot-popover"'));
+        self::assertMatchesRegularExpression('/<script type="module" src="\/assets\/build\/assets\/screenshots-[^"]+\.js"><\/script>/', $html);
+    }
+
+    #[Test]
+    public function onlyTheGamesAreBuiltAsPages(): void
+    {
+        $directories = array_map(static fn (string $page): string => basename(dirname($page)), glob(self::buildPath('*/index.html')) ?: []);
+
+        self::assertSame(['backcountry-run', 'crazy-cube-golf', 'turbo-poly-rally'], $directories);
+    }
+}

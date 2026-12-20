@@ -1,0 +1,11 @@
+{
+    "exclude": [
+        "build_local",
+        "build_production",
+        "build_testing",
+        "cache",
+        "node_modules",
+        "source/assets/build",
+        "vendor"
+    ]
+}
