@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Support\GameStyle;
 use App\Support\Screenshots;
 use App\Support\Summary;
+use Illuminate\Support\Str;
 use TightenCo\Jigsaw\PageVariable;
 
 return [
@@ -35,6 +36,11 @@ return [
             'filter' => static fn (PageVariable $game): bool => $game->enabled === true,
 
             'style' => static fn (PageVariable $game): string => trim(GameStyle::fromColours($game->colours) . ' ' . GameStyle::logoScale($game->logoScale)),
+            /* The cards' artwork: the 600 and 1200 pixel copies beside the 2400 pixel `artwork.webp`, e.g. `artwork-600.webp`. */
+            'artworkSrcset' => static fn (PageVariable $game): string => collect([600, 1200])
+                ->map(static fn (int $width): string => url(Str::replaceLast('.', "-{$width}.", $game->artwork)) . " {$width}w")
+                ->push(url($game->artwork) . ' 2400w')
+                ->implode(', '),
             'screenshotList' => static fn (PageVariable $game): array => Screenshots::normalise($game->screenshots),
             'metaTitle' => static fn (PageVariable $game): string => "“{$game->title}” a game by {$game->author}",
             'metaDescription' => static fn (PageVariable $game): string => Summary::fromHtml($game->getContent()),

@@ -26,7 +26,10 @@ final class GamesTest extends TestCase
             '<img src="https://games.trovster.com/img/games/turbo-poly-rally/logo.webp" alt="Turbo Poly Rally" class="game-card__logo" />',
             $html
         );
-        self::assertStringContainsString('<img src="https://games.trovster.com/img/games/backcountry-run/artwork.webp" alt="" />', $html);
+        self::assertStringContainsString(
+            '<img src="https://games.trovster.com/img/games/backcountry-run/artwork.webp" srcset="https://games.trovster.com/img/games/backcountry-run/artwork-600.webp 600w, https://games.trovster.com/img/games/backcountry-run/artwork-1200.webp 1200w, https://games.trovster.com/img/games/backcountry-run/artwork.webp 2400w" sizes="(min-width: 57rem) 33rem, calc(100vw - 4rem)" alt="" />',
+            $html
+        );
         self::assertStringContainsString('<body id="games" style="">', $html);
         self::assertStringContainsString('<title>AI-Built Games</title>', $html);
         self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com" />', $html);
@@ -62,6 +65,10 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<meta name="twitter:card" content="summary" />', $html);
         self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/backcountry-run" />', $html);
         self::assertStringContainsString('<img src="https://games.trovster.com/img/games/backcountry-run/logo.webp" alt="Backcountry Run" />', $html);
+        self::assertStringContainsString(
+            'srcset="https://games.trovster.com/img/games/backcountry-run/artwork-600.webp 600w, https://games.trovster.com/img/games/backcountry-run/artwork-1200.webp 1200w, https://games.trovster.com/img/games/backcountry-run/artwork.webp 2400w" sizes="max(100vw, 48rem)" alt="" class="game__artwork" />',
+            $html
+        );
         self::assertStringContainsString('<p class="game__summary">An Open-World Driving Experience.</p>', $html);
         self::assertStringContainsString('<meta name="description" content="An open-world buggy game:', $html);
         self::assertStringContainsString('<a href="https://backcountry-run.games.trovster.com" rel="external" class="game__button">', $html);
@@ -85,6 +92,25 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<svg width="26" height="26" class="icon hugeicon"', $html);
         self::assertSame(6, substr_count($html, 'class="game__lightbox project__screenshot-popover"'));
         self::assertMatchesRegularExpression('/<script type="module" src="https:\/\/games\.trovster\.com\/assets\/build\/assets\/screenshots-[^"]+\.js"><\/script>/', $html);
+    }
+
+    /** Every width in a card's srcset is a built file of that width, so a game missing its smaller artwork fails here. */
+    #[Test]
+    public function cardArtworkComesInEachWidthOfItsSrcset(): void
+    {
+        preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
+
+        self::assertCount(4, $matches[1]);
+
+        foreach ($matches[1] as $srcset) {
+            foreach (explode(', ', $srcset) as $candidate) {
+                [$url, $width] = explode(' ', $candidate);
+                $size = getimagesize(self::buildPath((string) parse_url($url, PHP_URL_PATH)));
+
+                self::assertIsArray($size, $url);
+                self::assertSame((int) $width, $size[0], $url);
+            }
+        }
     }
 
     #[Test]

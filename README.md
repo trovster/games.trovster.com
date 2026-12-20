@@ -31,6 +31,8 @@ Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root
 
 Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page. `colours` takes hex values only. `logoScale` (default 1) draws a wide, single-line logo larger.
 
+The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
+
 The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php` from the first two games.
 
 ## Icons
