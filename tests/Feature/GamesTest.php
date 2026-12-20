@@ -23,10 +23,10 @@ final class GamesTest extends TestCase
             $html
         );
         self::assertStringContainsString(
-            '<img src="/img/games/turbo-poly-rally/logo.webp" alt="Turbo Poly Rally" class="game-card__logo" />',
+            '<img src="https://games.trovster.com/img/games/turbo-poly-rally/logo.webp" alt="Turbo Poly Rally" class="game-card__logo" />',
             $html
         );
-        self::assertStringContainsString('<img src="/img/games/backcountry-run/artwork.webp" alt="" />', $html);
+        self::assertStringContainsString('<img src="https://games.trovster.com/img/games/backcountry-run/artwork.webp" alt="" />', $html);
         self::assertStringContainsString('<body id="games" style="">', $html);
         self::assertStringContainsString('<title>AI-Built Games</title>', $html);
         self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com" />', $html);
@@ -61,7 +61,7 @@ final class GamesTest extends TestCase
         );
         self::assertStringContainsString('<meta name="twitter:card" content="summary" />', $html);
         self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/backcountry-run" />', $html);
-        self::assertStringContainsString('<img src="/img/games/backcountry-run/logo.webp" alt="Backcountry Run" />', $html);
+        self::assertStringContainsString('<img src="https://games.trovster.com/img/games/backcountry-run/logo.webp" alt="Backcountry Run" />', $html);
         self::assertStringContainsString('<p class="game__summary">An Open-World Driving Experience.</p>', $html);
         self::assertStringContainsString('<meta name="description" content="An open-world buggy game:', $html);
         self::assertStringContainsString('<a href="https://backcountry-run.games.trovster.com" rel="external" class="game__button">', $html);
@@ -69,7 +69,7 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<a href="https://github.com/trovster/backcountry-run" rel="external" class="game__code">', $html);
         self::assertStringContainsString('View the code', $html);
         self::assertStringContainsString('aria-label="Screenshot 1 of 6"', $html);
-        self::assertStringContainsString('<img src="/img/games/backcountry-run/screenshot-1.webp" alt="The Backcountry Run opening screen', $html);
+        self::assertStringContainsString('<img src="https://games.trovster.com/img/games/backcountry-run/screenshot-1.webp" alt="The Backcountry Run opening screen', $html);
     }
 
     #[Test]
@@ -84,7 +84,7 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('data-project-screenshot="next"', $html);
         self::assertStringContainsString('<svg width="26" height="26" class="icon hugeicon"', $html);
         self::assertSame(6, substr_count($html, 'class="game__lightbox project__screenshot-popover"'));
-        self::assertMatchesRegularExpression('/<script type="module" src="\/assets\/build\/assets\/screenshots-[^"]+\.js"><\/script>/', $html);
+        self::assertMatchesRegularExpression('/<script type="module" src="https:\/\/games\.trovster\.com\/assets\/build\/assets\/screenshots-[^"]+\.js"><\/script>/', $html);
     }
 
     #[Test]
@@ -93,5 +93,23 @@ final class GamesTest extends TestCase
         $directories = array_map(static fn (string $page): string => basename(dirname($page)), glob(self::buildPath('*/index.html')) ?: []);
 
         self::assertSame(['backcountry-run', 'crazy-cube-golf', 'turbo-poly-rally'], $directories);
+    }
+
+    /** GitHub Pages serves the site from a sub-folder until the custom domain is set, so nothing may point at the root. */
+    #[Test]
+    public function nothingLinksToTheRootSoTheSiteWorksInASubFolder(): void
+    {
+        $files = [
+            ...glob(self::buildPath('{,*/}index.html'), GLOB_BRACE) ?: [],
+            ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
+        ];
+
+        self::assertCount(5, $files);
+
+        foreach ($files as $file) {
+            self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
+        }
+
+        self::assertStringNotContainsString('": "/', (string) file_get_contents(self::buildPath('site.webmanifest')));
     }
 }

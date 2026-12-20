@@ -3,14 +3,14 @@
     :$page
     :title="$page->metaTitle()"
     :description="$page->metaDescription()"
-    :image="$page->image ? $page->baseUrl . $page->image : null"
+    :image="$page->image"
     :style="$page->style()">
 
     <article class="game">
         <header class="game__hero">
-            <img src="{{ $page->artwork }}" alt="" class="game__artwork" />
+            <img src="{{ url($page->artwork) }}" alt="" class="game__artwork" />
             <h1 class="game__logo">
-                <img src="{{ $page->logo }}" alt="{{ $page->title }}" />
+                <img src="{{ url($page->logo) }}" alt="{{ $page->title }}" />
             </h1>
         </header>
 
@@ -55,7 +55,7 @@
                         aria-haspopup="dialog"
                         aria-controls="{{ $screenshotId }}"
                         popovertarget="{{ $screenshotId }}">
-                        <img src="{{ $screenshot['image'] }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
+                        <img src="{{ url($screenshot['image']) }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
                     </button>
 
                     @if ($screenshot['caption'] !== '')
@@ -67,7 +67,7 @@
                         popover="auto"
                         class="game__lightbox project__screenshot-popover"
                         aria-label="Screenshot {{ $loop->iteration }} of {{ $loop->count }}">
-                        <img src="{{ $screenshot['image'] }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
+                        <img src="{{ url($screenshot['image']) }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
 
                         @if ($loop->count > 1)
                         <nav class="project__screenshot-pagination" aria-label="Screenshots" hidden>
@@ -96,7 +96,7 @@
         </section>
 
         @push('scripts')
-            <script type="module" src="{{ vite('source/_assets/js/screenshots.js') }}"></script>
+            <script type="module" src="{{ \App\Support\Asset::vite('resources/js/screenshots.js') }}"></script>
         @endpush
         @endif
     </article>

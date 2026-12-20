@@ -17,9 +17,9 @@
             @foreach ($games as $game)
             <a href="{{ rtrim($game->getUrl(), '/') }}" class="game-card" style="{{ $game->style() }}">
                 <span class="game-card__artwork">
-                    <img src="{{ $game->artwork }}" alt="" />
+                    <img src="{{ url($game->artwork) }}" alt="" />
                 </span>
-                <img src="{{ $game->logo }}" alt="{{ $game->title }}" class="game-card__logo" />
+                <img src="{{ url($game->logo) }}" alt="{{ $game->title }}" class="game-card__logo" />
             </a>
             @endforeach
         </div>

@@ -1,5 +1,3 @@
-@props(['page', 'title', 'description', 'image' => null, 'generated' => false])
-@php($url = rtrim($page->getUrl(), '/'))
 <link rel="author" href="{{ $page->mainUrl }}/humans.txt" type="text/plain" />
 <link rel="author" href="{{ $page->mainUrl }}/about" title="About information" />
 <link rel="author" href="{{ $page->mainUrl }}/about/cv" title="CV" />
@@ -20,7 +18,6 @@
 <meta property="og:url" content="{{ $url }}" />
 <meta property="og:site_name" content="{{ $page->siteName }}" />
 
-@if ($image)
 <meta property="og:image" content="{{ $image }}" />
 @if ($generated)
 <meta property="og:image:type" content="image/webp" />
@@ -28,7 +25,6 @@
 <meta property="og:image:height" content="630" />
 @endif
 <meta name="twitter:image" content="{{ $image }}" />
-@endif
 
 <meta name="twitter:card" content="{{ $generated ? 'summary_large_image' : 'summary' }}" />
 <meta name="twitter:site" content="{{ '@' . $page->handle }}" />

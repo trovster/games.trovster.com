@@ -3,7 +3,23 @@
 declare(strict_types=1);
 
 use App\Listeners\GenerateOgImage;
+use Illuminate\Support\Str;
+use Symfony\Component\Finder\Finder;
 use TightenCo\Jigsaw\Events\EventBus;
+use TightenCo\Jigsaw\View\BladeCompiler;
 
-/** @var EventBus $events */
+/**
+ * @var EventBus $events
+ * @var BladeCompiler $bladeCompiler
+ */
 $events->afterBuild(GenerateOgImage::class);
+
+/* Class-based components, named as Laravel names them: `src/View/Components/Projects/Card.php` is `<x-projects.card>`. */
+foreach (Finder::create()->files()->name('*.php')->in(__DIR__ . '/src/View/Components') as $file) {
+    $class = Str::of($file->getRelativePathname())->beforeLast('.php');
+
+    $bladeCompiler->component(
+        'App\\View\\Components\\' . $class->replace('/', '\\'),
+        $class->explode('/')->map(Str::kebab(...))->implode('.'),
+    );
+}

@@ -47,8 +47,8 @@ final class GenerateOgImage
         $source = $jigsaw->getSourcePath();
 
         $this->manager = ImageManager::usingDriver(Driver::class);
-        $this->font = "{$source}/_assets/fonts/Gilroy-Light.woff";
-        $this->fontBold = "{$source}/_assets/fonts/Gilroy-Black.woff";
+        $this->font = dirname(__DIR__, 2) . '/resources/fonts/Gilroy-Light.woff';
+        $this->fontBold = dirname(__DIR__, 2) . '/resources/fonts/Gilroy-Black.woff';
         $this->image = $this->manager->createImage(self::WIDTH, self::HEIGHT)->fill(self::PAPER);
 
         $this->addTitle();

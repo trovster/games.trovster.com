@@ -1,6 +1,3 @@
-@props(['page', 'title' => null, 'description' => null, 'image' => null, 'style' => ''])
-@php($title ??= $page->title)
-@php($description ??= $page->description)
 <!doctype html>
 <html lang="{{ $page->language }}">
     <head>
@@ -13,19 +10,19 @@
 
         <title>{{ $title }}</title>
 
-        <x-meta :$page :$title :$description :image="$image ?? $page->baseUrl . '/og-image.webp'" :generated="$image === null" />
+        <x-meta :$page :$title :$description :$image :$generated />
 
         <link rel="me" href="{{ $page->mastodon }}" />
 
         <x-favicon />
 
         @viteRefresh()
-        <link rel="stylesheet preload" href="{{ vite('source/_assets/css/games.css') }}" as="style" />
+        <link rel="stylesheet preload" href="{{ $stylesheet }}" as="style" />
     </head>
 
     <body id="games" style="{{ $style }}">
         <header class="games-header">
-            <a href="{{ $page->baseUrl ?: '/' }}" class="games-header__logo">
+            <a href="{{ url('/') }}" class="games-header__logo">
                 <span>TM</span>
                 <span>Games <small>AI-Built</small></span>
             </a>

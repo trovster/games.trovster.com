@@ -22,10 +22,14 @@ return [
     'mastodon' => 'https://mastodon.social/@trovster',
     'mainUrl' => 'https://www.trovster.com',
 
+    'build' => [
+        'views' => 'resources/views',
+    ],
+
     'collections' => [
         'games' => [
             'path' => '{-filename}',
-            'extends' => '_layouts.game',
+            'extends' => 'layouts.game',
             'sort' => 'order',
             'filter' => static fn (PageVariable $game): bool => $game->enabled === true,
 

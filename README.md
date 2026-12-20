@@ -18,6 +18,15 @@ npm run build   # Vite, then `jigsaw build production` into build_production/
 
 Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root build_local`, a PHP site). `.env` needs `APP_URL=https://games.trovster.test` so `npm run dev` serves assets over Flock's certificate. Without `npm run dev`, run `vendor/bin/jigsaw build` after `npm run build`.
 
+## Layout
+
+| Folder | Holds |
+| --- | --- |
+| `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
+| `resources/views/` | Blade layouts and component views. |
+| `resources/{css,js,fonts,icons}/` | Built by Vite, or read at build time. |
+| `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
+
 ## Content
 
 Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page. `colours` takes hex values only.
@@ -26,7 +35,7 @@ The home page's share image, `og-image.webp`, is drawn at build time by `src/Lis
 
 ## Icons
 
-Hugeicons is the only icon set and needs no prefix: `<x-icon name="arrow-left-02" />`. Only the icons in use are kept, in `source/_assets/icons/`. Copy new ones from trovster.com's `storage/app/hugeicons/`; a missing icon fails the build.
+Hugeicons is the only icon set and needs no prefix: `<x-icon name="arrow-left-02" />`. Only the icons in use are kept, in `resources/icons/`. Copy new ones from trovster.com's `storage/app/hugeicons/`; a missing icon fails the build.
 
 ## Checks
 
@@ -39,4 +48,6 @@ composer rector  # Rector, dry run
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`: the checks, then a deploy to GitHub Pages. In the repository settings, Pages uses "GitHub Actions" as the source and `games.trovster.com` as the custom domain.
+Pushing to `main` runs `.github/workflows/deploy.yml`: the checks, then a deploy to GitHub Pages. Enable Pages, with "GitHub Actions" as the source, before the first push: the workflow asks Pages for the site's URL and builds every link from it.
+
+Without a custom domain the site is served from a sub-folder, https://trovster.github.io/games.trovster.com/. Add `games.trovster.com` as the custom domain, point its DNS at GitHub, then re-run the workflow: links follow the new URL, and GitHub redirects the sub-folder to the domain. Locally, and for tests, the base URL comes from `config.php` and `config.testing.php`.

@@ -5,11 +5,13 @@ export default defineConfig({
   plugins: [
     jigsaw({
       input: [
-        'source/_assets/css/games.css',
-        'source/_assets/js/favicon.js',
-        'source/_assets/js/screenshots.js'
+        'resources/css/games.css',
+        'resources/js/favicon.js',
+        'resources/js/screenshots.js'
       ],
-      refresh: true
+      refresh: {
+        files: ['config*.php', 'bootstrap.php', 'source/**/*.{md,php}', 'resources/views/**', 'resources/icons/**', 'src/**']
+      }
     })
   ]
 })
