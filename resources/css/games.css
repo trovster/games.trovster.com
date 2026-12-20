@@ -137,12 +137,18 @@ svg {
 
 .games__grid {
     display: grid;
-    gap: 3rem 2rem;
+    gap: 1.5rem 2rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+
+    @media (min-width: 57rem) {
+        row-gap: 2rem;
+    }
 }
 
 /* The card zooms, while the artwork zooms within its frame and the logo lifts on its own. */
 .game-card {
+    --game-card-zoom: 1.02; /* single column: the card is wide, so a small zoom goes a long way */
+
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -152,6 +158,10 @@ svg {
     filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 0.35));
     outline-offset: 0.75rem;
     transition: scale 0.3s var(--game-ease);
+
+    @media (min-width: 57rem) {
+        --game-card-zoom: 1.05;
+    }
 
     &::before {
         content: "";
@@ -163,7 +173,7 @@ svg {
 
     &:is(:hover, :focus-visible) {
         z-index: 1;
-        scale: 1.05;
+        scale: var(--game-card-zoom);
 
         &::before {
             background-color: var(--game-accent);
