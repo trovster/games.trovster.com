@@ -1,14 +1,4 @@
-<link rel="author" href="{{ $page->mainUrl }}/humans.txt" type="text/plain" />
-<link rel="author" href="{{ $page->mainUrl }}/about" title="About information" />
-<link rel="author" href="{{ $page->mainUrl }}/about/cv" title="CV" />
-<link rel="author" href="{{ $page->mainUrl }}/profile.json" type="application/json" />
-<link rel="human-json" href="{{ $page->mainUrl }}/.well-known/human.json" type="application/json" />
-
 <link rel="canonical" href="{{ $url }}" />
-
-<link rel="search" type="application/opensearchdescription+xml" title="Search" href="{{ $page->mainUrl }}/opensearch.xml" />
-
-<link rel="webmention" href="{{ $page->mainUrl }}/webmention" />
 
 <meta name="description" content="{{ $description }}" />
 

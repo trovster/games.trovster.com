@@ -9,7 +9,8 @@ use TightenCo\Jigsaw\PageVariable;
 
 return [
     'production' => false,
-    'baseUrl' => '',
+    /* Locally, the site's own URL from `.env`, so share images and canonical links are full URLs as they are live. */
+    'baseUrl' => rtrim((string) getenv('APP_URL'), '/'),
     'language' => 'en',
 
     'title' => 'AI-Built Games',

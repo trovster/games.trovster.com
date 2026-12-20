@@ -16,7 +16,7 @@ npm run dev     # Vite with live reload; Jigsaw rebuilds build_local/
 npm run build   # Vite, then `jigsaw build production` into build_production/
 ```
 
-Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root build_local`, a PHP site). `.env` needs `APP_URL=https://games.trovster.test` so `npm run dev` serves assets over Flock's certificate. Without `npm run dev`, run `vendor/bin/jigsaw build` after `npm run build`.
+Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root build_local`, a PHP site). `.env` needs `APP_URL=https://games.trovster.test`: it is the local base URL, so share images and canonical links are full URLs, and `npm run dev` serves assets over Flock's certificate. Without `npm run dev`, run `vendor/bin/jigsaw build` after `npm run build`.
 
 ## Layout
 

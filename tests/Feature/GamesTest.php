@@ -112,4 +112,19 @@ final class GamesTest extends TestCase
 
         self::assertStringNotContainsString('": "/', (string) file_get_contents(self::buildPath('site.webmanifest')));
     }
+
+    /** The head describes this site alone: full share URLs, and nothing pointing back to trovster.com. */
+    #[Test]
+    public function headLinksOnlyToThisSiteWithFullShareUrls(): void
+    {
+        foreach (['/', '/backcountry-run'] as $path) {
+            $head = (string) strstr(self::page($path), '</head>', true);
+
+            self::assertStringNotContainsString('www.trovster.com', $head, $path);
+            self::assertStringNotContainsString('webmention', $head, $path);
+            self::assertMatchesRegularExpression('/<meta property="og:url" content="https:\\/\\/games\\.trovster\\.com[^"]*" \\/>/', $head, $path);
+            self::assertMatchesRegularExpression('/<meta property="og:image" content="https:\\/\\/games\\.trovster\\.com\\/[^"]+" \\/>/', $head, $path);
+            self::assertMatchesRegularExpression('/<meta name="twitter:image" content="https:\\/\\/games\\.trovster\\.com\\/[^"]+" \\/>/', $head, $path);
+        }
+    }
 }
