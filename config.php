@@ -34,7 +34,7 @@ return [
             'sort' => 'order',
             'filter' => static fn (PageVariable $game): bool => $game->enabled === true,
 
-            'style' => static fn (PageVariable $game): string => GameStyle::fromColours($game->colours),
+            'style' => static fn (PageVariable $game): string => trim(GameStyle::fromColours($game->colours) . ' ' . GameStyle::logoScale($game->logoScale)),
             'screenshotList' => static fn (PageVariable $game): array => Screenshots::normalise($game->screenshots),
             'metaTitle' => static fn (PageVariable $game): string => "“{$game->title}” a game by {$game->author}",
             'metaDescription' => static fn (PageVariable $game): string => Summary::fromHtml($game->getContent()),

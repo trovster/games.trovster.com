@@ -17,4 +17,10 @@ final class GameStyle
             ->map(static fn (string $colour, string $name): string => "--game-{$name}: {$colour};")
             ->implode(' ');
     }
+
+    /** How much larger the logo is drawn than the usual width, e.g. `--game-logo-scale: 1.4;`: for a wide, single-line logo. */
+    public static function logoScale(mixed $scale): string
+    {
+        return is_numeric($scale) && $scale > 0 ? '--game-logo-scale: ' . (float) $scale . ';' : '';
+    }
 }

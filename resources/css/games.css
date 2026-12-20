@@ -205,7 +205,7 @@ svg {
 
 .game-card__logo {
     position: relative;
-    inline-size: 60%;
+    inline-size: min(60% * var(--game-logo-scale, 1), 100%);
     filter: drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 0.5));
     transition: scale 0.25s var(--game-ease), translate 0.25s var(--game-ease);
 }
@@ -246,7 +246,7 @@ svg {
 .game__logo {
     position: relative;
     z-index: 1;
-    inline-size: min(40rem, 75%);
+    inline-size: min(40rem * var(--game-logo-scale, 1), 75% * var(--game-logo-scale, 1), 100%);
     margin: 0;
 
     img {

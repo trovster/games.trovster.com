@@ -25,6 +25,16 @@ final class SupportTest extends TestCase
     }
 
     #[Test]
+    public function logoScaleIsAPositiveNumber(): void
+    {
+        self::assertSame('--game-logo-scale: 1.4;', GameStyle::logoScale(1.4));
+        self::assertSame('--game-logo-scale: 2;', GameStyle::logoScale('2'));
+        self::assertSame('', GameStyle::logoScale(null));
+        self::assertSame('', GameStyle::logoScale(0));
+        self::assertSame('', GameStyle::logoScale('1; color: red'));
+    }
+
+    #[Test]
     public function screenshotsNeedAnImageAndCanBeSwitchedOff(): void
     {
         self::assertSame([
