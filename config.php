@@ -15,7 +15,7 @@ return [
     'language' => 'en',
 
     'title' => 'AI-Built Games',
-    'description' => 'AI-Built Games, playable in the browser.',
+    'description' => 'Small, fun games – playable in the browser.',
 
     'author' => 'Trevor Morris',
     'siteName' => 'Trevor Morris',

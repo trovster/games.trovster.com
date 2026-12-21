@@ -1,7 +1,7 @@
 {
     "name": "AI-Built Games",
-    "short_name": "Games",
-    "description": "AI-Built Games, playable in the browser.",
+    "short_name": "AI-Built Games",
+    "description": "Small, fun games – playable in the browser.",
     "start_url": "./",
     "scope": "./",
     "display": "minimal-ui",
