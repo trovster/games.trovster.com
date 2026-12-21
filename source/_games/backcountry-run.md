@@ -13,23 +13,27 @@ colours:
     accent: "#ffb52e"
 screenshots:
     - image: /img/games/backcountry-run/screenshot-1.webp
-      alt: "The Backcountry Run opening screen, with the orange buggy on a road through Willow Valley."
+      alt: "The Backcountry Run opening screen, with Free roam and Race beside the orange buggy, under a snow-capped peak."
     - image: /img/games/backcountry-run/screenshot-2.webp
-      alt: "The buggy at 71 mph on the road into Foxrock Tunnel."
+      alt: "Race setup: a 1.04 km dirt circuit with a New track option, 2, 3 or 5 laps, and Easy, Medium or Hard opponents."
     - image: /img/games/backcountry-run/screenshot-3.webp
-      alt: "The buggy on the grass beside a fenced road, among pine and autumn trees."
+      alt: "Six buggies on the grid under the start gantry, with the countdown at 2."
     - image: /img/games/backcountry-run/screenshot-4.webp
-      alt: "The buggy heading towards a dirt jump, with a snow-capped mountain beyond."
+      alt: "Racing five rivals into a bend marked with chevrons, in fifth place on lap 1 of 2."
     - image: /img/games/backcountry-run/screenshot-5.webp
-      alt: "The buggy crossing open grassland towards autumn trees and mountains."
+      alt: "Free roam: the buggy at 55 mph on the road into Foxrock Tunnel."
     - image: /img/games/backcountry-run/screenshot-6.webp
-      alt: "The buggy on the grass by the misty lake, with mountains on the horizon."
+      alt: "The buggy splashing through the river ford on the Lakeside Trail."
 enabled: true
 order: 2
 ---
 An open-world buggy game: four kilometres of hills, rivers and backroads in
-Willow Valley, with no menus and no finish line.
+Willow Valley. Explore it at your own pace, or race five rivals round a dirt
+circuit that is new every time.
 
-Press *Start your engine*, the camera sweeps round to the chase view, and the
-valley is yours. On phones and tablets there are on-screen pads, plus optional
-tilt steering, and once it has loaded it runs offline.
+- **Free roam:** no finish line. Take the road through Foxrock Tunnel, launch off the dirt jumps and splash through the ford on the Lakeside Trail.
+- **Race:** preview the circuit's shape and length, or ask for a new track, then pick 2, 3 or 5 laps and Easy, Medium or Hard rivals. The finish shows your place, time and best lap.
+- **On course:** follow the red and white edges, the bend signs and the minimap. Leave the course and a reset puts you back where you left it.
+
+On phones and tablets there are on-screen pads, plus optional tilt steering, and
+once it has loaded it runs offline.
