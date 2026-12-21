@@ -25,6 +25,12 @@ screenshots:
       alt: "Dash leaping a stream in the autumn woodland at dusk, under two apples."
     - image: /img/games/foxtrot/screenshot-6.webp
       alt: "Dash running towards an icy stream by the river on a snowy winter night, under two apples."
+    - image: /img/games/foxtrot/screenshot-7.webp
+      alt: "Meet Dash: the Dash, Run and Leap cards, with Dash sitting, running and leaping a fence under five apples."
+    - image: /img/games/foxtrot/screenshot-8.webp
+      alt: "Meet Dash artwork: Dash leaping towards a fence in a spring meadow, above two badgers asleep in their sett."
+    - image: /img/games/foxtrot/screenshot-9.webp
+      alt: "Meet Dash animation: a sprite sheet of Dash's running frames, twelve poses in four rows."
 enabled: true
 order: 4
 ---
