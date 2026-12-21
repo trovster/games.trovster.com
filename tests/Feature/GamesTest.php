@@ -15,7 +15,7 @@ final class GamesTest extends TestCase
 
         preg_match_all('/<a href="https:\/\/games\.trovster\.com\/([a-z0-9-]+)" class="game-card"/', $html, $matches);
 
-        self::assertSame(['turbo-poly-rally', 'backcountry-run', 'crazy-cube-golf', 'foxtrot'], $matches[1]);
+        self::assertSame(['turbo-poly-rally', 'backcountry-run', 'crazy-cube-golf', 'foxtrot', 'peak-alpine-rush'], $matches[1]);
         self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
         self::assertStringContainsString('<small>AI-Built</small>', $html);
         self::assertStringContainsString(
@@ -100,7 +100,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(4, $matches[1]);
+        self::assertCount(5, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -118,7 +118,7 @@ final class GamesTest extends TestCase
     {
         $directories = array_map(static fn (string $page): string => basename(dirname($page)), glob(self::buildPath('*/index.html')) ?: []);
 
-        self::assertSame(['backcountry-run', 'crazy-cube-golf', 'foxtrot', 'turbo-poly-rally'], $directories);
+        self::assertSame(['backcountry-run', 'crazy-cube-golf', 'foxtrot', 'peak-alpine-rush', 'turbo-poly-rally'], $directories);
     }
 
     /** GitHub Pages serves the site from a sub-folder until the custom domain is set, so nothing may point at the root. */
@@ -130,7 +130,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(6, $files);
+        self::assertCount(7, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
