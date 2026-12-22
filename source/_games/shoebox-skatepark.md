@@ -7,6 +7,7 @@ url: https://shoebox-skatepark.games.trovster.com
 repository: https://github.com/trovster/shoebox-skatepark
 logo: /img/games/shoebox-skatepark/logo.webp
 logoScale: 0.75
+logoPosition: left
 artwork: /img/games/shoebox-skatepark/artwork.webp
 image: /img/games/shoebox-skatepark/og-image.jpg
 colours:
