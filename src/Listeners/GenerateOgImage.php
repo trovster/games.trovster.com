@@ -7,7 +7,6 @@ namespace App\Listeners;
 use Intervention\Image\Alignment;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Format;
-use Intervention\Image\Geometry\Factories\CircleFactory;
 use Intervention\Image\Geometry\Factories\RectangleFactory;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Interfaces\ImageInterface;
@@ -23,9 +22,6 @@ final class GenerateOgImage
     private const int HEIGHT = 630;
     private const string INK = '#222222';
     private const string PAPER = '#f2f2e8';
-    private const string BUTTON = '#f4b84e';
-    private const int BUTTON_RADIUS = 8;
-
     private const string DOMAIN = 'games.trovster.com';
 
     private ImageManagerInterface $manager;
@@ -73,32 +69,16 @@ final class GenerateOgImage
         $this->text('the browser.', 64, 300, 66);
         $this->text('No adverts. No popups. Works offline.', 64, 388, 25);
 
-        $this->button('JOIN THE FUN', 64, 450, 240, 65);
+        $this->button('JOIN THE FUN', 64, 450, 216, 65);
     }
 
-    /** A rounded button: two crossed rectangles with a circle in each corner, the label centred on it. */
+    /** A button like the home page's chosen filter: solid ink, square corners, the label spaced out and centred on it. */
     private function button(string $label, int $x, int $y, int $width, int $height): void
     {
-        $radius = self::BUTTON_RADIUS;
-
-        $this->rectangle($x + $radius, $y, $width - 2 * $radius, $height, self::BUTTON);
-        $this->rectangle($x, $y + $radius, $width, $height - 2 * $radius, self::BUTTON);
-
-        $corners = [
-            [$x + $radius, $y + $radius],
-            [$x + $width - $radius - 1, $y + $radius],
-            [$x + $radius, $y + $height - $radius - 1],
-            [$x + $width - $radius - 1, $y + $height - $radius - 1],
-        ];
-
-        foreach ($corners as [$cornerX, $cornerY]) {
-            $this->image->drawCircle(static function (CircleFactory $circle) use ($cornerX, $cornerY, $radius): void {
-                $circle->at($cornerX, $cornerY)->radius($radius)->background(self::BUTTON);
-            });
-        }
+        $this->rectangle($x, $y, $width, $height, self::INK);
 
         // The font cannot track letters, so each is measured and drawn apart from the last.
-        $size = 26;
+        $size = 22;
         $tracking = 3;
         $letters = mb_str_split($label);
         $font = (new Font($this->fontBold))->setSize($size);
@@ -114,7 +94,7 @@ final class GenerateOgImage
                 function (FontFactory $font) use ($size): void {
                     $font->filename($this->fontBold);
                     $font->size($size);
-                    $font->color(self::INK);
+                    $font->color(self::PAPER);
                     $font->align(Alignment::LEFT, Alignment::CENTER);
                 }
             );
