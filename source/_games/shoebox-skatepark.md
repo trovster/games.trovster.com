@@ -1,7 +1,7 @@
 ---
 title: Shoebox Skatepark
 tagline: "The tiniest place to land your biggest tricks."
-category: Sports
+categories: [Sports, Arcade]
 summary: "A Miniature Skateboarding Game."
 url: https://shoebox-skatepark.games.trovster.com
 repository: https://github.com/trovster/shoebox-skatepark

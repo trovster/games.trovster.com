@@ -1,7 +1,7 @@
 ---
 title: Hairpin Heroes
 tagline: "Pocket Racing – Tiny cars. Tight tracks. Turbo-charged."
-category: Driving
+categories: [Driving, Racing]
 summary: "A Pocket-Sized Racing Game."
 url: https://hairpin-heroes.games.trovster.com
 repository: https://github.com/trovster/hairpin-heroes

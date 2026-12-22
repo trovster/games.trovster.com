@@ -1,7 +1,7 @@
 ---
 title: Balloon Bonk!
 tagline: "The silliest way to beat gravity."
-category: Arcade
+categories: [Arcade]
 summary: "A Keep-It-Up Balloon Game."
 url: https://balloon-bonk.games.trovster.com
 repository: https://github.com/trovster/balloon-bonk

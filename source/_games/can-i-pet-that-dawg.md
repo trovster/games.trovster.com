@@ -1,7 +1,7 @@
 ---
 title: Can I Pet That Dawg?
 tagline: "Make the dog wag its tail."
-category: Relaxing
+categories: [Relaxing]
 summary: "A Relaxing Dog-Stroking Game."
 url: https://dawg.games.trovster.com
 repository: https://github.com/trovster/can-i-pet-that-dawg

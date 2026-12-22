@@ -32,7 +32,7 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
         self::assertStringContainsString('<small>AI-Built</small>', $html);
         self::assertStringContainsString(
-            '<a href="https://games.trovster.com/turbo-poly-rally" class="game-card" style="--game-background: #3b2a6b; --game-text: #fbf3e4; --game-accent: #ff9a1f;" data-category="Driving">',
+            '<a href="https://games.trovster.com/turbo-poly-rally" class="game-card" style="--game-background: #3b2a6b; --game-text: #fbf3e4; --game-accent: #ff9a1f;" data-categories="Driving,Racing,Arcade">',
             $html
         );
         self::assertStringContainsString(
@@ -51,18 +51,18 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<meta name="twitter:card" content="summary_large_image" />', $html);
     }
 
-    /** Every game has a category, so none disappears from all but "All". */
+    /** Every game has at least one category, so none disappears from all but "All". */
     #[Test]
     public function indexFiltersTheGamesByCategory(): void
     {
         $html = self::page('/');
 
-        preg_match_all('/class="game-card" [^>]*data-category="([^"]+)"/', $html, $games);
+        preg_match_all('/class="game-card" [^>]*data-categories="([^"]+)"/', $html, $games);
         preg_match_all('/<input type="radio" name="category" value="([^"]*)"/', $html, $filters);
 
         self::assertCount(substr_count($html, 'class="game-card"'), $games[1]);
-        self::assertSame(['', 'Driving', 'Sports', 'Arcade', 'Relaxing'], $filters[1]);
-        self::assertSame(array_values(array_unique($games[1])), array_slice($filters[1], 1));
+        self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle'], $filters[1]);
+        self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
     }
 
     #[Test]

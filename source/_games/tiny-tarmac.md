@@ -1,7 +1,7 @@
 ---
 title: Tiny Tarmac
 tagline: "A small town swerve – mind the lamppost."
-category: Driving
+categories: [Driving, Arcade]
 summary: "A Top-Down Delivery Driving Game."
 url: https://tiny-tarmac.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac

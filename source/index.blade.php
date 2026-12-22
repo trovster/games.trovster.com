@@ -14,7 +14,7 @@
         </div>
 
         <fieldset class="games__filter" aria-label="Type of game">
-            @foreach ($games->pluck('category')->filter()->unique()->prepend('All') as $category)
+            @foreach ($games->flatMap(fn ($game) => collect($game->categories))->unique()->prepend('All') as $category)
             {{-- autocomplete="off" stops a reload from restoring a choice that the cards no longer show. --}}
             <label>
                 <input type="radio" name="category" value="{{ $loop->first ? '' : $category }}" autocomplete="off" @checked($loop->first) />
@@ -25,7 +25,7 @@
 
         <div class="games__grid">
             @foreach ($games as $game)
-            <a href="{{ rtrim($game->getUrl(), '/') }}" class="game-card" style="{{ $game->style() }}" data-category="{{ $game->category }}">
+            <a href="{{ rtrim($game->getUrl(), '/') }}" class="game-card" style="{{ $game->style() }}" data-categories="{{ collect($game->categories)->implode(',') }}">
                 <span class="game-card__artwork">
                     <img src="{{ url($game->artwork) }}" srcset="{{ $game->artworkSrcset() }}" sizes="(min-width: 57rem) 33rem, calc(100vw - 4rem)" alt="" />
                 </span>

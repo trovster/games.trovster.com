@@ -9,7 +9,7 @@ cards.forEach((card, index) => {
 filter.addEventListener('change', event => {
   const category = event.target.value
   const update = () => cards.forEach(card => {
-    card.hidden = category !== '' && card.dataset.category !== category
+    card.hidden = category !== '' && !card.dataset.categories.split(',').includes(category)
   })
 
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {

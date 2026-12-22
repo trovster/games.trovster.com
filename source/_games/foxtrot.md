@@ -1,7 +1,7 @@
 ---
 title: Foxtrot
 tagline: "Meet Dash, run wild."
-category: Arcade
+categories: [Arcade, Relaxing]
 summary: "An Endless Side-Scrolling Runner."
 url: https://foxtrot.games.trovster.com
 repository: https://github.com/trovster/foxtrot

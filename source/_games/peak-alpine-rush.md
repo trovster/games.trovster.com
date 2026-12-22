@@ -1,7 +1,7 @@
 ---
 title: Peak Alpine Rush
 tagline: "One mountain. Endless runs. Unlimited tricks."
-category: Sports
+categories: [Sports, Arcade]
 summary: "A Downhill Freestyle Skiing Game."
 url: https://peak-alpine-rush.games.trovster.com
 repository: https://github.com/trovster/peak-alpine-rush

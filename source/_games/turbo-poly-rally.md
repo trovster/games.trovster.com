@@ -1,7 +1,7 @@
 ---
 title: Turbo Poly Rally
 tagline: "Low-poly, full throttle."
-category: Driving
+categories: [Driving, Racing, Arcade]
 summary: "An Arcade Racing Game."
 url: https://turbo-poly-rally.games.trovster.com
 repository: https://github.com/trovster/turbo-poly-rally

@@ -1,7 +1,7 @@
 ---
 title: Transporter
 tagline: "Get every car on board."
-category: Driving
+categories: [Driving, Puzzle]
 summary: "A Car-Loading Puzzle Game."
 url: https://transporter.games.trovster.com
 repository: https://github.com/trovster/transporter
