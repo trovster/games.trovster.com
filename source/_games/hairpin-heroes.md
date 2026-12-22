@@ -1,6 +1,7 @@
 ---
 title: Hairpin Heroes
 tagline: "Pocket Racing – Tiny cars. Tight tracks. Turbo-charged."
+category: Driving
 summary: "A Pocket-Sized Racing Game."
 url: https://hairpin-heroes.games.trovster.com
 repository: https://github.com/trovster/hairpin-heroes
@@ -23,7 +24,7 @@ screenshots:
     - image: /img/games/hairpin-heroes/screenshot-4.webp
       alt: "Choosing a Street race in Beginner mode: Flyover, 2 laps through the city, shown as a model."
     - image: /img/games/hairpin-heroes/screenshot-5.webp
-      alt: "Choosing a Rally race in Pro Driver mode: Forest Fork, 3 laps through the desert, with the next track still locked."
+      alt: "Choosing a Rally race in Pro Driver mode: Forest Fork, 3 laps through the desert with two water crossings, and the next track still locked."
     - image: /img/games/hairpin-heroes/screenshot-6.webp
       alt: "Choosing a Circuit race in Expert mode: Hairpin Prix, the last of the twelve tracks, for 3 laps."
     - image: /img/games/hairpin-heroes/screenshot-7.webp
@@ -36,10 +37,11 @@ enabled: true
 order: 6
 ---
 Tiny cars on tight tracks. Race five rivals round twelve hand-designed tracks,
-with bridges, crossroads, jumps, forks and a roundabout, then build your own.
+with bridges, crossroads, jumps, water, forks and a roundabout, then build your
+own.
 
-- **Race:** four tracks in each of three stages, Street, Rally and Circuit. Win a track to open the next.
-- **Drivers:** Beginner helps with the steering and brakes, Expert has faster rivals, and Pro Driver has less grip and no help.
+- **Race:** four tracks in each of three stages, Street, Rally and Circuit. Win a track to open the next, in the same mode and any easier one.
+- **Modes:** Beginner helps with the steering and brakes, Expert has faster rivals, and Pro Driver has less grip and no help.
 - **Time Trial:** race the ghost of your best lap.
 - **Track Builder:** make a track piece by piece, race it, and share it with a link.
 

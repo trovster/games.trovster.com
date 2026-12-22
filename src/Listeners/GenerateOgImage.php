@@ -16,21 +16,15 @@ use Intervention\Image\Typography\Font;
 use Intervention\Image\Typography\FontFactory;
 use TightenCo\Jigsaw\Jigsaw;
 
-/** The share image for the games site, written to `og-image.webp`: the headline beside the first two games' cards, as on the home page. */
+/** The share image for the games site, written to `og-image.webp`: the headline beside tiles for kinds of play. No game is shown, so adding one never dates it. */
 final class GenerateOgImage
 {
     private const int WIDTH = 1200;
     private const int HEIGHT = 630;
     private const string INK = '#222222';
     private const string PAPER = '#f2f2e8';
-    private const int CARD_WIDTH = 480;
-    private const int CARD_HEIGHT = 240;
-    private const int GAP = 24;
     private const string BUTTON = '#f4b84e';
     private const int BUTTON_RADIUS = 8;
-
-    /** The plate shows around the artwork, as on the home page. */
-    private const int PLATE = 8;
 
     private const string DOMAIN = 'games.trovster.com';
 
@@ -44,15 +38,13 @@ final class GenerateOgImage
 
     public function handle(Jigsaw $jigsaw): void
     {
-        $source = $jigsaw->getSourcePath();
-
         $this->manager = ImageManager::usingDriver(Driver::class);
         $this->font = dirname(__DIR__, 2) . '/resources/fonts/Gilroy-Light.woff';
         $this->fontBold = dirname(__DIR__, 2) . '/resources/fonts/Gilroy-Black.woff';
         $this->image = $this->manager->createImage(self::WIDTH, self::HEIGHT)->fill(self::PAPER);
 
         $this->addTitle();
-        $this->addCards($source, $jigsaw->getCollection('games')->take(2)->all());
+        $this->image->insert($this->manager->decode(dirname(__DIR__, 2) . '/resources/images/og-tiles.webp'), 500, 0);
         $this->text(self::DOMAIN, 64, 566, 23);
 
         file_put_contents(
@@ -76,49 +68,12 @@ final class GenerateOgImage
         $this->text('GAMES', 130, 54, 22, bold: true);
         $this->text('AI-BUILT', 130, 82, 16);
 
-        $this->text('Small games.', 64, 190, 56, bold: true);
-        $this->text('Playable in', 64, 260, 66);
-        $this->text('the browser.', 64, 330, 66);
+        $this->text('Small games.', 64, 160, 56, bold: true);
+        $this->text('Playable in', 64, 230, 66);
+        $this->text('the browser.', 64, 300, 66);
+        $this->text('No adverts. No popups. Works offline.', 64, 388, 25);
 
-        $this->button('JOIN THE FUN', 64, 420, 240, 65);
-    }
-
-    /**
-     * The first two games' cards, stacked on the right: artwork on a plate, the logo over it.
-     *
-     * @param  array<array-key, object>  $games
-     */
-    private function addCards(string $source, array $games): void
-    {
-        $x = self::WIDTH - 64 - self::CARD_WIDTH;
-        $y = intdiv(self::HEIGHT - (2 * self::CARD_HEIGHT + self::GAP), 2);
-
-        foreach ($games as $game) {
-            $this->card($source . $game->artwork, $source . $game->logo, $x, $y);
-
-            $y += self::CARD_HEIGHT + self::GAP;
-        }
-    }
-
-    private function card(string $artworkPath, string $logoPath, int $x, int $y): void
-    {
-        $artwork = $this->manager->decode($artworkPath)->cover(
-            self::CARD_WIDTH - 2 * self::PLATE,
-            self::CARD_HEIGHT - 2 * self::PLATE
-        );
-
-        $logo = $this->manager->decode($logoPath)->scaleDown(
-            intval(self::CARD_WIDTH * 0.6),
-            self::CARD_HEIGHT - 4 * self::PLATE
-        );
-
-        $this->rectangle($x, $y, self::CARD_WIDTH, self::CARD_HEIGHT, self::INK);
-        $this->image->insert($artwork, $x + self::PLATE, $y + self::PLATE);
-        $this->image->insert(
-            $logo,
-            $x + intdiv(self::CARD_WIDTH - $logo->width(), 2),
-            $y + intdiv(self::CARD_HEIGHT - $logo->height(), 2)
-        );
+        $this->button('JOIN THE FUN', 64, 450, 240, 65);
     }
 
     /** A rounded button: two crossed rectangles with a circle in each corner, the label centred on it. */

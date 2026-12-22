@@ -13,15 +13,29 @@
             </p>
         </div>
 
+        <fieldset class="games__filter" aria-label="Type of game">
+            @foreach ($games->pluck('category')->filter()->unique()->prepend('All') as $category)
+            {{-- autocomplete="off" stops a reload from restoring a choice that the cards no longer show. --}}
+            <label>
+                <input type="radio" name="category" value="{{ $loop->first ? '' : $category }}" autocomplete="off" @checked($loop->first) />
+                {{ $category }}
+            </label>
+            @endforeach
+        </fieldset>
+
         <div class="games__grid">
             @foreach ($games as $game)
-            <a href="{{ rtrim($game->getUrl(), '/') }}" class="game-card" style="{{ $game->style() }}">
+            <a href="{{ rtrim($game->getUrl(), '/') }}" class="game-card" style="{{ $game->style() }}" data-category="{{ $game->category }}">
                 <span class="game-card__artwork">
                     <img src="{{ url($game->artwork) }}" srcset="{{ $game->artworkSrcset() }}" sizes="(min-width: 57rem) 33rem, calc(100vw - 4rem)" alt="" />
                 </span>
-                <img src="{{ url($game->logo) }}" alt="{{ $game->title }}" @class(['game-card__logo', 'game-card__logo--top-left' => $game->logoPosition === 'top-left']) />
+                <img src="{{ url($game->logo) }}" alt="{{ $game->title }}" @class(['game-card__logo', "game-card__logo--{$game->logoPosition}" => $game->logoPosition]) />
             </a>
             @endforeach
         </div>
     </section>
+
+    @push('scripts')
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/filter.js') }}"></script>
+    @endpush
 </x-layout>

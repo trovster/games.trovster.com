@@ -23,14 +23,16 @@ final class GamesTest extends TestCase
             'peak-alpine-rush',
             'hairpin-heroes',
             'soar',
-            'shoebox-skatepark',
+            'transporter',
             'tiny-tarmac',
+            'shoebox-skatepark',
             'balloon-bonk',
+            'can-i-pet-that-dawg',
         ], $matches[1]);
         self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
         self::assertStringContainsString('<small>AI-Built</small>', $html);
         self::assertStringContainsString(
-            '<a href="https://games.trovster.com/turbo-poly-rally" class="game-card" style="--game-background: #3b2a6b; --game-text: #fbf3e4; --game-accent: #ff9a1f;">',
+            '<a href="https://games.trovster.com/turbo-poly-rally" class="game-card" style="--game-background: #3b2a6b; --game-text: #fbf3e4; --game-accent: #ff9a1f;" data-category="Driving">',
             $html
         );
         self::assertStringContainsString(
@@ -47,6 +49,20 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<meta property="og:image" content="https://games.trovster.com/og-image.webp" />', $html);
         self::assertStringContainsString('<meta property="og:image:width" content="1200" />', $html);
         self::assertStringContainsString('<meta name="twitter:card" content="summary_large_image" />', $html);
+    }
+
+    /** Every game has a category, so none disappears from all but "All". */
+    #[Test]
+    public function indexFiltersTheGamesByCategory(): void
+    {
+        $html = self::page('/');
+
+        preg_match_all('/class="game-card" [^>]*data-category="([^"]+)"/', $html, $games);
+        preg_match_all('/<input type="radio" name="category" value="([^"]*)"/', $html, $filters);
+
+        self::assertCount(substr_count($html, 'class="game-card"'), $games[1]);
+        self::assertSame(['', 'Driving', 'Sports', 'Arcade', 'Relaxing'], $filters[1]);
+        self::assertSame(array_values(array_unique($games[1])), array_slice($filters[1], 1));
     }
 
     #[Test]
@@ -111,7 +127,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(10, $matches[1]);
+        self::assertCount(12, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -132,6 +148,7 @@ final class GamesTest extends TestCase
         self::assertSame([
             'backcountry-run',
             'balloon-bonk',
+            'can-i-pet-that-dawg',
             'crazy-cube-golf',
             'foxtrot',
             'hairpin-heroes',
@@ -139,6 +156,7 @@ final class GamesTest extends TestCase
             'shoebox-skatepark',
             'soar',
             'tiny-tarmac',
+            'transporter',
             'turbo-poly-rally',
         ], $directories);
     }
@@ -152,7 +170,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(12, $files);
+        self::assertCount(14, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);

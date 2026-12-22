@@ -1,6 +1,7 @@
 ---
 title: Shoebox Skatepark
 tagline: "The tiniest place to land your biggest tricks."
+category: Sports
 summary: "A Miniature Skateboarding Game."
 url: https://shoebox-skatepark.games.trovster.com
 repository: https://github.com/trovster/shoebox-skatepark
@@ -25,8 +26,8 @@ screenshots:
       alt: "A 50-50 grind down the handrail in the Gift box."
     - image: /img/games/shoebox-skatepark/screenshot-6.webp
       alt: "The builder: a copy of the Gift box seen from above, over a palette of ramps, bowls and rails."
-enabled: false
-order: 8
+enabled: true
+order: 10
 ---
 A world of ramps and rails that fits under your bed. Skate three shoeboxes, or
 build your own tile by tile and share it with a link.

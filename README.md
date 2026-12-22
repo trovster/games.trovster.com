@@ -16,7 +16,7 @@ npm run dev     # Vite with live reload; Jigsaw rebuilds build_local/
 npm run build   # Vite, then `jigsaw build production` into build_production/
 ```
 
-Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root build_local`, a PHP site). `.env` needs `APP_URL=https://games.trovster.test`: it is the local base URL, so share images and canonical links are full URLs, and `npm run dev` serves assets over Flock's certificate. Without `npm run dev`, run `vendor/bin/jigsaw build` after `npm run build`.
+Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root build_local`, a PHP site). `.env` needs `APP_URL=https://games.trovster.test`: it is the local base URL, so share images and canonical links are full URLs, and `npm run dev` serves assets over Flock's certificate, on port 5300 so it can run beside the games. Without `npm run dev`, run `vendor/bin/jigsaw build` after `npm run build`.
 
 ## Layout
 
@@ -24,16 +24,16 @@ Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root
 | --- | --- |
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
-| `resources/{css,js,fonts,icons}/` | Built by Vite, or read at build time. |
+| `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
 
-Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page. `colours` takes hex values only. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition: top-left` moves the logo there from the centre, for artwork with its subject in the middle.
+Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `category` the filter it appears under there: reuse one, or a new name adds a filter. `colours` takes hex values only. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
 
 The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
 
-The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php` from the first two games.
+The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php`. It shows no particular game, so new ones don't date it. After editing its tiles, `resources/images/og-tiles.svg`, export them over `og-tiles.webp` at 700 × 630 on a transparent background, from a browser: ImageMagick tilts them the wrong way.
 
 ## Icons
 

@@ -135,8 +135,58 @@ svg {
     }
 }
 
+.games__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    border: 0;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+
+    /* It needs JavaScript, so it only shows with it. */
+    @media (scripting: none) {
+        display: none;
+    }
+
+    label {
+        position: relative;
+        padding: 0.5rem 1rem;
+        border: 2px solid var(--game-text);
+        transition: background-color 0.2s var(--game-ease), color 0.2s var(--game-ease);
+
+        &:hover {
+            background-color: color-mix(in srgb, var(--game-text) 12%, transparent);
+        }
+
+        &:has(:checked) {
+            background-color: var(--game-text);
+            color: var(--game-background);
+        }
+
+        &:has(:focus-visible) {
+            outline: 2px solid var(--game-text);
+            outline-offset: 0.2rem;
+        }
+    }
+
+    input {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+}
+
 .games__grid {
     display: grid;
+    align-content: start;
+    min-block-size: 100vh; /* a short list never shortens the page enough to scroll the filter from under the pointer */
     gap: 1.5rem 2rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 
@@ -190,6 +240,46 @@ svg {
     }
 }
 
+.game-card[hidden] {
+    display: none;
+}
+
+/* Filtering: cards shrink away or grow in, and the rest glide to their new places. The page itself is left out, so it stays usable. */
+:root {
+    view-transition-name: none;
+}
+
+::view-transition {
+    pointer-events: none;
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.5s;
+    animation-timing-function: var(--game-ease);
+}
+
+::view-transition-old(*):only-child {
+    animation: game-card-hide 0.35s var(--game-ease) both;
+}
+
+::view-transition-new(*):only-child {
+    animation: game-card-show 0.5s var(--game-ease) both;
+}
+
+@keyframes game-card-hide {
+    to {
+        opacity: 0;
+        scale: 0.8;
+    }
+}
+
+@keyframes game-card-show {
+    from {
+        opacity: 0;
+        scale: 0.8;
+    }
+}
+
 .game-card__artwork {
     position: absolute;
     inset: 0.5rem;
@@ -212,6 +302,10 @@ svg {
 
 .game-card__logo--top-left {
     place-self: start;
+}
+
+.game-card__logo--left {
+    place-self: center start;
 }
 
 /* Detail: hero, information, then screenshots. */
@@ -260,10 +354,15 @@ svg {
 }
 
 /* In line with the header and content below, and sized with the artwork so it stays in the same space. */
-.game__logo--top-left {
+.game__logo--top-left,
+.game__logo--left {
     place-self: start;
     inline-size: clamp(14rem, 56vw * var(--game-logo-scale, 1), 46rem * var(--game-logo-scale, 1));
     margin-inline-start: max(0px, (100% - 69rem) / 2);
+}
+
+.game__logo--left {
+    align-self: center;
 }
 
 @media (prefers-reduced-motion: no-preference) {

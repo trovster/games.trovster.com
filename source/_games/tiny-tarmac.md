@@ -1,6 +1,7 @@
 ---
 title: Tiny Tarmac
 tagline: "A small town swerve – mind the lamppost."
+category: Driving
 summary: "A Top-Down Delivery Driving Game."
 url: https://tiny-tarmac.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac
@@ -13,7 +14,7 @@ colours:
     accent: "#ffbe3d"
 screenshots:
     - image: /img/games/tiny-tarmac/screenshot-1.webp
-      alt: "The Tiny Tarmac opening screen over the town, with the Morning, Rush Hour and Night shifts beside the red truck."
+      alt: "The Tiny Tarmac opening screen over the snowy town, with the Morning, Rush Hour, Night and Christmas shifts, and the red truck about to collect a present."
     - image: /img/games/tiny-tarmac/screenshot-2.webp
       alt: "The Morning shift: turning a tight corner with four boxes on board, about to collect the fifth."
     - image: /img/games/tiny-tarmac/screenshot-3.webp
@@ -23,8 +24,14 @@ screenshots:
     - image: /img/games/tiny-tarmac/screenshot-5.webp
       alt: "The Night shift: headlights and street lamps lighting the way round a corner, with the next box 180 metres away."
     - image: /img/games/tiny-tarmac/screenshot-6.webp
+      alt: "The Christmas shift: a full load of presents passing the lit-up tree in the snowy market square."
+    - image: /img/games/tiny-tarmac/screenshot-7.webp
+      alt: "Christmas traffic: turning into a snowy street with four presents on board, just missing a bin lorry."
+    - image: /img/games/tiny-tarmac/screenshot-8.webp
+      alt: "Back at the depot at Christmas: the last presents flying off the truck to join twelve on the dock."
+    - image: /img/games/tiny-tarmac/screenshot-9.webp
       alt: "The results: Spotless, with all three stars, no boxes dropped and nothing to pay the council."
-enabled: false
+enabled: true
 order: 9
 ---
 Your truck is too big for these small town streets, and it sways. Follow the
@@ -33,7 +40,7 @@ arrow, collect five boxes to fill the truck, then take them back to the depot.
 - **Load:** every box makes the truck lean further, so a swerve that was safe when it was empty will flatten a lamppost when it's full.
 - **Knocks:** a hard one loses the top box, and the arrow sends you back for it.
 - **Lampposts:** the council bills you £250 for each one.
-- **Shifts:** Morning, Rush Hour with more traffic, and Night in the dark. Finish one to open the next.
+- **Shifts:** Morning, Rush Hour with more traffic, Night in the dark, and Christmas with presents to deliver in the snow. Finish one to open the next.
 
 Each shift has three stars: for finishing, for beating the time, and for leaving
 every lamppost standing. On phones and tablets there are on-screen buttons or a

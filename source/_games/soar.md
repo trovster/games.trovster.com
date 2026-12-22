@@ -1,6 +1,7 @@
 ---
 title: Soar
 tagline: "Let the wind decide."
+category: Relaxing
 summary: "A Relaxing Bird-Gliding Game."
 url: https://soar.games.trovster.com
 repository: https://github.com/trovster/soar

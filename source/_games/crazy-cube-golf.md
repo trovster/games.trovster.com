@@ -1,6 +1,7 @@
 ---
 title: Crazy Cube Golf
 tagline: "Square courses, chaos all round."
+category: Sports
 summary: "A 9-Hole Crazy Golf Game."
 url: https://crazy-cube-golf.games.trovster.com
 repository: https://github.com/trovster/crazy-cube-golf

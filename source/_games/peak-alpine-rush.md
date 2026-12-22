@@ -1,6 +1,7 @@
 ---
 title: Peak Alpine Rush
-tagline: "One mountain, endless runs."
+tagline: "One mountain. Endless runs. Unlimited tricks."
+category: Sports
 summary: "A Downhill Freestyle Skiing Game."
 url: https://peak-alpine-rush.games.trovster.com
 repository: https://github.com/trovster/peak-alpine-rush
@@ -36,5 +37,5 @@ then carve, jump and grind your way down the mountain for as long as you can.
 - **Tricks:** backflips, frontflips and 360s off the ramps, and grinds along the rails; clean landings build a combo up to ×8.
 - **Pick-ups:** stars for points, lightning for a speed boost, and a shield that survives one crash.
 
-Try the skier's nine animations in the skier preview. Once it has loaded it
-runs offline.
+Share a picture of your best score, and try the skier's nine animations in the
+skier preview. Once it has loaded it runs offline.

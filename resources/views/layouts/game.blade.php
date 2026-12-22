@@ -9,7 +9,7 @@
     <article class="game">
         <header class="game__hero">
             <img src="{{ url($page->artwork) }}" srcset="{{ $page->artworkSrcset() }}" sizes="max(100vw, 48rem)" alt="" class="game__artwork" />
-            <h1 @class(['game__logo', 'game__logo--top-left' => $page->logoPosition === 'top-left'])>
+            <h1 @class(['game__logo', "game__logo--{$page->logoPosition}" => $page->logoPosition])>
                 <img src="{{ url($page->logo) }}" alt="{{ $page->title }}" />
             </h1>
         </header>

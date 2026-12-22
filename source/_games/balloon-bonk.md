@@ -1,6 +1,7 @@
 ---
-title: Balloon Bonk
+title: Balloon Bonk!
 tagline: "The silliest way to beat gravity."
+category: Arcade
 summary: "A Keep-It-Up Balloon Game."
 url: https://balloon-bonk.games.trovster.com
 repository: https://github.com/trovster/balloon-bonk
@@ -14,7 +15,7 @@ colours:
     accent: "#56c1f2"
 screenshots:
     - image: /img/games/balloon-bonk/screenshot-1.webp
-      alt: "The Balloon Bonk opening screen, choosing the Living room, Bedroom, Kitchen or Bathroom, and Gentle or Bonkers."
+      alt: "The Balloon Bonk! opening screen, choosing the Living room, Bedroom, Kitchen or Bathroom, and Gentle or Bonkers."
     - image: /img/games/balloon-bonk/screenshot-2.webp
       alt: "The living room: a white-gloved hand bonking the red balloon between the sofa and the floor lamp, with three of the six items collected."
     - image: /img/games/balloon-bonk/screenshot-3.webp
