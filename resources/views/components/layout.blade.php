@@ -33,6 +33,7 @@
             {{ $slot }}
         </main>
 
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/logo.js') }}"></script>
         @stack('scripts')
     </body>
 </html>

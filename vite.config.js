@@ -2,6 +2,8 @@ import jigsaw from '@tighten/jigsaw-vite-plugin'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // Relative, so the CSS finds its images when the site is in a sub-folder too.
+  base: '',
   // Not Vite's 5173: the games use it on every address, and macOS lets this site share it instead of moving on.
   server: { port: 5300 },
   plugins: [
@@ -10,6 +12,7 @@ export default defineConfig({
         'resources/css/games.css',
         'resources/js/favicon.js',
         'resources/js/filter.js',
+        'resources/js/logo.js',
         'resources/js/screenshots.js'
       ],
       refresh: {

@@ -99,7 +99,7 @@ svg {
         place-items: center;
         border: 2px solid currentColor;
         letter-spacing: 0;
-        transition: rotate 0.2s var(--game-ease);
+        transition: rotate 0.2s var(--game-ease), background-color 0.2s var(--game-ease), color 0.2s var(--game-ease);
     }
 
     small {
@@ -108,16 +108,91 @@ svg {
         opacity: 0.75;
     }
 
+    /* A tile from the share image, in a new colour each time: js/logo.js picks it. */
     &:is(:hover, :focus-visible) > span:first-child {
+        border-color: var(--game-text);
+        background-color: var(--logo-background, transparent);
+        color: var(--logo-text, inherit);
         rotate: -4deg;
+        text-shadow: none;
     }
+}
+
+/* The share image's tiles, cut off by the edges of the page: tilted at the top, as they are there, and straight at the bottom. */
+body:has(.games-tiles) {
+    --games-tile: 5rem;
+    --games-tiles-rise: 15.84vw; /* how far the inner edge climbs across the page: tan(9deg) */
+
+    /* Room above the header for the tiles, until they fit beside the introduction. */
+    padding-block-start: calc(var(--games-tiles-rise) + var(--games-tile) * 0.65);
+
+    @media (min-width: 48rem) {
+        --games-tile: 7rem;
+    }
+
+    @media (min-width: 62rem) {
+        padding-block-start: 0;
+
+        /* The link sits on the tiles, so it needs a background to be readable. */
+        .games-header a[rel~="external"] {
+            padding: 0.5rem 1rem;
+            border: 2px solid currentColor;
+            background-color: var(--game-background);
+        }
+    }
+}
+
+.games-tiles {
+    position: absolute;
+    inset-inline: 0;
+    z-index: -1;
+}
+
+.games-tiles--top::before,
+.games-tiles--bottom {
+    background: url("../images/tiles.svg") 0 0 / calc(var(--games-tile) * 8);
+}
+
+.games-tiles--top {
+    inset-block-start: 0;
+    overflow: hidden;
+    block-size: calc(var(--games-tiles-rise) + var(--games-tile) * 0.75);
+
+    /* It starts four tiles off the page, 0.63 of a tile lower, so the tilt leaves no gap at the side. */
+    &::before {
+        content: "";
+        position: absolute;
+        inset-block-end: calc(var(--games-tile) * -0.63);
+        inset-inline: calc(var(--games-tile) * -4) -10%;
+        block-size: calc(var(--games-tile) * 12);
+        rotate: -9deg;
+        transform-origin: 0 100%;
+    }
+
+    @media (min-width: 62rem) {
+        --games-tile: 9.5rem;
+
+        block-size: 20rem;
+
+        &::before {
+            inset-block-end: 0;
+            inset-inline: max(50% + 12rem, 47rem) -10%;
+        }
+    }
+}
+
+.games-tiles--bottom {
+    inset-block-end: 0;
+    block-size: calc(var(--games-tile) * 1.5); /* the second row is cut in half */
+    background-position-x: center;
 }
 
 /* Index: featured game cards. */
 .games {
     max-inline-size: 72rem;
     margin-inline: auto;
-    padding: 1.5rem 1.5rem 5rem;
+    padding: 1.5rem;
+    padding-block-end: calc(var(--games-tile) * 1.5 + 3rem); /* clear of the tiles */
 
     h1 {
         margin: 0;

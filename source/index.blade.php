@@ -1,4 +1,6 @@
 <x-layout :$page>
+    <div class="games-tiles games-tiles--top"></div>
+
     <section class="games" aria-labelledby="games-title">
         <h1 id="games-title">Small, fun games – <em>playable in the browser</em>.</h1>
         <div class="games__summary">
@@ -34,6 +36,8 @@
             @endforeach
         </div>
     </section>
+
+    <div class="games-tiles games-tiles--bottom"></div>
 
     @push('scripts')
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/filter.js') }}"></script>
