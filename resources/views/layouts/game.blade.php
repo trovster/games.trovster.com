@@ -36,6 +36,11 @@
                     <x-icon name="play-square" />
                     Play the Game
                 </a>
+
+                <figure class="game__qr">
+                    <img src="{{ $page->qrCode() }}" alt="QR code for {{ $page->title }}" width="240" height="240" />
+                    <figcaption>Scan to play on your phone or tablet.</figcaption>
+                </figure>
                 @endif
             </aside>
         </div>

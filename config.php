@@ -5,6 +5,9 @@ declare(strict_types=1);
 use App\Support\GameStyle;
 use App\Support\Screenshots;
 use App\Support\Summary;
+use chillerlan\QRCode\Output\QROutputInterface;
+use chillerlan\QRCode\QRCode;
+use chillerlan\QRCode\QROptions;
 use Illuminate\Support\Str;
 use TightenCo\Jigsaw\PageVariable;
 
@@ -42,6 +45,14 @@ return [
                 ->push(url($game->artwork) . ' 2400w')
                 ->implode(', '),
             'screenshotList' => static fn (PageVariable $game): array => Screenshots::normalise($game->screenshots),
+            /* A PNG data URI that opens the game, a tenth of the size of the library's SVG. In the button's colours, so `background` must be darker than `accent` to scan. */
+            'qrCode' => static fn (PageVariable $game): string => new QRCode(new QROptions([
+                'outputType' => QROutputInterface::GDIMAGE_PNG,
+                'moduleValues' => array_map(
+                    static fn (bool $dark): ?array => sscanf($dark ? $game->colours['background'] ?? '#000000' : $game->colours['accent'] ?? '#ffffff', '#%2x%2x%2x'),
+                    QROutputInterface::DEFAULT_MODULE_VALUES
+                ),
+            ]))->render($game->url),
             'metaTitle' => static fn (PageVariable $game): string => "“{$game->title}” a game by {$game->author}",
             'metaDescription' => static fn (PageVariable $game): string => Summary::fromHtml($game->getContent()),
         ],

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use chillerlan\QRCode\QRCode;
 use PHPUnit\Framework\Attributes\Test;
 
 final class GamesTest extends TestCase
@@ -104,6 +105,23 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('View the code', $html);
         self::assertStringContainsString('aria-label="Screenshot 1 of 6"', $html);
         self::assertStringContainsString('<img src="https://games.trovster.com/img/games/backcountry-run/screenshot-1.webp" alt="The Backcountry Run opening screen', $html);
+    }
+
+    /** Decodes the code on every game's page, so one that opens the wrong address fails here. */
+    #[Test]
+    public function qrCodeOpensTheGame(): void
+    {
+        $pages = glob(self::buildPath('*/index.html')) ?: [];
+
+        self::assertNotEmpty($pages);
+
+        foreach ($pages as $page) {
+            $html = (string) file_get_contents($page);
+
+            self::assertSame(1, preg_match('/<a href="([^"]+)" rel="external" class="game__button">/', $html, $button), $page);
+            self::assertSame(1, preg_match('/<img src="data:image\/png;base64,([^"]+)" alt="QR code for /', $html, $code), $page);
+            self::assertSame($button[1], (string) new QRCode()->readFromBlob((string) base64_decode($code[1], true)), $page);
+        }
     }
 
     #[Test]

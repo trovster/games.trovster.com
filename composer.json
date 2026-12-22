@@ -9,14 +9,15 @@
         }
     ],
     "require": {
-        "tightenco/jigsaw": "^1.8.8",
-        "intervention/image": "^4.4",
-        "php": "^8.5"
+        "php": "^8.5",
+        "chillerlan/php-qrcode": "^5.0.5",
+        "intervention/image": "^4.4.4",
+        "tightenco/jigsaw": "^1.8.8"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13",
-        "rector/rector": "^2",
-        "tightenco/duster": "^3.4"
+        "phpunit/phpunit": "^13.5.5",
+        "rector/rector": "^2.9.7",
+        "tightenco/duster": "^3.4.8"
     },
     "description": "AI-built games, playable in the browser: games.trovster.com, built with Jigsaw.",
     "autoload": {
