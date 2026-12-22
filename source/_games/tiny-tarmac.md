@@ -32,7 +32,7 @@ screenshots:
     - image: /img/games/tiny-tarmac/screenshot-9.webp
       alt: "The results: Spotless, with all three stars, no boxes dropped and nothing to pay the council."
 enabled: true
-order: 9
+order: 10
 ---
 Your truck is too big for these small town streets, and it sways. Follow the
 arrow, collect five boxes to fill the truck, then take them back to the depot.

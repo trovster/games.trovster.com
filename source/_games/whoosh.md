@@ -32,7 +32,7 @@ screenshots:
     - image: /img/games/whoosh/screenshot-8.webp
       alt: "Paused, with the controls: drag back and let go to throw, hold to lift the nose, and steer with the mouse or the arrow keys."
 enabled: true
-order: 13
+order: 8
 ---
 Choose your paper, fold a plane and throw it across a sunny sports hall. There is
 no score, no timer and nothing to unlock.

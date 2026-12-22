@@ -33,7 +33,7 @@ screenshots:
     - image: /img/games/balloon-bonk/screenshot-9.webp
       alt: "The results: a new best of 100 points, 36 seconds in the air and all three stars."
 enabled: true
-order: 11
+order: 13
 ---
 Keep the balloon off the floor. Pick a room, tap the balloon to bonk it, and
 bounce it off the furniture for as long as you can.

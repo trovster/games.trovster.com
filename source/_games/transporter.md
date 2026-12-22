@@ -34,7 +34,7 @@ screenshots:
     - image: /img/games/transporter/screenshot-9.webp
       alt: "The results: a Perfect load, with all three stars for every car on board, no bumps and loading first time."
 enabled: true
-order: 8
+order: 9
 ---
 Load every car onto a two-deck transporter, fit the whole load under the height
 limit, then send it on its way.
