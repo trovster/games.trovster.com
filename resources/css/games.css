@@ -613,11 +613,11 @@ body:has(.games-tiles) {
     }
 }
 
-/* Wide enough to leave room for the arrows beside it; js/projects/screenshots.js hides them when they don't fit. */
+/* Wide enough to leave room for the arrows beside it; js/screenshots.js hides them when they don't fit. The widths are 100%, as 100vw includes the scrollbar, which left too little room. */
 .game__lightbox {
     position: fixed;
     inset: 0;
-    inline-size: min(calc(100vw - 2rem), calc((100vh - 2rem) * 16 / 9));
+    inline-size: min(calc(100% - 2rem), calc((100vh - 2rem) * 16 / 9));
     max-inline-size: none;
     block-size: fit-content;
     max-block-size: none;
@@ -628,7 +628,7 @@ body:has(.games-tiles) {
     background: transparent;
 
     @media (min-width: 48rem) {
-        inline-size: min(calc(100vw - 12rem), calc((100vh - 4rem) * 16 / 9), 96rem);
+        inline-size: min(calc(100% - 12rem), calc((100vh - 4rem) * 16 / 9), 96rem);
     }
 
     &::backdrop {
@@ -726,6 +726,13 @@ body:has(.games-tiles) {
 /* Swiping between screenshots shouldn't also go back or forward in the browser's history. */
 :root:has(.project__screenshot-popover:popover-open) {
     overscroll-behavior-x: none;
+}
+
+/* Safari on iOS fills the space around its toolbars with the page's background, not the backdrop, which left a band at the top and bottom. No transition: it only reads the colour as the popover opens. */
+@supports (-webkit-touch-callout: none) {
+    body:has(.game__lightbox:popover-open) {
+        background-color: #000;
+    }
 }
 
 /* Popover backdrops let clicks through (the browser forces pointer-events: none on them), which would open the screenshot underneath. */

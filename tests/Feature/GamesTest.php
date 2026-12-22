@@ -151,6 +151,16 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('!pressedWithPopover.contains(event.target)', $js);
     }
 
+    #[Test]
+    public function screenshotPopoverLeavesRoomForItsArrowsAndDarkensTheIosToolbars(): void
+    {
+        $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/css/games.css');
+
+        // 100vw includes the scrollbar, so the arrows never fitted with a mouse plugged in.
+        self::assertStringNotContainsString('100vw - ', $css);
+        self::assertMatchesRegularExpression('/body:has\(\.game__lightbox:popover-open\) \{\s+background-color: #000;/', $css);
+    }
+
     /** Every width in a card's srcset is a built file of that width, so a game missing its smaller artwork fails here. */
     #[Test]
     public function cardArtworkComesInEachWidthOfItsSrcset(): void
