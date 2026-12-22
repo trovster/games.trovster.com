@@ -142,6 +142,15 @@ final class GamesTest extends TestCase
         self::assertMatchesRegularExpression('/<script type="module" src="https:\/\/games\.trovster\.com\/assets\/build\/assets\/screenshots-[^"]+\.js"><\/script>/', $html);
     }
 
+    #[Test]
+    public function screenshotsSwipeAndTapsOutsideThemDoNotReachThePageUnderneath(): void
+    {
+        $js = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/js/screenshots.js');
+
+        self::assertStringContainsString("x < 0 ? 'next' : 'previous'", $js);
+        self::assertStringContainsString('!pressedWithPopover.contains(event.target)', $js);
+    }
+
     /** Every width in a card's srcset is a built file of that width, so a game missing its smaller artwork fails here. */
     #[Test]
     public function cardArtworkComesInEachWidthOfItsSrcset(): void

@@ -723,6 +723,11 @@ body:has(.games-tiles) {
     }
 }
 
+/* Swiping between screenshots shouldn't also go back or forward in the browser's history. */
+:root:has(.project__screenshot-popover:popover-open) {
+    overscroll-behavior-x: none;
+}
+
 /* Popover backdrops let clicks through (the browser forces pointer-events: none on them), which would open the screenshot underneath. */
 body:has(:popover-open) :is(a, button):not(:popover-open *) {
     pointer-events: none;
