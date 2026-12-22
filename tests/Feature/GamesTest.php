@@ -30,6 +30,7 @@ final class GamesTest extends TestCase
             'rocket-hop',
             'shoebox-skatepark',
             'balloon-bonk',
+            'piece-of-me',
         ], $matches[1]);
         self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
         self::assertStringContainsString('<small>AI-Built</small>', $html);
@@ -146,7 +147,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(13, $matches[1]);
+        self::assertCount(14, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -171,6 +172,7 @@ final class GamesTest extends TestCase
             'foxtrot',
             'hairpin-heroes',
             'peak-alpine-rush',
+            'piece-of-me',
             'rocket-hop',
             'shoebox-skatepark',
             'soar',
@@ -190,7 +192,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(15, $files);
+        self::assertCount(16, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
