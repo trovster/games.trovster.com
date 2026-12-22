@@ -34,7 +34,7 @@ screenshots:
     - image: /img/games/bobble-up/screenshot-9.webp
       alt: "Choosing a head: Flop the rabbit in a green hat with both ears poking out. All ears."
 enabled: true
-order: 12
+order: 13
 ---
 Bounce a small knitted doll with an enormous head up a tower of felt cushions,
 from the garden, past the washing line and through the clouds to the stars. The

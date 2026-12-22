@@ -32,7 +32,7 @@ screenshots:
     - image: /img/games/rocket-hop/screenshot-8.webp
       alt: "The results on Venus: Too fast! Burn sooner on the way down, with a new best of 982 metres and 19 pads."
 enabled: true
-order: 11
+order: 12
 ---
 Hop a small knitted rocket from pad to pad, across planets made of felt, wool and
 cotton reels. Every hop is a little harder than the last, and the journey never
