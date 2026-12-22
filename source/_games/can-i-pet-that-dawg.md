@@ -27,7 +27,7 @@ screenshots:
     - image: /img/games/can-i-pet-that-dawg/screenshot-6.webp
       alt: "Good Labrador! A heart floats above its head as its tail wags."
 enabled: false
-order: 14
+order: 15
 ---
 Choose a dog and stroke it until its tail wags. There is no score, no timer and
 no way to lose.

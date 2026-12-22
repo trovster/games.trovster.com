@@ -33,7 +33,7 @@ screenshots:
     - image: /img/games/nudge/screenshot-9.webp
       alt: "Paused, with the controls: walk with WASD or the arrow keys, drag to look around, and jump, nudge and meow with Space, E and Q."
 enabled: true
-order: 16
+order: 17
 ---
 You're a tabby cat with a whole house to wander, and plenty to push off the
 shelves. There is no score, no list and no way to fail.
