@@ -16,13 +16,13 @@ screenshots:
     - image: /img/games/foxtrot/screenshot-1.webp
       alt: "The Foxtrot opening screen over the spring meadow, with Run, Meet Dash and How to play."
     - image: /img/games/foxtrot/screenshot-2.webp
-      alt: "How to play: jumping, the five apples, streams and the sheepdog, beside the four power-ups."
+      alt: "How to play: jumping, ducking, the five apples, streams and the sheepdog, beside the four power-ups."
     - image: /img/games/foxtrot/screenshot-3.webp
       alt: "The farmer's sheepdog chasing Dash through the summer farmland."
     - image: /img/games/foxtrot/screenshot-4.webp
-      alt: "Dash speeding through the tunnel under the farmland, towards two apples."
+      alt: "Dash diving down a burrow under the farmland, from its grassy mouth to the tunnel below."
     - image: /img/games/foxtrot/screenshot-5.webp
-      alt: "Dash leaping a stream in the autumn woodland at dusk, under two apples."
+      alt: "Dash ducking through the gap under a tall stone wall, in the autumn woodland at dusk."
     - image: /img/games/foxtrot/screenshot-6.webp
       alt: "Dash running towards an icy stream by the river on a snowy winter night, under two apples."
     - image: /img/games/foxtrot/screenshot-7.webp
@@ -39,7 +39,8 @@ orange fox, runs through meadow, farmland, woodland and riverside, as the
 seasons turn from spring to winter and dawn turns to night.
 
 - **Jump:** tap, click or press Space; hold for a higher leap. At a burrow, Dash dives in by himself.
-- **Five apples:** every knock on a fence, wall, bramble, hay bale, sheep or root costs one; run out and the run is over.
+- **Duck:** swipe down, or press Down or S, to scurry under a tall wall; hold to stay low.
+- **Five apples:** every knock on a fence, wall, bramble, hay bale or sheep costs one; run out and the run is over.
 - **Hazards:** mud slows Dash, puddles and ice make him slide, and falling into a stream sweeps him away.
 - **Power-ups:** an apple gives a burst of speed and an apple back, blackberries stop knocks costing apples, a feather gives a huge leap, and a dandelion slows time.
 

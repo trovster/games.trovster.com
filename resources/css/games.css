@@ -210,6 +210,10 @@ svg {
     transition: scale 0.25s var(--game-ease), translate 0.25s var(--game-ease);
 }
 
+.game-card__logo--top-left {
+    place-self: start;
+}
+
 /* Detail: hero, information, then screenshots. */
 .game__hero {
     position: relative;
@@ -253,6 +257,13 @@ svg {
         inline-size: 100%;
         filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 0.5));
     }
+}
+
+/* In line with the header and content below, and sized with the artwork so it stays in the same space. */
+.game__logo--top-left {
+    place-self: start;
+    inline-size: clamp(14rem, 56vw * var(--game-logo-scale, 1), 46rem * var(--game-logo-scale, 1));
+    margin-inline-start: max(0px, (100% - 69rem) / 2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
