@@ -28,7 +28,7 @@ screenshots:
     - image: /img/games/shoebox-skatepark/screenshot-6.webp
       alt: "The builder: a copy of the Gift box seen from above, over a palette of ramps, bowls and rails."
 enabled: true
-order: 12
+order: 13
 ---
 A world of ramps and rails that fits under your bed. Skate three shoeboxes, or
 build your own tile by tile and share it with a link.

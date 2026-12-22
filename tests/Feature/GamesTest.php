@@ -28,11 +28,11 @@ final class GamesTest extends TestCase
             'transporter',
             'tiny-tarmac',
             'rocket-hop',
+            'bobble-up',
             'shoebox-skatepark',
             'balloon-bonk',
             'piece-of-me',
             'nudge',
-            'bobble-up',
         ], $matches[1]);
         self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
         self::assertStringContainsString('<small>AI-Built</small>', $html);
