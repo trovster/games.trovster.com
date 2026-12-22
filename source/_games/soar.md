@@ -25,7 +25,7 @@ screenshots:
     - image: /img/games/soar/screenshot-5.webp
       alt: "Dusk: climbing with raised wings under pink clouds and the first stars."
     - image: /img/games/soar/screenshot-6.webp
-      alt: "Paused, with the controls: steer, climb and dive with the arrow keys or by dragging, and let go to let the wind decide."
+      alt: "Paused, with the controls: steer, climb and dive with the arrow keys or by dragging, let go to let the wind decide, and press C to take a screenshot."
 enabled: true
 order: 7
 ---
@@ -35,6 +35,7 @@ score and no way to fail.
 - **Fly:** drag anywhere, or use the arrow keys, to steer, climb and dive. Dive to gain speed, then climb to spend it.
 - **Skim:** hold a dive to brush the top of the grass. You can't crash.
 - **Let go:** the wind takes over, and the bird flies itself for as long as you like to watch.
+- **Take a screenshot:** press the camera button, or C, to save the view as a picture, without the buttons or lettering.
 
 Gusts roll across the grass, poppies and cornflowers grow in drifts, and a whole
 day passes in about 20 minutes, from golden hour through dusk to morning. Once
