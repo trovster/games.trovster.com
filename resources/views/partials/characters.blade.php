@@ -21,7 +21,7 @@
 <details class="characters">
     <summary>
         <h3 id="sewniverse-characters">Characters</h3>
-        <span class="felt-button felt-button--round"><x-icon name="arrow-down-01" /></span>
+        <span class="characters__toggle"><x-icon name="arrow-down-01" /></span>
     </summary>
     <ul data-models="{{ url('models') }}" data-fabrics="{{ url('img/fabrics') }}">
         @foreach ($characters as $id => [$name, $line, $alt])

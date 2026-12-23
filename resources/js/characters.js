@@ -1,3 +1,5 @@
+import { repaint } from './tile.js'
+
 // The Sewniverse's characters, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
 const details = document.querySelector('.characters')
 const list = details.querySelector('ul')
@@ -90,9 +92,13 @@ const turnTo = (character, goal) => {
   }
 }
 
-// The same swing however often it's pushed, so that it never leaves its picture.
-const swing = (character, way) => {
-  if ('hangs' in character.element.dataset && !calm.matches) {
+const faceFront = character => turnTo(character, Math.round(character.yaw / circle) * circle)
+
+// What hangs on a thread swings, and everyone else turns to face you. It's the same swing however often it's pushed, so that it never leaves its picture.
+const tap = (character, way) => {
+  if (!('hangs' in character.element.dataset)) {
+    faceFront(character)
+  } else if (!calm.matches) {
     character.push = way * pace * Math.sqrt(sway ** 2 - Math.min(sway, Math.abs(character.swing)) ** 2)
     move(character)
   }
@@ -138,11 +144,11 @@ const listen = character => {
   element.addEventListener('pointerup', release)
   element.addEventListener('pointercancel', release)
 
-  // A click, not the end of a drag, pushes it away from that side.
+  // A click, not the end of a drag. It pushes what hangs away from that side.
   element.addEventListener('click', event => {
     if (Math.abs(event.clientX - character.from) < 5) {
       const { left, width } = element.getBoundingClientRect()
-      swing(character, event.clientX < left + width / 2 ? 1 : -1)
+      tap(character, event.clientX < left + width / 2 ? 1 : -1)
     }
   })
 
@@ -154,10 +160,10 @@ const listen = character => {
       turnTo(character, (character.goal ?? character.yaw) + by * Math.PI / 6)
     } else if (event.key === 'Home') {
       event.preventDefault()
-      turnTo(character, Math.round(character.yaw / circle) * circle)
+      faceFront(character)
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      swing(character, 1)
+      tap(character, 1)
     }
   })
 }
@@ -204,6 +210,9 @@ list.querySelectorAll('[data-character]').forEach(element => {
   characters.set(element, { element, yaw: 0, speed: 0, goal: null, swing: 0, push: 0, held: false, visible: false, loading: false })
   views.observe(element)
 })
+
+// A new colour each time, as the logo has.
+details.addEventListener('toggle', () => repaint(details.querySelector('.characters__toggle')))
 
 // "Meet the characters" opens them too, as does arriving at that address. Before the browser scrolls, so that there's room to.
 document.querySelector('a[href="#sewniverse-characters"]').addEventListener('click', () => {

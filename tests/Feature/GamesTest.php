@@ -107,7 +107,7 @@ final class GamesTest extends TestCase
 
         self::assertSame(['thimble', 'bob', 'denim', 'patch', 'scraps', 'needle', 'pom', 'tuft', 'mitten', 'cross', 'earth', 'mars', 'jupiter', 'venus'], $characters[1]);
         self::assertGreaterThan(strrpos($html, 'class="game-card"'), strpos($html, '<details class="characters">'));
-        self::assertStringContainsString('<a href="#sewniverse-characters">Meet the characters</a>', $html);
+        self::assertStringContainsString('or <a href="#sewniverse-characters">meet the characters</a>.', $html);
         self::assertMatchesRegularExpression('/<summary>\s*<h3 id="sewniverse-characters">Characters<\/h3>/', $html);
 
         foreach ($characters[1] as $character) {

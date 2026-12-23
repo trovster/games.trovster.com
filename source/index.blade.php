@@ -51,7 +51,7 @@
                         big eye and a tin cannon. The prickly hedgehog and the cheeky alien are out of the sewing box
                         too, so give everyone a turn. There are more games to come.
                         <strong>Follow the thread…</strong>
-                        <a href="#sewniverse-characters">Meet the characters</a>
+                        or <a href="#sewniverse-characters">meet the characters</a>.
                     </p>
                 </div>
 
