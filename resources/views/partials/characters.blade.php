@@ -20,18 +20,20 @@
 ])
 <details class="characters">
     <summary>
-        <h3 id="sewniverse-characters">Characters</h3>
+        <h3 id="sewniverse-characters">Meet the characters</h3>
         <span class="characters__toggle"><x-icon name="arrow-down-01" /></span>
     </summary>
-    <ul data-models="{{ url('models') }}" data-fabrics="{{ url('img/fabrics') }}">
-        @foreach ($characters as $id => [$name, $line, $alt])
-        <li>
-            <div class="characters__stage" data-character="{{ $id }}" data-name="{{ $name }}" @if (in_array($id, ['scraps', 'earth', 'mars', 'jupiter', 'venus'], true)) data-hangs @endif>
-                <img src="{{ url("img/characters/{$id}.webp") }}" alt="{{ $name }}, {{ $alt }}." width="560" height="560" loading="lazy" draggable="false" />
-            </div>
-            <h4>{{ $name }}</h4>
-            <p>{{ $line }}</p>
-        </li>
-        @endforeach
-    </ul>
+    <div class="games__disclosure-content">
+        <ul data-models="{{ url('models') }}" data-fabrics="{{ url('img/fabrics') }}">
+            @foreach ($characters as $id => [$name, $line, $alt])
+            <li>
+                <div class="characters__stage" data-character="{{ $id }}" data-name="{{ $name }}" @if (in_array($id, ['scraps', 'earth', 'mars', 'jupiter', 'venus'], true)) data-hangs @endif>
+                    <img src="{{ url("img/characters/{$id}.webp") }}" alt="{{ $name }}, {{ $alt }}." width="560" height="560" loading="lazy" draggable="false" />
+                </div>
+                <h4>{{ $name }}</h4>
+                <p>{{ $line }}</p>
+            </li>
+            @endforeach
+        </ul>
+    </div>
 </details>

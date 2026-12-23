@@ -34,7 +34,7 @@ screenshots:
     - image: /img/games/drift/screenshot-9.webp
       alt: "Paused, “Treading water”, with the controls: click a boat or use the arrow keys to push it, press E to switch boats, and click the water to make a ripple."
 enabled: true
-order: 28
+order: 27
 ---
 There's a big puddle in the school playground, and it's still raining. Choose a paper
 boat, watch it fold, and send it gliding round, leaving ripples behind it. There is no

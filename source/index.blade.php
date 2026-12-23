@@ -67,11 +67,11 @@
                     <button type="button" class="paper-toys__plane" aria-label="Throw the paper plane">
                         <img src="{{ url('img/paper-craft/plane.webp') }}" alt="" width="560" height="194" loading="lazy" draggable="false" />
                     </button>
-                    <button type="button" class="paper-toys__lantern" aria-label="Let the paper lantern go">
-                        <img src="{{ url('img/paper-craft/lantern.webp') }}" alt="" width="220" height="341" loading="lazy" draggable="false" />
-                    </button>
                     <button type="button" class="paper-toys__boat" aria-label="Float the paper boat away">
                         <img src="{{ url('img/paper-craft/boat.webp') }}" alt="" width="440" height="283" loading="lazy" draggable="false" />
+                    </button>
+                    <button type="button" class="paper-toys__lantern" aria-label="Let the paper lantern go">
+                        <img src="{{ url('img/paper-craft/lantern.webp') }}" alt="" width="220" height="341" loading="lazy" draggable="false" />
                     </button>
                 </div>
 
@@ -80,6 +80,8 @@
                     @include('partials.game-card')
                     @endforeach
                 </div>
+
+                @include('partials.newspapers')
 
                 <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
             </section>
@@ -120,6 +122,7 @@
     @push('scripts')
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/filter.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/newspapers.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/paper-craft.js') }}"></script>
     @endpush
 </x-layout>

@@ -91,7 +91,9 @@ svg {
 
 .games-header__logo > span:first-child,
 .games__top,
-.characters__toggle {
+.characters__toggle,
+.newspapers__toggle,
+.popover__button {
     display: grid;
     inline-size: 2.75rem;
     block-size: 2.75rem;
@@ -104,12 +106,25 @@ svg {
 /* A tile from the share image, in a new colour each time: js/tiles.js picks it, and says when. */
 .games-header__logo[data-tile] > span:first-child,
 .games__top[data-tile],
-[data-tile] > .characters__toggle {
+.popover__button[data-tile],
+[data-tile] > :is(.characters__toggle, .newspapers__toggle) {
     border-color: var(--game-text);
     background-color: var(--tile-background);
     color: var(--tile-text);
     rotate: -4deg;
     text-shadow: none;
+}
+
+.popover__button {
+    padding: 0;
+    background-color: var(--game-background);
+    color: var(--game-text);
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 0.2rem;
+    }
 }
 
 .games-header__logo {
@@ -404,7 +419,11 @@ body:has(.games-tiles) {
 .games__grid {
     display: grid;
     gap: 1.5rem 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: 45rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
     @media (min-width: 57rem) {
         row-gap: 2rem;
@@ -434,12 +453,27 @@ body:has(.games-tiles) {
     gap: clamp(1.5rem, 6vw, 3rem);
     margin-block-end: 3rem;
 
-    /* Two by two until all four fit on one row. */
+    /* Two by two until all four fit on one row; the plane and boat stay together. */
     @media (width < 48rem) {
         display: grid;
         grid-template-columns: repeat(2, auto);
         justify-content: start;
         justify-items: center;
+
+        .paper-toys__lantern {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .paper-toys__plane {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .paper-toys__boat {
+            grid-column: 2;
+            grid-row: 2;
+        }
     }
 
     /* They need JavaScript, so they only show with it. */
@@ -466,6 +500,10 @@ body:has(.games-tiles) {
         &:hover img {
             scale: 1.06;
         }
+    }
+
+    .paper-toys__front {
+        z-index: 3;
     }
 
     img {
@@ -501,12 +539,15 @@ main:has(.paper-toys) {
     }
 }
 
-/* The Sewniverse's characters, in a dropdown: a picture of each, then a model to spin (js/characters.js). */
-.characters {
+/* The Paper Craft newspapers and Sewniverse characters start folded away. */
+.characters,
+.newspapers {
     margin-block-start: 3rem;
 
     summary {
+        position: relative;
         display: flex;
+        flex-direction: column;
         align-items: center;
         gap: 1rem;
         inline-size: fit-content;
@@ -514,8 +555,16 @@ main:has(.paper-toys) {
         list-style: none;
         cursor: pointer;
 
-        @media (min-width: 57rem) {
+        @media (min-width: 45rem) {
+            flex-direction: row;
             margin-inline: 0;
+        }
+
+        @media (min-width: 87.5rem) {
+            :is(.characters__toggle, .newspapers__toggle) {
+                position: absolute;
+                inset-inline-start: -3.75rem;
+            }
         }
 
         &::-webkit-details-marker {
@@ -532,11 +581,11 @@ main:has(.paper-toys) {
         }
     }
 
-    &[open]:not([data-closing]) summary svg {
+    &[open]:not([data-animating="closing"]) summary svg {
         rotate: 180deg;
     }
 
-    &[data-closing] {
+    &[data-animating] > .games__disclosure-content {
         overflow: clip;
     }
 
@@ -547,6 +596,113 @@ main:has(.paper-toys) {
         line-height: 1.1;
         scroll-margin-block-start: 2rem;
     }
+}
+
+.games__disclosure-content {
+    display: flow-root;
+}
+
+.newspapers ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1rem;
+    margin: 2rem 0 0;
+    padding: 0 0.25rem;
+    list-style: none;
+    text-align: center;
+
+    @media (min-width: 48rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (min-width: 87.5rem) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.newspapers figure {
+    margin: 0;
+
+    figcaption {
+        margin-block-start: 0.75rem;
+        font-weight: 600;
+    }
+}
+
+.newspapers__thumbnail {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: 2px 5px 6px rgb(0 0 0 / 0.25);
+    cursor: zoom-in;
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #000;
+        outline-offset: -2px;
+    }
+}
+
+.newspapers__view {
+    position: fixed;
+    inset: 0;
+    inline-size: min(calc(100% - 2rem), calc((100dvh - 2rem) * 1050 / 1485));
+    block-size: fit-content;
+    max-inline-size: none;
+    max-block-size: none;
+    overflow: visible;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    &::backdrop {
+        background-color: rgb(0 0 0 / 0.85);
+    }
+
+    img {
+        box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.6);
+    }
+
+    .newspapers__close {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 0;
+        translate: 25% -25%;
+    }
+
+    &[data-animating] :is(.newspapers__close, .project__screenshot-pagination) {
+        visibility: hidden;
+    }
+}
+
+.newspapers__page {
+    position: relative;
+    transform-style: preserve-3d;
+
+    img {
+        backface-visibility: hidden;
+    }
+
+    .newspapers__outgoing {
+        position: absolute;
+        inset: 0;
+        rotate: y 180deg;
+    }
+}
+
+.newspapers :is(.newspapers__thumbnail, .newspapers__view) img {
+    inline-size: 100%;
+    block-size: auto;
+}
+
+/* The Sewniverse's characters: a picture of each, then a model to spin (js/characters.js). */
+.characters {
 
     ul {
         display: grid;
@@ -1035,34 +1191,24 @@ main:has(.paper-toys) {
         }
     }
 
-    .project__screenshot-pagination > button {
-        position: absolute;
-        inset-block-start: 50%;
-        display: grid;
-        place-items: center;
-        inline-size: 3rem;
-        block-size: 3rem;
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        background-color: var(--game-accent);
-        color: var(--game-background);
-        cursor: pointer;
-        translate: 0 -50%;
+}
 
-        svg {
-            inline-size: 1.5rem;
-            block-size: 1.5rem;
-        }
-    }
+.project__screenshot-pagination > .popover__button {
+    position: absolute;
+    inset-block-start: 50%;
+    translate: 0 -50%;
+}
 
-    [data-project-screenshot="previous"] {
-        inset-inline-end: calc(100% + 1.5rem);
-    }
+.project__screenshot-pagination [data-project-screenshot="previous"] {
+    inset-inline-end: calc(100% + 1.5rem);
+}
 
-    [data-project-screenshot="next"] {
-        inset-inline-start: calc(100% + 1.5rem);
-    }
+.project__screenshot-pagination [data-project-screenshot="next"] {
+    inset-inline-start: calc(100% + 1.5rem);
+}
+
+.project__screenshot-popover [autofocus]:focus {
+    outline: none;
 }
 
 /* Swapping screenshots is instant; the animation is for opening and closing. */

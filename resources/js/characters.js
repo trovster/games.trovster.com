@@ -1,6 +1,5 @@
 // The Sewniverse's characters, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
 const details = document.querySelector('.characters')
-const summary = details.querySelector('summary')
 const list = details.querySelector('ul')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const circle = Math.PI * 2
@@ -210,28 +209,63 @@ list.querySelectorAll('[data-character]').forEach(element => {
   views.observe(element)
 })
 
-// Closing makes the page shorter, which can move it, so it takes a moment. CSS alone can't do this smoothly in every browser yet.
-summary.addEventListener('click', event => {
-  if (!details.open || calm.matches) {
-    return
+// Resize the wrapper so the grid and its spacing stay fixed as it is revealed.
+const animateDropdown = dropdown => {
+  const summary = dropdown.querySelector('summary')
+  const content = dropdown.querySelector('.games__disclosure-content')
+  let animation
+  let opening
+
+  const finish = open => {
+    dropdown.open = open
+    delete dropdown.dataset.animating
+    animation = null
   }
 
-  event.preventDefault()
+  const setOpen = open => {
+    if (calm.matches) {
+      animation?.cancel()
+      finish(open)
+      return
+    }
 
-  if ('closing' in details.dataset) {
-    return
+    if (animation) {
+      if (opening !== open) {
+        opening = open
+        dropdown.dataset.animating = open ? 'opening' : 'closing'
+        animation.reverse()
+      }
+      return
+    }
+
+    if (dropdown.open === open) {
+      return
+    }
+
+    opening = open
+    dropdown.open = true
+    dropdown.dataset.animating = open ? 'opening' : 'closing'
+    animation = content.animate(
+      { height: [`${content.offsetHeight}px`, '0px'] },
+      { duration: 500, easing: 'ease-in-out', direction: open ? 'reverse' : 'normal' }
+    )
+    animation.onfinish = () => finish(opening)
   }
 
-  details.dataset.closing = ''
-  details.animate({ height: [`${details.offsetHeight}px`, `${summary.offsetHeight}px`] }, { duration: 500, easing: 'ease-in-out' }).onfinish = () => {
-    details.open = false
-    delete details.dataset.closing
-  }
-})
+  summary.addEventListener('click', event => {
+    event.preventDefault()
+    setOpen(!(animation ? opening : dropdown.open))
+  })
+
+  return setOpen
+}
+
+const openCharacters = animateDropdown(details)
+animateDropdown(document.querySelector('.newspapers'))
 
 // "Meet the characters" opens them too, as does arriving at that address. Before the browser scrolls, so that there's room to.
 document.querySelector('a[href="#sewniverse-characters"]').addEventListener('click', () => {
-  details.open = true
+  openCharacters(true)
 })
 
 if (location.hash === '#sewniverse-characters') {

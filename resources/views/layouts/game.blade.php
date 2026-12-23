@@ -71,13 +71,15 @@
                         id="{{ $screenshotId }}"
                         popover="auto"
                         class="game__lightbox project__screenshot-popover"
+                        aria-modal="true"
                         aria-label="Screenshot {{ $loop->iteration }} of {{ $loop->count }}">
-                        <img src="{{ url($screenshot['image']) }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
+                        <img src="{{ url($screenshot['image']) }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" tabindex="-1" autofocus />
 
                         @if ($loop->count > 1)
                         <nav class="project__screenshot-pagination" aria-label="Screenshots" hidden>
                             <button
                                 type="button"
+                                class="popover__button"
                                 popovertarget="game-screenshot-{{ $loop->first ? $loop->count : $loop->index }}"
                                 popovertargetaction="show"
                                 data-project-screenshot="previous"
@@ -86,6 +88,7 @@
                             </button>
                             <button
                                 type="button"
+                                class="popover__button"
                                 popovertarget="game-screenshot-{{ $loop->last ? 1 : $loop->iteration + 1 }}"
                                 popovertargetaction="show"
                                 data-project-screenshot="next"

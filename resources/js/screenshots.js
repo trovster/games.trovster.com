@@ -5,6 +5,8 @@ const steps = {
 
 const popovers = document.querySelectorAll('.project__screenshot-popover')
 const buttons = document.querySelectorAll('[data-project-screenshot]')
+const openGallery = () => document.querySelector('.project__screenshot-popover:popover-open')
+const focusPage = popover => popover.querySelector('[autofocus]').focus({ preventScroll: true })
 
 // Only show the arrows when they fit beside the popover, with the same gap to the viewport edge.
 const fitArrows = popover => {
@@ -26,12 +28,15 @@ popovers.forEach(popover => {
   popover.addEventListener('toggle', event => {
     if (event.newState === 'open') {
       fitArrows(popover)
+      if (!popover.contains(document.activeElement)) {
+        focusPage(popover)
+      }
     }
   })
 })
 
 window.addEventListener('resize', () => {
-  const current = document.querySelector('.project__screenshot-popover:popover-open')
+  const current = openGallery()
 
   if (current) {
     fitArrows(current)
@@ -49,25 +54,53 @@ buttons.forEach(button => {
     }
 
     event.preventDefault()
-
-    // Focus is restored to this trigger when the popover closes. Moving it first stops the page scrolling mid-swap.
-    document.querySelector(`.project__screenshot-trigger[popovertarget="${target.id}"]`)?.focus({ preventScroll: true })
+    target.dispatchEvent(new CustomEvent('gallery-swap', {
+      detail: { from: current, direction: button.dataset.projectScreenshot }
+    }))
 
     // fitArrows measures the layout, which applies the swap before the transitions come back.
     document.documentElement.dataset.screenshotSwap = ''
     current.hidePopover()
+    // Give the new popover a return target without scrolling the grid.
+    document.querySelector(`.project__screenshot-trigger[popovertarget="${target.id}"]`)?.focus({ preventScroll: true })
     target.showPopover()
     fitArrows(target)
     delete document.documentElement.dataset.screenshotSwap
-    target.querySelector(`[data-project-screenshot="${button.dataset.projectScreenshot}"]`)?.focus()
+    target.querySelector(`[data-project-screenshot="${button.dataset.projectScreenshot}"]`)?.focus({ preventScroll: true })
   })
 })
 
-document.addEventListener('keydown', event => {
-  const step = steps[event.key]
-  const current = document.querySelector('.project__screenshot-popover:popover-open')
+document.addEventListener('focusin', event => {
+  const current = openGallery()
 
-  if (!step || !current) {
+  if (current && !current.contains(event.target)) {
+    focusPage(current)
+  }
+})
+
+document.addEventListener('keydown', event => {
+  const current = openGallery()
+  if (!current) {
+    return
+  }
+
+  if (event.key === 'Tab') {
+    event.preventDefault()
+    const visible = [...current.querySelectorAll('button:not(:disabled)')]
+      .filter(button => button.getClientRects().length && getComputedStyle(button).visibility === 'visible')
+    const index = visible.indexOf(document.activeElement)
+    const next = event.shiftKey ? visible[index - 1] ?? visible.at(-1) : visible[index + 1] ?? visible[0]
+
+    if (next) {
+      next.focus({ preventScroll: true })
+    } else {
+      focusPage(current)
+    }
+    return
+  }
+
+  const step = steps[event.key]
+  if (!step) {
     return
   }
 
@@ -79,7 +112,7 @@ document.addEventListener('keydown', event => {
 let swipe = null
 
 document.addEventListener('touchstart', event => {
-  const popover = document.querySelector('.project__screenshot-popover:popover-open')
+  const popover = openGallery()
   const [touch] = event.touches
 
   // Two fingers are zooming, and one finger on a zoomed page is looking around the screenshot.

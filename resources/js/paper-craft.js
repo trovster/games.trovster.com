@@ -1,4 +1,4 @@
-// The paper ball rolls off the left of the page, the plane and the boat leave by the right, and the lantern by the top. A moment later they're back for another go.
+// The paper ball rolls left, the plane flies to the bottom right, the boat floats right, and the lantern rises. A moment later they're back for another go.
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 const roll = (ball, picture) => {
@@ -11,18 +11,20 @@ const roll = (ball, picture) => {
 }
 
 const fly = (plane, picture) => {
-  const { left, width } = picture.getBoundingClientRect()
-  const far = document.documentElement.clientWidth - left + width * 0.25
-  const duration = 700 + far * 0.9
+  const { left, top, width, height } = picture.getBoundingClientRect()
+  const across = document.documentElement.clientWidth - left + width * 0.25
+  const down = document.documentElement.clientHeight - top + height * 0.25
+  const duration = 700 + Math.hypot(across, down) * 0.9
+  const dive = Math.atan2(down, across) * 180 / Math.PI + 18
 
-  // Drawn back, dipped to pick up speed, then up and away.
+  // Drawn back, dipped to pick up speed, then down and away.
   picture.animate({
-    translate: ['0 0', '0 0.25rem', '0 1.25rem', '0 -7rem'],
-    rotate: ['0deg', '-5deg', '9deg', '-16deg'],
+    translate: ['0 0', '0 0.25rem', '0 1.25rem', '0 2rem'],
+    rotate: ['0deg', '-5deg', '9deg', `${dive}deg`],
     offset: [0, 0.2, 0.5, 1],
     easing: 'ease-in-out'
   }, duration)
-  return plane.animate({ translate: ['0', '-1.75rem', `${far}px`], offset: [0, 0.2, 1], easing: ['ease-out', 'cubic-bezier(0.4, 0, 0.8, 0.8)'] }, duration)
+  return plane.animate({ translate: ['0 0', '-1.75rem 0', `${across}px ${down}px`], offset: [0, 0.2, 1], easing: ['ease-out', 'cubic-bezier(0.4, 0, 0.8, 0.8)'] }, duration)
 }
 
 const rise = (lantern, picture) => {
@@ -36,7 +38,7 @@ const rise = (lantern, picture) => {
 const float = (boat, picture) => {
   const { left, width } = picture.getBoundingClientRect()
   const far = document.documentElement.clientWidth - left + width * 0.25
-  const duration = 1500 + far * 2.5
+  const duration = 900 + far * 1.1
 
   // It bobs and rocks on the water all the way.
   picture.animate({
@@ -51,6 +53,9 @@ const listen = (toy, leave) => {
   let away = false
 
   toy.addEventListener('click', async () => {
+    toy.parentElement.querySelectorAll('button').forEach(button => button.classList.remove('paper-toys__front'))
+    toy.classList.add('paper-toys__front')
+
     if (away) {
       return
     }

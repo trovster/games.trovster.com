@@ -38,8 +38,8 @@ final class GamesTest extends TestCase
             'whoosh',
             'crumple-zone',
             'flick',
-            'lantern',
             'drift',
+            'lantern',
             'paper-zoo',
             // The Sewniverse, below that.
             'rocket-hop',
@@ -100,12 +100,30 @@ final class GamesTest extends TestCase
             self::assertLessThan(strpos($paperCraft, 'class="game-card"'), strpos($paperCraft, "paper-toys__{$toy}"));
         }
 
-        foreach (['whoosh', 'crumple-zone', 'flick', 'lantern', 'drift', 'paper-zoo'] as $game) {
+        $games = ['whoosh', 'crumple-zone', 'flick', 'drift', 'lantern', 'paper-zoo'];
+
+        foreach ($games as $game) {
             $card = "<a href=\"https://games.trovster.com/{$game}\" class=\"game-card\"";
 
             self::assertStringNotContainsString($card, $others);
             self::assertStringContainsString($card, $paperCraft);
             self::assertStringNotContainsString($card, $sewniverse);
+        }
+
+        self::assertLessThan(strpos($paperCraft, 'paper-toys__boat'), strpos($paperCraft, 'paper-toys__plane'));
+        self::assertMatchesRegularExpression('/<\/div>\s*<details class="newspapers">/', $paperCraft);
+        self::assertGreaterThan(strrpos($paperCraft, 'class="game-card"'), strpos($paperCraft, '<details class="newspapers">'));
+        [$newspaperHtml] = explode('</details>', explode('<details class="newspapers">', $paperCraft)[1]);
+        self::assertStringNotContainsString('<a ', $newspaperHtml);
+        preg_match_all('/alt="([^"]+) newspaper front page"/', $newspaperHtml, $newspapers);
+        self::assertSame(['Whoosh', 'Crumple Zone', 'Flick', 'Drift', 'Lantern', 'Paper Zoo'], $newspapers[1]);
+
+        foreach ($games as $game) {
+            self::assertStringContainsString("popovertarget=\"newspaper-{$game}\"", $newspaperHtml);
+            self::assertStringContainsString("<dialog popover=\"auto\" id=\"newspaper-{$game}\"", $newspaperHtml);
+            $size = getimagesize(self::buildPath("img/games/{$game}/newspaper.webp"));
+            self::assertIsArray($size);
+            self::assertSame([1050, 1485], array_slice($size, 0, 2));
         }
     }
 
@@ -147,7 +165,7 @@ final class GamesTest extends TestCase
         self::assertSame(['thimble', 'bob', 'denim', 'patch', 'scraps', 'needle', 'pom', 'tuft', 'mitten', 'cross', 'earth', 'mars', 'jupiter', 'venus'], $characters[1]);
         self::assertGreaterThan(strrpos($html, 'class="game-card"'), strpos($html, '<details class="characters">'));
         self::assertStringContainsString('or <a href="#sewniverse-characters">meet the characters</a>.', $html);
-        self::assertMatchesRegularExpression('/<summary>\s*<h3 id="sewniverse-characters">Characters<\/h3>/', $html);
+        self::assertMatchesRegularExpression('/<summary>\s*<h3 id="sewniverse-characters">Meet the characters<\/h3>/', $html);
 
         foreach ($characters[1] as $character) {
             self::assertStringContainsString("<img src=\"https://games.trovster.com/img/characters/{$character}.webp\" alt=\"", $html);

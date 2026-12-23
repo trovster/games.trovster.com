@@ -35,7 +35,7 @@ screenshots:
     - image: /img/games/lantern/screenshot-9.webp
       alt: "Paused, “Hanging in the air”, with the controls: click a lantern or use the arrow keys to push it, drag to look round, and press Space for a new one."
 enabled: true
-order: 27
+order: 28
 ---
 It's dusk in the school's assembly hall. Choose a paper, watch it build itself into a
 lantern, and float it round the hall. Then light another. There is no score, no timer
