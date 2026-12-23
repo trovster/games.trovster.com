@@ -411,6 +411,22 @@ body:has(.games-tiles) {
     }
 }
 
+/* From 1400px the main list fills the page, three across, and the rest stays in line with the header. Not with 100vw, which includes the scrollbar. */
+@media (min-width: 87.5rem) {
+    .games {
+        max-inline-size: none;
+    }
+
+    .games > :not(.games__lists),
+    .games__universe {
+        margin-inline: calc(50% - 34.5rem); /* half of the header's 72rem, without its padding */
+    }
+
+    .games__lists > .games__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* Above the paper games: a ball that rolls away and a plane that flies off, when they're clicked (js/paper-craft.js). */
 .paper-toys {
     display: flex;

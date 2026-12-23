@@ -55,7 +55,7 @@ final class GamesTest extends TestCase
             $html
         );
         self::assertStringContainsString(
-            '<img src="https://games.trovster.com/img/games/backcountry-run/artwork.webp" srcset="https://games.trovster.com/img/games/backcountry-run/artwork-600.webp 600w, https://games.trovster.com/img/games/backcountry-run/artwork-1200.webp 1200w, https://games.trovster.com/img/games/backcountry-run/artwork.webp 2400w" sizes="(min-width: 57rem) 33rem, calc(100vw - 4rem)" alt="" />',
+            '<img src="https://games.trovster.com/img/games/backcountry-run/artwork.webp" srcset="https://games.trovster.com/img/games/backcountry-run/artwork-600.webp 600w, https://games.trovster.com/img/games/backcountry-run/artwork-1200.webp 1200w, https://games.trovster.com/img/games/backcountry-run/artwork.webp 2400w" sizes="(min-width: 87.5rem) calc(33.3vw - 3.3rem), (min-width: 57rem) 33rem, calc(100vw - 4rem)" alt="" />',
             $html
         );
         self::assertStringContainsString('<body id="games" style="">', $html);

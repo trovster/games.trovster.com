@@ -37,7 +37,7 @@
         <div class="games__lists">
             <div class="games__grid">
                 @foreach ($others as $game)
-                @include('partials.game-card')
+                @include('partials.game-card', ['wide' => true])
                 @endforeach
             </div>
 
