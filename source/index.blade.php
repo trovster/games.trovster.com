@@ -47,14 +47,14 @@
                 <h2 id="paper-craft-title">Paper Craft: <em>Make sure you don’t get detention.</em></h2>
                 <div class="games__summary">
                     <p>
-                        Scrap paper: fold it, crumple it, throw it.
+                        Scrap paper: fold it, crumple it, flick it, float it.
                         These are quiet little games for when the teacher isn’t looking, all set in the same school.
-                        There are no points, no timers and nothing to unlock, so take as long as you like.
+                        There are no timers and nothing to unlock, so take as long as you like.
                     </p>
                     <p>
-                        Fold a plane, crease by crease, and let it glide across a sunny sports hall.
-                        Or screw up a sheet and aim for the bin, if the breeze from the window will let you.
-                        Missed? Nobody saw. Grab another sheet. There are more games to come.
+                        Glide a plane across the sports hall, fill the assembly hall with lanterns, or sail a boat round a very big puddle.
+                        Feeling competitive? Aim for the bin, flick a ball past the custard, or hop a paper frog round the library.
+                        Missed? Nobody saw. Grab another sheet.
                         <strong>What will you do in your free period?</strong>
                     </p>
                 </div>
