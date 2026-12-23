@@ -16,7 +16,7 @@ colours:
     accent: "#ffb95e"
 screenshots:
     - image: /img/games/crumple-zone/screenshot-1.webp
-      alt: "The Crumple Zone opening screen: a sheet of lined paper on a school desk, beside the choice of nine papers and five rooms."
+      alt: "The Crumple Zone opening screen: a sheet of lined paper on a school desk, beside the choice of nine papers and six rooms."
     - image: /img/games/crumple-zone/screenshot-2.webp
       alt: "A sheet of graph paper halfway to a ball, crumpling on the desk beside a pencil and a rubber."
     - image: /img/games/crumple-zone/screenshot-3.webp
@@ -30,7 +30,7 @@ screenshots:
     - image: /img/games/crumple-zone/screenshot-7.webp
       alt: "An orange ball falling past the basketball hoop in the Sports hall, seven baskets in a row, with a big yellow fan blowing."
     - image: /img/games/crumple-zone/screenshot-8.webp
-      alt: "Twelve in a row in a windy Classroom, with pink balls filling the bin and scattered on the floor around it."
+      alt: "Twelve in a row in the Science lab: a green ball drops towards a full bin, past a skeleton and the periodic table, as air from a vent in the floor blows ribbons straight up."
     - image: /img/games/crumple-zone/screenshot-9.webp
       alt: "Paused for breath in the Staff room, with the controls: flick up towards the bin, or aim with the arrow keys and throw with Space."
 enabled: true
@@ -40,7 +40,7 @@ Choose your paper, crumple it up and throw it in the bin. It would be easy if it
 weren't for the wind, which gets stronger with every basket in a row.
 
 - **Throw:** flick up towards the bin, or switch to dragging back and letting go. On a computer you can also aim with the arrow keys and throw with Space.
-- **Read the wind:** an open window, a desk fan, air conditioning, a draughty fire door or two enormous fans. Each of the five rooms has its own, and you can see it in the air, the curtains and the ribbons.
+- **Read the wind:** an open window, a desk fan, air conditioning, a vent in the floor, a draughty fire door or two enormous fans. Each of the six rooms has its own, and you can see it in the air, the curtains and the ribbons.
 - **Follow the trail:** every throw leaves a white line behind it, so you can see where the wind took it.
 - **Keep it going:** the wind is at its strongest after eight in a row, and a miss brings back the calm. Your best streak is saved for each room.
 - **Take a screenshot:** press the camera button, or C.
