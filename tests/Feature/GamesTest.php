@@ -39,6 +39,7 @@ final class GamesTest extends TestCase
             'crumple-zone',
             'flick',
             'lantern',
+            'drift',
             // The Sewniverse, below that.
             'rocket-hop',
             'bobble-up',
@@ -98,7 +99,7 @@ final class GamesTest extends TestCase
             self::assertLessThan(strpos($paperCraft, 'class="game-card"'), strpos($paperCraft, "paper-toys__{$toy}"));
         }
 
-        foreach (['whoosh', 'crumple-zone', 'flick', 'lantern'] as $game) {
+        foreach (['whoosh', 'crumple-zone', 'flick', 'lantern', 'drift'] as $game) {
             $card = "<a href=\"https://games.trovster.com/{$game}\" class=\"game-card\"";
 
             self::assertStringNotContainsString($card, $others);
@@ -252,7 +253,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(26, $matches[1]);
+        self::assertCount(27, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -278,6 +279,7 @@ final class GamesTest extends TestCase
             'cosmic-stitch',
             'crazy-cube-golf',
             'crumple-zone',
+            'drift',
             'flick',
             'foxtrot',
             'hairpin-heroes',
@@ -309,7 +311,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(28, $files);
+        self::assertCount(29, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
