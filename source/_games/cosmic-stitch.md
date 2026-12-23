@@ -3,7 +3,7 @@ title: Cosmic Stitch
 tagline: "Sew long, aliens."
 categories: [Arcade]
 sewniverse: true
-summary: "A Handmade Space Shooter."
+summary: "A Zippy Handmade Space Shooter."
 url: https://cosmic-stitch.games.trovster.com
 repository: https://github.com/trovster/cosmic-stitch
 logo: /img/games/cosmic-stitch/logo.webp
@@ -31,7 +31,7 @@ screenshots:
     - image: /img/games/cosmic-stitch/screenshot-7.webp
       alt: "Three saucers in pieces: tin plates and stuffing everywhere, and surprised green aliens floating off in their glass domes."
     - image: /img/games/cosmic-stitch/screenshot-8.webp
-      alt: "The results: Out of fuel! A new best of 656 metres, with 44 saucers unpicked and 44 of 71 shots hit."
+      alt: "The results: Out of fuel! A new best of 657 metres, with 42 saucers unpicked and 41 of 71 shots hit."
 enabled: true
 order: 23
 ---

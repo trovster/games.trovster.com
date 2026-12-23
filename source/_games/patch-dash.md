@@ -3,7 +3,7 @@ title: Patch Dash
 tagline: "Leap seam to seam."
 categories: [Arcade]
 sewniverse: true
-summary: "A Handmade Platformer."
+summary: "A Fun Handmade Platformer."
 url: https://patch-dash.games.trovster.com
 repository: https://github.com/trovster/patch-dash
 logo: /img/games/patch-dash/logo.webp
@@ -17,7 +17,7 @@ colours:
     accent: "#ffc531"
 screenshots:
     - image: /img/games/patch-dash/screenshot-1.webp
-      alt: "The Patch Dash opening screen: a girl in a bobble hat holds a scruffy puppy's lead, beside a patchwork quilt of twelve levels, five of them sewn on."
+      alt: "The Patch Dash opening screen: a scruffy puppy tied to a kennel with Patch over the door, beside a patchwork quilt of twelve levels, five of them sewn on."
     - image: /img/games/patch-dash/screenshot-2.webp
       alt: "Patch bouncing off a moth in a felt meadow, with two more moths and the runaway stitch ahead."
     - image: /img/games/patch-dash/screenshot-3.webp
@@ -31,7 +31,7 @@ screenshots:
     - image: /img/games/patch-dash/screenshot-7.webp
       alt: "Inside the sewing box: Patch leaps towards a ruler sliding along its string, with open scissors hanging ahead."
     - image: /img/games/patch-dash/screenshot-8.webp
-      alt: "The end: Caught it! Patch has his stitch back, with all three big buttons and 63 of 70 stitches."
+      alt: "The end: Caught it! Patch has his stitch back, and a girl in a bobble hat is there to meet him, with all three big buttons and 63 of 70 stitches."
 enabled: true
 order: 24
 ---

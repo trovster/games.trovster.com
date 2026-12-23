@@ -21,11 +21,11 @@ screenshots:
     - image: /img/games/button-fling/screenshot-2.webp
       alt: "Taking aim: a line of white stitches leads from Spool's cannon towards a house of rulers and cotton reels, with three moths at home."
     - image: /img/games/button-fling/screenshot-3.webp
-      alt: "A fence of upright rulers falls like dominoes, and three moths fly out."
+      alt: "The tug: arrows on the red yarn point back to Spool, and a button says Tug! A moth looks on from a ruler across two cotton reels."
     - image: /img/games/button-fling/screenshot-4.webp
-      alt: "A brown coat button bursts a matchbox on the sewing table, throwing out stuffing, rulers and moths."
+      alt: "A fence of upright rulers falls like dominoes, and three moths fly out."
     - image: /img/games/button-fling/screenshot-5.webp
-      alt: "All gone! A tug on the yarn brings the button back behind two button tins, where the last moth was hiding."
+      alt: "A brown coat button bursts a matchbox on the sewing table, throwing out stuffing, rulers and moths."
     - image: /img/games/button-fling/screenshot-6.webp
       alt: "At the washing line, cushions hung from clothes pegs swing up as a yellow button hits a house of reels."
     - image: /img/games/button-fling/screenshot-7.webp
@@ -42,7 +42,7 @@ Spool, a cotton reel robot with a tin cannon, would like them to leave. Fling
 buttons until every moth has flown off in a huff.
 
 - **Fling:** pull back anywhere to aim, and let go. The last shot stays marked in red stitches, so you can aim a little higher or lower.
-- **Tug:** every button is on yarn. Once it has touched something, tap to jerk it back through whatever is in the way.
+- **Tug:** every button is on yarn. Once it has touched something, arrows point back to Spool: tap to jerk it back through whatever is in the way.
 - **Knock it all down:** matchboxes crumple, reels roll, and button tins hardly move, so go over them and tug.
 - **Go further:** 24 levels in the garden, on the sewing table, at the washing line, where things swing, and on the Moon, where everything takes its time.
 
