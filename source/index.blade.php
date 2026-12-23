@@ -43,12 +43,15 @@
                         Every game here explores a new corner of it.
                     </p>
                     <p>
-                        Meet Thimble, a small, sturdy and very brave rocket, and Bob, a boy with an enormous head
-                        and a long way to climb. More friends are still in the sewing box, including a scruffy puppy,
-                        a prickly hedgehog and a cheeky alien, with more games to come.
+                        Meet Thimble, a small, sturdy and very brave rocket; Bob, a boy with an enormous head and a
+                        long way to climb; Patch, a scruffy puppy chasing a runaway stitch; and Spool, a robot with one
+                        big eye and a tin cannon. The prickly hedgehog and the cheeky alien are out of the sewing box
+                        too, so give everyone a turn. There are more games to come.
                         <strong>Follow the thread…</strong>
                     </p>
                 </div>
+
+                @include('partials.characters')
 
                 <div class="games__grid">
                     @foreach ($sewniverse as $game)
@@ -63,5 +66,6 @@
 
     @push('scripts')
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/filter.js') }}"></script>
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
     @endpush
 </x-layout>

@@ -25,6 +25,7 @@ Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -34,6 +35,18 @@ Each game is a Markdown file in `source/_games/`, its images in `source/img/game
 The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
 
 The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php`. It shows no particular game, so new ones don't date it. Its tiles, `resources/images/tiles.svg`, are also the pattern at the top and bottom of the home page, where they repeat every eight across and two down. After editing them, export `og-tiles.svg`, which tilts and crops them, over `og-tiles.webp` at 700 × 630 on a transparent background, from a browser: ImageMagick tilts them the wrong way.
+
+### The Sewniverse's characters
+
+The home page shows them above the Sewniverse's games, as models you can turn. `resources/views/partials/characters.blade.php` lists them. Each is a picture from `source/img/characters/` until it's nearly in view: then `resources/js/characters.js` loads three.js, the character's model from `source/models/` and the fabrics it's made of from `source/img/fabrics/`. The planets have no model: they are spheres, dressed in the fabrics of the same name. Without JavaScript or WebGL, the pictures stay.
+
+All of those files come from the games themselves, by `scripts/characters.mjs`. Its first lines say what it needs. After changing a character in a game:
+
+```sh
+node scripts/characters.mjs patch   # its model; without a name, all of them
+npm run build && vendor/bin/jigsaw build
+node scripts/characters.mjs pictures https://games.trovster.test
+```
 
 ## Icons
 

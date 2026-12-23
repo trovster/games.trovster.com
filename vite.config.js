@@ -10,6 +10,7 @@ export default defineConfig({
     jigsaw({
       input: [
         'resources/css/games.css',
+        'resources/js/characters.js',
         'resources/js/favicon.js',
         'resources/js/filter.js',
         'resources/js/logo.js',

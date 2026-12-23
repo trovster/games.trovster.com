@@ -96,6 +96,25 @@ final class GamesTest extends TestCase
         }
     }
 
+    /** Each has a picture, which is all there is without WebGL, and either a model or a planet's fabrics. */
+    #[Test]
+    public function indexIntroducesTheSewniversesCharactersAboveItsGames(): void
+    {
+        $html = (string) strstr(self::page('/'), '<section id="sewniverse"');
+        $source = dirname(__DIR__, 2) . '/source';
+
+        preg_match_all('/data-character="([a-z]+)"/', $html, $characters);
+
+        self::assertCount(16, $characters[1]);
+        self::assertLessThan(strpos($html, 'class="game-card"'), strpos($html, 'class="characters"'));
+
+        foreach ($characters[1] as $character) {
+            self::assertStringContainsString("<img src=\"https://games.trovster.com/img/characters/{$character}.webp\" alt=\"", $html);
+            self::assertFileExists("{$source}/img/characters/{$character}.webp");
+            self::assertTrue(is_file("{$source}/models/{$character}.glb") || is_file("{$source}/img/fabrics/{$character}_h.webp"), $character);
+        }
+    }
+
     #[Test]
     public function ogImage(): void
     {

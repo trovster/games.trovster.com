@@ -287,6 +287,73 @@ body:has(.games-tiles) {
     }
 }
 
+/* The Sewniverse's characters: a picture of each, then a model to turn (js/characters.js). */
+.characters {
+    display: grid;
+    gap: 2rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 4rem;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+
+    @media (min-width: 57rem) {
+        gap: 2.5rem 2rem;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    h3,
+    p {
+        margin: 0;
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+
+    h3 {
+        margin-block-start: 0.5rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    p {
+        font-size: 0.875rem;
+        opacity: 0.8;
+    }
+}
+
+.characters__stage {
+    position: relative;
+    aspect-ratio: 1;
+
+    &[data-ready] {
+        cursor: grab;
+        touch-action: pan-y; /* across turns it, and up and down still scroll the page */
+        user-select: none;
+        -webkit-touch-callout: none;
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        img {
+            visibility: hidden;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--game-text);
+        outline-offset: 0.2rem;
+    }
+
+    img,
+    canvas {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+    }
+}
+
 /* The card zooms, while the artwork zooms within its frame and the logo lifts on its own. */
 .game-card {
     --game-card-zoom: 1.02; /* single column: the card is wide, so a small zoom goes a long way */
