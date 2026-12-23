@@ -41,7 +41,9 @@ Whatever you do ends up on tomorrow's front page.
 - **Throw:** tap the right side of the screen, or press Space. The paper keeps the speed of the bike, so let go before you reach the door.
 - **Get paid:** 10p for the doorstep and 25p through the letterbox. Break a customer's window and it costs you 50p.
 - **Keep your customers:** miss one and they cancel. A perfect day wins you a new one.
-- **Read the paper:** each front page warns you what's new tomorrow, from an escaped dog to a hole in the road. Three crashes in a week and you're sacked.
+- **Read the paper:** each front page warns you what's new tomorrow, from an escaped dog to a hole in the road.
+- **Keep your job:** you start with three lives and get another every morning. Run out and you're sacked.
+- **Take a screenshot:** press the camera button, or C.
 
 Everybody gets the same street and the same weeks, so your best pay is a fair
 comparison. It plays on phones and tablets, held either way up, and once it has
