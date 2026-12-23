@@ -13,8 +13,8 @@ export default defineConfig({
         'resources/js/characters.js',
         'resources/js/favicon.js',
         'resources/js/filter.js',
-        'resources/js/logo.js',
-        'resources/js/screenshots.js'
+        'resources/js/screenshots.js',
+        'resources/js/tiles.js'
       ],
       refresh: {
         files: ['config*.php', 'bootstrap.php', 'source/**/*.{md,php}', 'resources/views/**', 'resources/icons/**', 'src/**']

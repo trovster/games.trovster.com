@@ -100,6 +100,16 @@ svg {
     transition: rotate 0.2s var(--game-ease), background-color 0.2s var(--game-ease), color 0.2s var(--game-ease);
 }
 
+/* A tile from the share image, in a new colour each time: js/tiles.js picks it, and says when. */
+.games-header__logo[data-tile] > span:first-child,
+[data-tile] > .characters__toggle {
+    border-color: var(--game-text);
+    background-color: var(--tile-background);
+    color: var(--tile-text);
+    rotate: -4deg;
+    text-shadow: none;
+}
+
 .games-header__logo {
     display: inline-flex;
     align-items: center;
@@ -109,15 +119,6 @@ svg {
         display: block;
         font-size: 0.625rem;
         opacity: 0.75;
-    }
-
-    /* A tile from the share image, in a new colour each time: js/tile.js picks it. */
-    &:is(:hover, :focus-visible) > span:first-child {
-        border-color: var(--game-text);
-        background-color: var(--tile-background, transparent);
-        color: var(--tile-text, inherit);
-        rotate: -4deg;
-        text-shadow: none;
     }
 }
 
@@ -141,6 +142,14 @@ body:has(.games-tiles) {
             padding: 0.5rem 1rem;
             border: 2px solid currentColor;
             background-color: var(--game-background);
+            transition: background-color 0.2s var(--game-ease), color 0.2s var(--game-ease);
+
+            &[data-tile] {
+                border-color: var(--game-text);
+                background-color: var(--tile-background);
+                color: var(--tile-text);
+                text-decoration: none;
+            }
         }
     }
 }
@@ -362,23 +371,17 @@ body:has(.games-tiles) {
             outline-offset: 0.5rem;
         }
 
-        &:hover .characters__toggle {
-            rotate: -4deg;
-        }
-
         svg {
             transition: rotate 0.2s var(--game-ease);
         }
     }
 
-    &[open] summary svg {
+    &[open]:not([data-closing]) summary svg {
         rotate: 180deg;
     }
 
-    .characters__toggle {
-        border-color: var(--game-text);
-        background-color: var(--tile-background, transparent);
-        color: var(--tile-text, inherit);
+    &[data-closing] {
+        overflow: clip;
     }
 
     h3 {

@@ -1,7 +1,6 @@
-import { repaint } from './tile.js'
-
 // The Sewniverse's characters, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
 const details = document.querySelector('.characters')
+const summary = details.querySelector('summary')
 const list = details.querySelector('ul')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const circle = Math.PI * 2
@@ -211,8 +210,24 @@ list.querySelectorAll('[data-character]').forEach(element => {
   views.observe(element)
 })
 
-// A new colour each time, as the logo has.
-details.addEventListener('toggle', () => repaint(details.querySelector('.characters__toggle')))
+// Closing makes the page shorter, which can move it, so it takes a moment. CSS alone can't do this smoothly in every browser yet.
+summary.addEventListener('click', event => {
+  if (!details.open || calm.matches) {
+    return
+  }
+
+  event.preventDefault()
+
+  if ('closing' in details.dataset) {
+    return
+  }
+
+  details.dataset.closing = ''
+  details.animate({ height: [`${details.offsetHeight}px`, `${summary.offsetHeight}px`] }, { duration: 500, easing: 'ease-in-out' }).onfinish = () => {
+    details.open = false
+    delete details.dataset.closing
+  }
+})
 
 // "Meet the characters" opens them too, as does arriving at that address. Before the browser scrolls, so that there's room to.
 document.querySelector('a[href="#sewniverse-characters"]').addEventListener('click', () => {

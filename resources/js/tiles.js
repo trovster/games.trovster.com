@@ -12,10 +12,21 @@ const colours = [
 ]
 
 // Never the same colour twice in a row, which would look as if nothing had been picked.
-export const repaint = element => {
+const paint = element => {
   const others = colours.filter(([background]) => background !== element.style.getPropertyValue('--tile-background'))
   const [background, text] = others[Math.floor(Math.random() * others.length)]
 
   element.style.setProperty('--tile-background', background)
   element.style.setProperty('--tile-text', text)
+  element.dataset.tile = ''
 }
+
+const clear = element => delete element.dataset.tile
+
+// Coloured while the pointer is over it, a finger is on it, or the keyboard has reached it. Not by :hover, which touch screens keep after a tap.
+document.querySelectorAll('.games-header a, .characters summary').forEach(element => {
+  element.addEventListener('pointerenter', () => paint(element))
+  element.addEventListener('pointerleave', () => element.matches(':focus-visible') || clear(element))
+  element.addEventListener('focus', () => element.matches(':focus-visible') && paint(element))
+  element.addEventListener('blur', () => clear(element))
+})

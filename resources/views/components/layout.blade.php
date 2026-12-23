@@ -22,7 +22,8 @@
 
     <body id="games" style="{{ $style }}">
         <header class="games-header">
-            <a href="{{ url('/') }}" class="games-header__logo">
+            {{-- On the home page it goes to the top, without loading the page again. --}}
+            <a href="{{ trim($page->getPath(), '/') === '' ? '#' : url('/') }}" class="games-header__logo">
                 <span>TM</span>
                 <span>Games <small>AI-Built</small></span>
             </a>
@@ -33,7 +34,7 @@
             {{ $slot }}
         </main>
 
-        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/logo.js') }}"></script>
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/tiles.js') }}"></script>
         @stack('scripts')
     </body>
 </html>
