@@ -88,6 +88,13 @@ document.addEventListener('touchstart', event => {
     : null
 }, { passive: true })
 
+// The page behind stays put: iPhones don't always respect its `overflow: hidden`.
+document.addEventListener('touchmove', event => {
+  if (swipe && event.cancelable) {
+    event.preventDefault()
+  }
+}, { passive: false })
+
 document.addEventListener('touchend', event => {
   if (!swipe) {
     return

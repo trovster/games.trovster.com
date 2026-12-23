@@ -742,6 +742,8 @@ body:has(.games-tiles) {
 
 /* Swiping between screenshots shouldn't also go back or forward in the browser's history. */
 :root:has(.project__screenshot-popover:popover-open) {
+    overflow: hidden; /* the page behind stays put, and keeps the scrollbar's space so that it doesn't jump */
+    scrollbar-gutter: stable;
     overscroll-behavior-x: none;
 }
 
