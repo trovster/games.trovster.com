@@ -45,6 +45,7 @@ and nothing to unlock.
 - **Push:** tap a lantern and it goes away from your finger, so tap its left side and it goes right. Every tap lifts it too, and then it sinks very slowly until it rests on the floor, still lit.
 - **Catch:** if it hits a wall it falls, gently, until you tap it.
 - **Light more:** have up to 12 at once. Each colour of paper gives its own light, on the walls, the floor and the bunting.
+- **Switch:** the two arrows, or E, choose the next lantern, which is the one the arrow keys push.
 - **Take a screenshot:** press the camera button, or C.
 
 It's set in the same school as Whoosh, Crumple Zone and Flick, with the same nine papers.
