@@ -41,6 +41,7 @@ final class GamesTest extends TestCase
             'bobble-up',
             'cosmic-stitch',
             'patch-dash',
+            'button-fling',
         ], $matches[1]);
         self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
         self::assertStringContainsString('<small>AI-Built</small>', $html);
@@ -87,7 +88,7 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<a href="#sewniverse">Sewniverse</a>', $others);
         self::assertStringContainsString('The Sewniverse: <em>Where Every Thread Leads Somewhere</em></h2>', $sewniverse);
 
-        foreach (['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash'] as $game) {
+        foreach (['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling'] as $game) {
             $card = "<a href=\"https://games.trovster.com/{$game}\" class=\"game-card\"";
 
             self::assertStringNotContainsString($card, $others);
@@ -193,7 +194,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(23, $matches[1]);
+        self::assertCount(24, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -215,6 +216,7 @@ final class GamesTest extends TestCase
             'backcountry-run',
             'balloon-bonk',
             'bobble-up',
+            'button-fling',
             'cosmic-stitch',
             'crazy-cube-golf',
             'crumple-zone',
@@ -247,7 +249,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(25, $files);
+        self::assertCount(26, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
