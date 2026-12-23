@@ -15,11 +15,12 @@ final class SupportTest extends TestCase
     #[Test]
     public function styleKeepsOnlyKnownHexColours(): void
     {
-        self::assertSame('--game-background: #3b2a6b; --game-accent: #FF9A1F;', GameStyle::fromColours([
+        self::assertSame('--game-background: #3b2a6b; --game-accent: #FF9A1F; --game-border: #000000;', GameStyle::fromColours([
             'background' => '#3b2a6b',
             'text' => 'red; background-image: url(x)',
             'accent' => '#FF9A1F',
             'border' => '#000000',
+            'shadow' => '#000000',
         ]));
         self::assertSame('', GameStyle::fromColours(null));
     }

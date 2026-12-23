@@ -14,6 +14,7 @@ colours:
     background: "#a8201a"
     text: "#fff4d7"
     accent: "#ffca2b"
+    border: "#172135"
 screenshots:
     - image: /img/games/marble-arch-rivals/screenshot-1.webp
       alt: "The Marble Arch Rivals opening screen: a big red and yellow glass marble rolling out from under Marble Arch, beside the choice of marble, track and field."

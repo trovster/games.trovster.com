@@ -29,7 +29,7 @@ Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root
 
 ## Content
 
-Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
+Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. An optional `border` colours the card's border on the home page, for artwork that blends into `background`. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
 
 The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
 

@@ -12,7 +12,7 @@ final class GameStyle
     public static function fromColours(mixed $colours): string
     {
         return Collection::make(is_iterable($colours) ? $colours : [])
-            ->only(['background', 'text', 'accent'])
+            ->only(['background', 'text', 'accent', 'border'])
             ->filter(static fn (mixed $colour): bool => is_string($colour) && preg_match('/^#[0-9a-f]{3,8}$/i', $colour) === 1)
             ->map(static fn (string $colour, string $name): string => "--game-{$name}: {$colour};")
             ->implode(' ');

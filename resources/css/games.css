@@ -292,7 +292,7 @@ body:has(.games-tiles) {
         content: "";
         position: absolute;
         inset: 0;
-        background-color: var(--game-background);
+        background-color: var(--game-border, var(--game-background));
         transition: background-color 0.3s var(--game-ease);
     }
 
