@@ -13,6 +13,7 @@ export default defineConfig({
         'resources/js/characters.js',
         'resources/js/favicon.js',
         'resources/js/filter.js',
+        'resources/js/paper-craft.js',
         'resources/js/screenshots.js',
         'resources/js/tiles.js'
       ],

@@ -1,5 +1,5 @@
 const filter = document.querySelector('.games__filter')
-const cards = document.querySelectorAll('.game-card:not(#sewniverse *)')
+const cards = document.querySelectorAll('.game-card:not(.games__universe *)')
 
 // Named, so the browser can follow each card to its new place.
 cards.forEach((card, index) => {

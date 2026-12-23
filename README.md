@@ -30,11 +30,15 @@ Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root
 
 ## Content
 
-Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `sewniverse: true` moves the game from the main list to the Sewniverse section at the bottom of the home page, which the filters leave alone. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. An optional `border` colours the card's border on the home page, for artwork that blends into `background`. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
+Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `paperCraft: true` moves the game from the main list to the Paper Craft section below it on the home page, and `sewniverse: true` to the Sewniverse section below that. The filters leave both alone. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. An optional `border` colours the card's border on the home page, for artwork that blends into `background`. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
 
 The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
 
 The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php`. It shows no particular game, so new ones don't date it. Its tiles, `resources/images/tiles.svg`, are also the pattern at the top and bottom of the home page, where they repeat every eight across and two down. After editing them, export `og-tiles.svg`, which tilts and crops them, over `og-tiles.webp` at 700 × 630 on a transparent background, from a browser: ImageMagick tilts them the wrong way.
+
+### Paper Craft's ball and plane
+
+The ball and the plane above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, and a red Dart from Whoosh's `PlaneView`. The ball is lit from where you look, so that turning the picture (`resources/js/paper-craft.js`) looks the same as rolling the ball. `lettering.svg`, on the button, uses the letters from Crumple Zone's `brand/make.mjs`, with an A, an F and a T to match.
 
 ### The Sewniverse's characters
 

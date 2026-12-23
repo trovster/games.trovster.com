@@ -2,6 +2,7 @@
 title: Crumple Zone
 tagline: "How good is your aim?"
 categories: [Arcade, Relaxing]
+paperCraft: true
 summary: "A Windy Waste-Paper-Basket Game."
 url: https://crumple-zone.games.trovster.com
 repository: https://github.com/trovster/crumple-zone

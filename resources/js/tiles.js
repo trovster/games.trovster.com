@@ -24,7 +24,7 @@ const paint = element => {
 const clear = element => delete element.dataset.tile
 
 // Coloured while the pointer is over it, a finger is on it, or the keyboard has reached it. Not by :hover, which touch screens keep after a tap.
-document.querySelectorAll('.games-header a, .characters summary').forEach(element => {
+document.querySelectorAll('.games-header a, .games__filter label, .games__top, .characters summary').forEach(element => {
   element.addEventListener('pointerenter', () => paint(element))
   element.addEventListener('pointerleave', () => element.matches(':focus-visible') || clear(element))
   element.addEventListener('focus', () => element.matches(':focus-visible') && paint(element))

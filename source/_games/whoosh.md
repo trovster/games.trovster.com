@@ -2,6 +2,7 @@
 title: Whoosh
 tagline: "Fold, throw, fly."
 categories: [Relaxing]
+paperCraft: true
 summary: "A Relaxing Paper-Plane Game."
 url: https://whoosh.games.trovster.com
 repository: https://github.com/trovster/whoosh

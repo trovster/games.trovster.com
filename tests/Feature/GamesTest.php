@@ -24,8 +24,6 @@ final class GamesTest extends TestCase
             'peak-alpine-rush',
             'hairpin-heroes',
             'soar',
-            'whoosh',
-            'crumple-zone',
             'transporter',
             'tiny-tarmac',
             'shoebox-skatepark',
@@ -36,7 +34,10 @@ final class GamesTest extends TestCase
             'roll',
             'puck-around',
             'marble-arch-rivals',
-            // The Sewniverse, below the rest.
+            // Paper Craft, below the rest.
+            'whoosh',
+            'crumple-zone',
+            // The Sewniverse, below that.
             'rocket-hop',
             'bobble-up',
             'cosmic-stitch',
@@ -69,7 +70,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function indexFiltersTheGamesByCategory(): void
     {
-        $html = (string) strstr(self::page('/'), '<section id="sewniverse"', true);
+        $html = (string) strstr(self::page('/'), '<section id="paper-craft"', true);
 
         preg_match_all('/class="game-card" [^>]*data-categories="([^"]+)"/', $html, $games);
         preg_match_all('/<input type="radio" name="category" value="([^"]*)"/', $html, $filters);
@@ -77,6 +78,37 @@ final class GamesTest extends TestCase
         self::assertCount(substr_count($html, 'class="game-card"'), $games[1]);
         self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle'], $filters[1]);
         self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
+    }
+
+    /** Its games are only in its own section, which the first button above the filters scrolls to, with the ball and the plane before them. */
+    #[Test]
+    public function indexKeepsThePaperCraftGamesInTheirOwnSection(): void
+    {
+        [$others, $rest] = explode('<section id="paper-craft"', self::page('/'));
+        [$paperCraft, $sewniverse] = explode('<section id="sewniverse"', $rest);
+
+        self::assertMatchesRegularExpression('/<a href="#paper-craft" class="mat-button">\s*<img src="[^"]+" alt="Paper Craft" [^>]+>\s*<\/a>\s*<a href="#sewniverse"/', $others);
+        self::assertStringContainsString('Paper Craft: <em>Make sure you don’t get detention.</em></h2>', $paperCraft);
+        self::assertStringContainsString('<strong>What will you do in your free period?</strong>', $paperCraft);
+        self::assertLessThan(strpos($paperCraft, 'class="game-card"'), strpos($paperCraft, 'class="paper-toys__ball"'));
+        self::assertLessThan(strpos($paperCraft, 'class="game-card"'), strpos($paperCraft, 'class="paper-toys__plane"'));
+
+        foreach (['whoosh', 'crumple-zone'] as $game) {
+            $card = "<a href=\"https://games.trovster.com/{$game}\" class=\"game-card\"";
+
+            self::assertStringNotContainsString($card, $others);
+            self::assertStringContainsString($card, $paperCraft);
+            self::assertStringNotContainsString($card, $sewniverse);
+        }
+    }
+
+    #[Test]
+    public function indexHasAButtonBackToTheTopAfterEachListOfGames(): void
+    {
+        foreach (preg_split('/<section id="(?:paper-craft|sewniverse)"/', self::page('/')) ?: [] as $list) {
+            self::assertSame(1, substr_count($list, '<a href="#" class="games__top" aria-label="Back to top">'));
+            self::assertGreaterThan(strrpos($list, 'class="game-card"'), strpos($list, 'class="games__top"'));
+        }
     }
 
     /** Its games are only in its own section, which the button above the filters scrolls to. */

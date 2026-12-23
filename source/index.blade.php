@@ -1,4 +1,5 @@
 @php([$sewniverse, $others] = $games->partition(fn ($game) => $game->sewniverse === true))
+@php([$paperCraft, $others] = $others->partition(fn ($game) => $game->paperCraft === true))
 <x-layout :$page>
     <div class="games-tiles games-tiles--top"></div>
 
@@ -17,6 +18,9 @@
         </div>
 
         <nav class="games__universes" aria-label="Universes">
+            <a href="#paper-craft" class="mat-button">
+                <img src="{{ url('img/paper-craft/lettering.svg') }}" alt="Paper Craft" width="940" height="128" />
+            </a>
             <a href="#sewniverse" class="felt-button">Sewniverse</a>
         </nav>
 
@@ -37,7 +41,44 @@
                 @endforeach
             </div>
 
-            <section id="sewniverse" class="games__sewniverse" aria-labelledby="sewniverse-title">
+            <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
+
+            <section id="paper-craft" class="games__universe" aria-labelledby="paper-craft-title">
+                <h2 id="paper-craft-title">Paper Craft: <em>Make sure you don’t get detention.</em></h2>
+                <div class="games__summary">
+                    <p>
+                        Scrap paper: fold it, crumple it, throw it.
+                        These are quiet little games for when the teacher isn’t looking, all set in the same school.
+                        There are no points, no timers and nothing to unlock, so take as long as you like.
+                    </p>
+                    <p>
+                        Fold a plane, crease by crease, and let it glide across a sunny sports hall.
+                        Or screw up a sheet and aim for the bin, if the breeze from the window will let you.
+                        Missed? Nobody saw. Grab another sheet. There are more games to come.
+                        <strong>What will you do in your free period?</strong>
+                    </p>
+                </div>
+
+                {{-- js/paper-craft.js sends them off the page, and brings them back. --}}
+                <div class="paper-toys">
+                    <button type="button" class="paper-toys__ball" aria-label="Roll the paper ball away">
+                        <img src="{{ url('img/paper-craft/ball.webp') }}" alt="" width="288" height="288" loading="lazy" draggable="false" />
+                    </button>
+                    <button type="button" class="paper-toys__plane" aria-label="Throw the paper plane">
+                        <img src="{{ url('img/paper-craft/plane.webp') }}" alt="" width="560" height="194" loading="lazy" draggable="false" />
+                    </button>
+                </div>
+
+                <div class="games__grid">
+                    @foreach ($paperCraft as $game)
+                    @include('partials.game-card')
+                    @endforeach
+                </div>
+
+                <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
+            </section>
+
+            <section id="sewniverse" class="games__universe" aria-labelledby="sewniverse-title">
                 <h2 id="sewniverse-title">The Sewniverse: <em>Where Every Thread Leads Somewhere</em></h2>
                 <div class="games__summary">
                     <p>
@@ -62,6 +103,8 @@
                 </div>
 
                 @include('partials.characters')
+
+                <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
             </section>
         </div>
     </section>
@@ -71,5 +114,6 @@
     @push('scripts')
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/filter.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/paper-craft.js') }}"></script>
     @endpush
 </x-layout>

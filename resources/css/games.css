@@ -90,6 +90,7 @@ svg {
 }
 
 .games-header__logo > span:first-child,
+.games__top,
 .characters__toggle {
     display: grid;
     inline-size: 2.75rem;
@@ -102,6 +103,7 @@ svg {
 
 /* A tile from the share image, in a new colour each time: js/tiles.js picks it, and says when. */
 .games-header__logo[data-tile] > span:first-child,
+.games__top[data-tile],
 [data-tile] > .characters__toggle {
     border-color: var(--game-text);
     background-color: var(--tile-background);
@@ -228,35 +230,19 @@ body:has(.games-tiles) {
     flex-wrap: wrap;
     gap: 1rem;
     margin-block-end: 3rem;
+    container-type: inline-size;
 }
 
-/* A piece of felt, sewn on: the same as the buttons in the Sewniverse's games. */
-.felt-button {
+.felt-button,
+.mat-button {
+    --unit: clamp(0.675rem, (100cqi - 1.1rem) / 27, 1rem); /* the two are 27 wide, with a gap of 1rem: side by side down to a 360px screen */
+
     position: relative;
     display: inline-grid;
     place-items: center;
-    min-block-size: 3.75rem;
-    padding: 0.5625rem 2.375rem 0.4375rem;
-    border-radius: 2rem;
-    background: #ffc531 url("../../source/img/fabrics/felt.webp") 0 0 / 12.5rem;
-    background-blend-mode: soft-light;
-    box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.6), inset 0 -4px 6px rgb(0 0 0 / 0.14), 0 3px 0 rgb(0 0 0 / 0.22), 0 7px 16px rgb(0 0 0 / 0.34);
-    color: #4a1a26;
-    font: 800 1.5625rem/1.35 "Grandstander Variable", system-ui, sans-serif;
+    min-block-size: max(2.75rem, calc(3.75 * var(--unit)));
     text-decoration: none;
     transition: translate 0.09s, scale 0.09s, box-shadow 0.09s, filter 0.15s;
-
-    &::after {
-        content: "";
-        position: absolute;
-        inset: 5px;
-        border: 2px dashed rgb(74 26 38 / 0.45);
-        border-radius: 1.625rem;
-    }
-
-    &:hover {
-        filter: brightness(1.04);
-    }
 
     &:active {
         translate: 0 2px;
@@ -267,6 +253,63 @@ body:has(.games-tiles) {
     &:focus-visible {
         outline: 3px solid var(--game-text);
         outline-offset: 3px;
+    }
+}
+
+/* A piece of the blue cutting mat from Whoosh, ruled every half a unit and heavier every fifth. The lettering is folded from a strip of paper, as Whoosh's is. */
+.mat-button {
+    padding: calc(0.625 * var(--unit));
+    border-radius: calc(0.5 * var(--unit));
+    background-color: #1f5f9f;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.3), 0 3px 0 #174a7d, 0 7px 16px rgb(0 0 0 / 0.34);
+
+    &::before {
+        --mat-line: rgb(214 232 246 / 0.16);
+        --mat-heavy: rgb(214 232 246 / 0.36);
+
+        content: "";
+        grid-area: 1 / 1;
+        inline-size: calc(12.5 * var(--unit) + 1px); /* whole squares, and the last line */
+        block-size: calc(2.5 * var(--unit) + 1px);
+        background:
+            linear-gradient(var(--mat-heavy) 1px, transparent 0) 0 0 / calc(2.5 * var(--unit)) calc(2.5 * var(--unit)),
+            linear-gradient(90deg, var(--mat-heavy) 1px, transparent 0) 0 0 / calc(2.5 * var(--unit)) calc(2.5 * var(--unit)),
+            linear-gradient(var(--mat-line) 1px, transparent 0) 0 0 / calc(0.5 * var(--unit)) calc(0.5 * var(--unit)),
+            linear-gradient(90deg, var(--mat-line) 1px, transparent 0) 0 0 / calc(0.5 * var(--unit)) calc(0.5 * var(--unit));
+    }
+
+    img {
+        position: relative;
+        grid-area: 1 / 1;
+        inline-size: calc(9.75 * var(--unit));
+        block-size: auto;
+    }
+
+    &:hover {
+        filter: brightness(1.1);
+    }
+}
+
+/* A piece of felt, sewn on: the same as the buttons in the Sewniverse's games. */
+.felt-button {
+    padding: calc(0.5625 * var(--unit)) calc(2.375 * var(--unit)) calc(0.4375 * var(--unit));
+    border-radius: calc(2 * var(--unit));
+    background: #ffc531 url("../../source/img/fabrics/felt.webp") 0 0 / calc(12.5 * var(--unit));
+    background-blend-mode: soft-light;
+    box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.6), inset 0 -4px 6px rgb(0 0 0 / 0.14), 0 3px 0 rgb(0 0 0 / 0.22), 0 7px 16px rgb(0 0 0 / 0.34);
+    color: #4a1a26;
+    font: 800 calc(1.5625 * var(--unit))/1.35 "Grandstander Variable", system-ui, sans-serif;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border: 2px dashed rgb(74 26 38 / 0.45);
+        border-radius: calc(1.625 * var(--unit));
+    }
+
+    &:hover {
+        filter: brightness(1.04);
     }
 }
 
@@ -292,8 +335,9 @@ body:has(.games-tiles) {
         border: 2px solid var(--game-text);
         transition: background-color 0.2s var(--game-ease), color 0.2s var(--game-ease);
 
-        &:hover {
-            background-color: color-mix(in srgb, var(--game-text) 12%, transparent);
+        &[data-tile] {
+            background-color: var(--tile-background);
+            color: var(--tile-text);
         }
 
         &:has(:checked) {
@@ -322,15 +366,37 @@ body:has(.games-tiles) {
     min-block-size: 100vh; /* a short list never shortens the page enough to scroll the filter from under the pointer */
 }
 
-/* Below the other games, and never filtered: the "Sewniverse" button above the filters scrolls here. */
-.games__sewniverse {
+/* Below the other games, and never filtered: the buttons above the filters scroll here. */
+.games__universe {
     margin-block-start: 5rem;
     scroll-margin-block-start: 2rem;
-    view-transition-name: sewniverse; /* glides with the cards as the list above it changes length */
+}
+
+/* Back to the top of the page, after each list of games. */
+.games__top {
+    margin: 2rem auto 0;
+
+    &:focus-visible {
+        outline: 2px solid var(--game-text);
+        outline-offset: 0.2rem;
+    }
+}
+
+/* They glide with the cards as the list above them changes length. */
+.games__lists > .games__top {
+    view-transition-name: games-top;
+}
+
+#paper-craft {
+    view-transition-name: paper-craft;
+}
+
+#sewniverse {
+    view-transition-name: sewniverse;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    :root:has(.games__sewniverse) {
+    :root:has(.games__universe) {
         scroll-behavior: smooth;
     }
 }
@@ -343,6 +409,59 @@ body:has(.games-tiles) {
     @media (min-width: 57rem) {
         row-gap: 2rem;
     }
+}
+
+/* Above the paper games: a ball that rolls away and a plane that flies off, when they're clicked (js/paper-craft.js). */
+.paper-toys {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 6vw, 3rem);
+    margin-block-end: 3rem;
+
+    /* They need JavaScript, so they only show with it. */
+    @media (scripting: none) {
+        display: none;
+    }
+
+    button {
+        position: relative;
+        z-index: 2; /* over the cards on its way past, even one that's zoomed in */
+        padding: 0;
+        border: 0;
+        background: none;
+        filter: drop-shadow(2px 6px 5px rgb(0 0 0 / 0.35));
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+
+        &:focus-visible {
+            outline: 2px solid var(--game-text);
+            outline-offset: 0.5rem;
+        }
+
+        &:hover img {
+            scale: 1.06;
+        }
+    }
+
+    img {
+        inline-size: 100%;
+        block-size: auto;
+        transition: scale 0.25s var(--game-ease);
+    }
+}
+
+/* As wide as the page, so the plane flies off the side without making it wider. */
+main:has(.paper-toys) {
+    overflow-x: clip;
+}
+
+.paper-toys__ball {
+    inline-size: clamp(5rem, 20vw, 7rem);
+}
+
+.paper-toys__plane {
+    inline-size: clamp(9rem, 38vw, 14rem);
 }
 
 /* The Sewniverse's characters, in a dropdown: a picture of each, then a model to spin (js/characters.js). */
