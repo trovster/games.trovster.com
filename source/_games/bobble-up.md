@@ -16,21 +16,21 @@ colours:
     accent: "#ffc531"
 screenshots:
     - image: /img/games/bobble-up/screenshot-1.webp
-      alt: "The Bobble Up opening screen: Bob, a knitted doll with an enormous head on a spring, standing in a felt garden beside the Bounce button."
+      alt: "The Bobble Up opening screen: Bob, a knitted doll with an enormous head, standing in a felt garden beside the Bounce button."
     - image: /img/games/bobble-up/screenshot-2.webp
-      alt: "Setting off from the garden: Bob leans into a pair of buttons, bouncing between two tape measures over stitched cushions."
+      alt: "Setting off from the garden: a delighted Bob, head swinging, bounces between two tape measures past stitched cushions and buttons."
     - image: /img/games/bobble-up/screenshot-3.webp
-      alt: "Nod the bear, 72 metres up at the washing line, with a big orange bobble and rulers sliding along strings."
+      alt: "Nod the bear, 80 metres up at the washing line, with a big orange bobble, rulers sliding along strings and a moth close by."
     - image: /img/games/bobble-up/screenshot-4.webp
-      alt: "Bobble up! Nod shoots past the washing and a cushion with a spring on it, leaving a moth behind, with buttons ahead."
+      alt: "Bobble up! Nod shoots past the washing in a burst of confetti, leaving behind a row of buttons and a cushion with a spring on it."
     - image: /img/games/bobble-up/screenshot-5.webp
-      alt: "Dot the cat among pink clouds and hot air balloons, coming down towards a spring with a moth close by."
+      alt: "Dot the cat bouncing among pink clouds, kites and hot air balloons, with a moth overhead and a spring below."
     - image: /img/games/bobble-up/screenshot-6.webp
-      alt: "Bob at 259 metres in the stars, head swinging, as a moth flutters in from the right."
+      alt: "Bob at 255 metres in the stars, head swinging, as a moth flutters in from the left."
     - image: /img/games/bobble-up/screenshot-7.webp
-      alt: "Flop the rabbit at 388 metres in the stars, with a moth overhead, an arc of buttons and loose knitting to bounce on."
+      alt: "Boing! Flop the rabbit flies off a spring at 367 metres in the stars, towards an arc of buttons, with a moth waiting above."
     - image: /img/games/bobble-up/screenshot-8.webp
-      alt: "The results: Moth-eaten! A new best of 101 metres, 41 buttons and four bobble ups. Nod is sewn and ready to play!"
+      alt: "The results: Moth-eaten! A new best of 106 metres, 35 buttons and three bobble ups. Nod is sewn and ready to play!"
     - image: /img/games/bobble-up/screenshot-9.webp
       alt: "Choosing a head: Flop the rabbit in a green hat with both ears poking out. All ears."
 enabled: true
@@ -38,7 +38,7 @@ order: 13
 ---
 Bounce a small knitted doll with an enormous head up a tower of felt cushions,
 from the garden, past the washing line and through the clouds to the stars. The
-head is on a spring, so steering hard makes it swing.
+head wobbles, so steering hard makes it swing.
 
 - **Steer:** hold the left or right side of the screen, tilt your phone, or use the arrow keys. Bouncing is automatic. Leave one side and you come back on the other.
 - **Bobble up:** land higher than before with a steady head and the bobble on your hat grows. The third time, it launches you.
