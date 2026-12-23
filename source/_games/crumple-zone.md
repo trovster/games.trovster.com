@@ -17,7 +17,7 @@ colours:
     accent: "#ffb95e"
 screenshots:
     - image: /img/games/crumple-zone/screenshot-1.webp
-      alt: "The Crumple Zone opening screen: a sheet of lined paper on a school desk, beside the choice of nine papers and six rooms."
+      alt: "The Crumple Zone opening screen: a sheet of newspaper, The Daily Crumple, with the headline “Local ball just misses bin”, beside the choice of nine papers and six rooms."
     - image: /img/games/crumple-zone/screenshot-2.webp
       alt: "A sheet of graph paper halfway to a ball, crumpling on the desk beside a pencil and a rubber."
     - image: /img/games/crumple-zone/screenshot-3.webp
