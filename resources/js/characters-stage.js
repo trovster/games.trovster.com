@@ -9,6 +9,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 // How deep each fabric's weave looks, as in the games.
 const depths = { felt: 0.9, cord: 1.2, knit: 1.3, hessian: 1.2, suede: 0.8, wood: 0.5 }
 const planets = ['earth', 'mars', 'jupiter', 'venus']
+const peg = 2.8
 
 // One renderer draws them all, a character at a time, and each picture is copied to that character's own canvas.
 // A browser only allows a few WebGL canvases on a page, and copies scroll with it.
@@ -148,10 +149,13 @@ export const createStage = ({ models, fabrics }) => {
 
   // Everything fits in a circle one unit in radius, whichever way it's turned.
   const load = async (name, hangs) => {
+    const hang = new Group()
     const tilt = new Group()
     const turn = new Group()
     let top = 0.86
+    hang.add(tilt)
     tilt.add(turn)
+    tilt.rotation.x = 0.16 // seen from a little above
 
     if (planets.includes(name)) {
       turn.add(await planet(name))
@@ -181,13 +185,17 @@ export const createStage = ({ models, fabrics }) => {
       tilt.add(thread(top))
     }
 
-    // Now, not on the first frame of its turn.
-    await renderer.compileAsync(tilt, camera, scene)
+    // It swings from a peg, out of sight at the top of its thread.
+    hang.position.y = peg
+    tilt.position.y -= peg
 
-    return { tilt, turn }
+    // Now, not on the first frame of its turn.
+    await renderer.compileAsync(hang, camera, scene)
+
+    return { hang, turn }
   }
 
-  const draw = ({ tilt, turn }, context, yaw, pitch) => {
+  const draw = ({ hang, turn }, context, yaw, swing) => {
     const { width } = context.canvas
 
     if (renderer.domElement.width !== width) {
@@ -195,10 +203,10 @@ export const createStage = ({ models, fabrics }) => {
     }
 
     turn.rotation.y = yaw
-    tilt.rotation.x = pitch
-    scene.add(tilt)
+    hang.rotation.z = swing
+    scene.add(hang)
     renderer.render(scene, camera)
-    scene.remove(tilt)
+    scene.remove(hang)
     context.clearRect(0, 0, width, width)
     context.drawImage(renderer.domElement, 0, 0)
   }

@@ -16,6 +16,10 @@
             </p>
         </div>
 
+        <nav class="games__universes" aria-label="Universes">
+            <a href="#sewniverse" class="felt-button">Sewniverse</a>
+        </nav>
+
         <fieldset class="games__filter" aria-label="Type of game">
             @foreach ($others->flatMap(fn ($game) => collect($game->categories))->unique()->prepend('All') as $category)
             {{-- autocomplete="off" stops a reload from restoring a choice that the cards no longer show. --}}
@@ -24,7 +28,6 @@
                 {{ $category }}
             </label>
             @endforeach
-            <a href="#sewniverse">Sewniverse</a>
         </fieldset>
 
         <div class="games__lists">
@@ -48,16 +51,17 @@
                         big eye and a tin cannon. The prickly hedgehog and the cheeky alien are out of the sewing box
                         too, so give everyone a turn. There are more games to come.
                         <strong>Follow the thread…</strong>
+                        <a href="#sewniverse-characters">Meet the characters</a>
                     </p>
                 </div>
-
-                @include('partials.characters')
 
                 <div class="games__grid">
                     @foreach ($sewniverse as $game)
                     @include('partials.game-card')
                     @endforeach
                 </div>
+
+                @include('partials.characters')
             </section>
         </div>
     </section>

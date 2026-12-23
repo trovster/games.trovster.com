@@ -1,8 +1,10 @@
-// The Sewniverse's characters, which turn. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
-const list = document.querySelector('.characters')
+// The Sewniverse's characters, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
+const details = document.querySelector('.characters')
+const list = details.querySelector('ul')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const circle = Math.PI * 2
-const lookingAhead = 0.16 // a little from above
+const sway = 0.07 // how far a push swings what hangs on a thread
+const pace = 3.6 // and how fast
 const characters = new Map()
 const moving = new Set()
 
@@ -11,18 +13,27 @@ let starting = null
 let last = 0
 
 const paint = character => {
-  stage.draw(character.model, character.context, character.yaw, character.pitch)
+  stage.draw(character.model, character.context, character.yaw, character.swing)
   const degrees = Math.round(((character.yaw % circle) + circle) % circle * 360 / circle) % 360
   character.element.setAttribute('aria-valuenow', degrees)
   character.element.setAttribute('aria-valuetext', `${degrees}°`)
 }
 
 const step = (character, seconds) => {
+  character.push -= (character.swing * pace ** 2 + character.push * 1.4) * seconds
+  character.swing += character.push * seconds
+
+  const hanging = Math.abs(character.swing) < 0.001 && Math.abs(character.push) < 0.004
+
+  if (hanging) {
+    character.swing = character.push = 0
+  }
+
   if (character.held) {
     return true
   }
 
-  // It coasts after a push, or eases the rest of the way to where a key or its first turn sends it.
+  // It coasts after a push, or eases the rest of the way to where a key sends it.
   if (character.goal === null) {
     character.yaw += character.speed * seconds
     character.speed *= Math.exp(-seconds * 3.2)
@@ -30,17 +41,14 @@ const step = (character, seconds) => {
     character.yaw += (character.goal - character.yaw) * (1 - Math.exp(-seconds * 4.5))
   }
 
-  character.pitch += (lookingAhead - character.pitch) * (1 - Math.exp(-seconds * 4))
-
   const done = character.goal === null ? Math.abs(character.speed) < 0.02 : Math.abs(character.goal - character.yaw) < 0.002
 
-  if (done && Math.abs(character.pitch - lookingAhead) < 0.002) {
+  if (done) {
     character.yaw = character.goal ?? character.yaw
-    character.pitch = lookingAhead
-    return false
+    character.speed = 0
   }
 
-  return true
+  return !done || !hanging
 }
 
 const frame = now => {
@@ -82,6 +90,14 @@ const turnTo = (character, goal) => {
   }
 }
 
+// The same swing however often it's pushed, so that it never leaves its picture.
+const swing = (character, way) => {
+  if ('hangs' in character.element.dataset && !calm.matches) {
+    character.push = way * pace * Math.sqrt(sway ** 2 - Math.min(sway, Math.abs(character.swing)) ** 2)
+    move(character)
+  }
+}
+
 const listen = character => {
   const { element } = character
 
@@ -91,7 +107,7 @@ const listen = character => {
     }
 
     element.setPointerCapture(event.pointerId)
-    Object.assign(character, { held: true, goal: null, speed: 0, x: event.clientX, y: event.clientY, at: event.timeStamp })
+    Object.assign(character, { held: true, goal: null, speed: 0, from: event.clientX, x: event.clientX, at: event.timeStamp })
     move(character)
   })
 
@@ -100,17 +116,13 @@ const listen = character => {
       return
     }
 
-    // Half a turn from one side to the other. A finger can't tilt it, because up and down scroll the page.
+    // Half a turn from one side to the other. It only spins: up and down scroll the page.
     const by = (event.clientX - character.x) / element.clientWidth * Math.PI * 1.2
     const seconds = Math.max(0.001, (event.timeStamp - character.at) / 1000)
     character.yaw += by
     character.speed += (by / seconds - character.speed) * 0.4
 
-    if (event.pointerType === 'mouse') {
-      character.pitch = Math.max(-0.5, Math.min(0.8, character.pitch + (event.clientY - character.y) / element.clientWidth * 1.6))
-    }
-
-    Object.assign(character, { x: event.clientX, y: event.clientY, at: event.timeStamp })
+    Object.assign(character, { x: event.clientX, at: event.timeStamp })
   })
 
   const release = event => {
@@ -126,6 +138,14 @@ const listen = character => {
   element.addEventListener('pointerup', release)
   element.addEventListener('pointercancel', release)
 
+  // A click, not the end of a drag, pushes it away from that side.
+  element.addEventListener('click', event => {
+    if (Math.abs(event.clientX - character.from) < 5) {
+      const { left, width } = element.getBoundingClientRect()
+      swing(character, event.clientX < left + width / 2 ? 1 : -1)
+    }
+  })
+
   element.addEventListener('keydown', event => {
     const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
 
@@ -135,6 +155,9 @@ const listen = character => {
     } else if (event.key === 'Home') {
       event.preventDefault()
       turnTo(character, Math.round(character.yaw / circle) * circle)
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      swing(character, 1)
     }
   })
 }
@@ -164,11 +187,6 @@ const show = async character => {
   element.dataset.ready = ''
   listen(character)
   sizes.observe(element)
-
-  // Once round, to show that it can.
-  if (!calm.matches) {
-    turnTo(character, circle)
-  }
 }
 
 const sizes = new ResizeObserver(entries => entries.forEach(({ target }) => resize(characters.get(target))))
@@ -183,6 +201,16 @@ const views = new IntersectionObserver(entries => entries.forEach(({ target, isI
 }), { rootMargin: '100px' })
 
 list.querySelectorAll('[data-character]').forEach(element => {
-  characters.set(element, { element, yaw: 0, pitch: lookingAhead, speed: 0, goal: null, held: false, visible: false, loading: false })
+  characters.set(element, { element, yaw: 0, speed: 0, goal: null, swing: 0, push: 0, held: false, visible: false, loading: false })
   views.observe(element)
 })
+
+// "Meet the characters" opens them too, as does arriving at that address. Before the browser scrolls, so that there's room to.
+document.querySelector('a[href="#sewniverse-characters"]').addEventListener('click', () => {
+  details.open = true
+})
+
+if (location.hash === '#sewniverse-characters') {
+  details.open = true
+  details.scrollIntoView()
+}

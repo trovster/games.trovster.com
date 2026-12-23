@@ -38,7 +38,7 @@ The home page's share image, `og-image.webp`, is drawn at build time by `src/Lis
 
 ### The Sewniverse's characters
 
-The home page shows them above the Sewniverse's games, as models you can turn. `resources/views/partials/characters.blade.php` lists them. Each is a picture from `source/img/characters/` until it's nearly in view: then `resources/js/characters.js` loads three.js, the character's model from `source/models/` and the fabrics it's made of from `source/img/fabrics/`. The planets have no model: they are spheres, dressed in the fabrics of the same name. Without JavaScript or WebGL, the pictures stay.
+The home page has them in a dropdown below the Sewniverse's games, as models you can spin. `resources/views/partials/characters.blade.php` lists them, with Spool and the Runaway Stitch commented out. Each is a picture from `source/img/characters/` until it's nearly in view: then `resources/js/characters.js` loads three.js, the character's model from `source/models/` and the fabrics it's made of from `source/img/fabrics/`. The planets have no model: they are spheres, dressed in the fabrics of the same name. Without JavaScript or WebGL, the pictures stay.
 
 All of those files come from the games themselves, by `scripts/characters.mjs`. Its first lines say what it needs. After changing a character in a game:
 

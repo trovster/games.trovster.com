@@ -79,13 +79,13 @@ final class GamesTest extends TestCase
         self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
     }
 
-    /** Its games are only in its own section, which the link beside the filters scrolls to. */
+    /** Its games are only in its own section, which the button above the filters scrolls to. */
     #[Test]
     public function indexKeepsTheSewniverseGamesInTheirOwnSection(): void
     {
         [$others, $sewniverse] = explode('<section id="sewniverse"', self::page('/'));
 
-        self::assertStringContainsString('<a href="#sewniverse">Sewniverse</a>', $others);
+        self::assertMatchesRegularExpression('/<a href="#sewniverse" class="felt-button">Sewniverse<\/a>\s*<\/nav>\s*<fieldset class="games__filter"/', $others);
         self::assertStringContainsString('The Sewniverse: <em>Where Every Thread Leads Somewhere</em></h2>', $sewniverse);
 
         foreach (['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling'] as $game) {
@@ -98,15 +98,17 @@ final class GamesTest extends TestCase
 
     /** Each has a picture, which is all there is without WebGL, and either a model or a planet's fabrics. */
     #[Test]
-    public function indexIntroducesTheSewniversesCharactersAboveItsGames(): void
+    public function indexHidesTheSewniversesCharactersInADropdownBelowItsGames(): void
     {
         $html = (string) strstr(self::page('/'), '<section id="sewniverse"');
         $source = dirname(__DIR__, 2) . '/source';
 
         preg_match_all('/data-character="([a-z]+)"/', $html, $characters);
 
-        self::assertCount(16, $characters[1]);
-        self::assertLessThan(strpos($html, 'class="game-card"'), strpos($html, 'class="characters"'));
+        self::assertSame(['thimble', 'bob', 'denim', 'patch', 'scraps', 'needle', 'pom', 'tuft', 'mitten', 'cross', 'earth', 'mars', 'jupiter', 'venus'], $characters[1]);
+        self::assertGreaterThan(strrpos($html, 'class="game-card"'), strpos($html, '<details class="characters">'));
+        self::assertStringContainsString('<a href="#sewniverse-characters">Meet the characters</a>', $html);
+        self::assertMatchesRegularExpression('/<summary>\s*<h3 id="sewniverse-characters">Characters<\/h3>/', $html);
 
         foreach ($characters[1] as $character) {
             self::assertStringContainsString("<img src=\"https://games.trovster.com/img/characters/{$character}.webp\" alt=\"", $html);
