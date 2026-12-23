@@ -1,3 +1,4 @@
+@php([$sewniverse, $others] = $games->partition(fn ($game) => $game->sewniverse === true))
 <x-layout :$page>
     <div class="games-tiles games-tiles--top"></div>
 
@@ -16,24 +17,45 @@
         </div>
 
         <fieldset class="games__filter" aria-label="Type of game">
-            @foreach ($games->flatMap(fn ($game) => collect($game->categories))->unique()->prepend('All') as $category)
+            @foreach ($others->flatMap(fn ($game) => collect($game->categories))->unique()->prepend('All') as $category)
             {{-- autocomplete="off" stops a reload from restoring a choice that the cards no longer show. --}}
             <label>
                 <input type="radio" name="category" value="{{ $loop->first ? '' : $category }}" autocomplete="off" @checked($loop->first) />
                 {{ $category }}
             </label>
             @endforeach
+            <a href="#sewniverse">Sewniverse</a>
         </fieldset>
 
-        <div class="games__grid">
-            @foreach ($games as $game)
-            <a href="{{ rtrim($game->getUrl(), '/') }}" class="game-card" style="{{ $game->style() }}" data-categories="{{ collect($game->categories)->implode(',') }}">
-                <span class="game-card__artwork">
-                    <img src="{{ url($game->artwork) }}" srcset="{{ $game->artworkSrcset() }}" sizes="(min-width: 57rem) 33rem, calc(100vw - 4rem)" alt="" />
-                </span>
-                <img src="{{ url($game->logo) }}" alt="{{ $game->title }}" @class(['game-card__logo', "game-card__logo--{$game->logoPosition}" => $game->logoPosition]) />
-            </a>
-            @endforeach
+        <div class="games__lists">
+            <div class="games__grid">
+                @foreach ($others as $game)
+                @include('partials.game-card')
+                @endforeach
+            </div>
+
+            <section id="sewniverse" class="games__sewniverse" aria-labelledby="sewniverse-title">
+                <h2 id="sewniverse-title">The Sewniverse: <em>Where Every Thread Leads Somewhere</em></h2>
+                <div class="games__summary">
+                    <p>
+                        Welcome to a universe made by hand, from felt, wool, buttons and a lot of thread.
+                        Its planets are corduroy, its hills are knitted, and its stars hang on strings.
+                        Every game here explores a new corner of it.
+                    </p>
+                    <p>
+                        Meet Thimble, a small, sturdy and very brave rocket, and Bob, a boy with an enormous head
+                        and a long way to climb. More friends are still in the sewing box, including a scruffy puppy,
+                        a prickly hedgehog and a cheeky alien, with more games to come.
+                        <strong>Follow the thread…</strong>
+                    </p>
+                </div>
+
+                <div class="games__grid">
+                    @foreach ($sewniverse as $game)
+                    @include('partials.game-card')
+                    @endforeach
+                </div>
+            </section>
         </div>
     </section>
 

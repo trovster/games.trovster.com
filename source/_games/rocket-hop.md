@@ -2,6 +2,7 @@
 title: Rocket Hop
 tagline: "Burn. Drift. Land. Repeat."
 categories: [Arcade]
+sewniverse: true
 summary: "A Cosy Handmade Lander Game."
 url: https://rocket-hop.games.trovster.com
 repository: https://github.com/trovster/rocket-hop

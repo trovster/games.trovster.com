@@ -28,8 +28,6 @@ final class GamesTest extends TestCase
             'crumple-zone',
             'transporter',
             'tiny-tarmac',
-            'rocket-hop',
-            'bobble-up',
             'shoebox-skatepark',
             'balloon-bonk',
             'piece-of-me',
@@ -38,6 +36,9 @@ final class GamesTest extends TestCase
             'roll',
             'puck-around',
             'marble-arch-rivals',
+            // The Sewniverse, below the rest.
+            'rocket-hop',
+            'bobble-up',
         ], $matches[1]);
         self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
         self::assertStringContainsString('<small>AI-Built</small>', $html);
@@ -65,7 +66,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function indexFiltersTheGamesByCategory(): void
     {
-        $html = self::page('/');
+        $html = (string) strstr(self::page('/'), '<section id="sewniverse"', true);
 
         preg_match_all('/class="game-card" [^>]*data-categories="([^"]+)"/', $html, $games);
         preg_match_all('/<input type="radio" name="category" value="([^"]*)"/', $html, $filters);
@@ -73,6 +74,23 @@ final class GamesTest extends TestCase
         self::assertCount(substr_count($html, 'class="game-card"'), $games[1]);
         self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle'], $filters[1]);
         self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
+    }
+
+    /** Its games are only in its own section, which the link beside the filters scrolls to. */
+    #[Test]
+    public function indexKeepsTheSewniverseGamesInTheirOwnSection(): void
+    {
+        [$others, $sewniverse] = explode('<section id="sewniverse"', self::page('/'));
+
+        self::assertStringContainsString('<a href="#sewniverse">Sewniverse</a>', $others);
+        self::assertStringContainsString('The Sewniverse: <em>Where Every Thread Leads Somewhere</em></h2>', $sewniverse);
+
+        foreach (['rocket-hop', 'bobble-up'] as $game) {
+            $card = "<a href=\"https://games.trovster.com/{$game}\" class=\"game-card\"";
+
+            self::assertStringNotContainsString($card, $others);
+            self::assertStringContainsString($card, $sewniverse);
+        }
     }
 
     #[Test]

@@ -194,7 +194,7 @@ body:has(.games-tiles) {
     padding: 1.5rem;
     padding-block-end: calc(var(--games-tile) * 1.5 + 3rem); /* clear of the tiles */
 
-    h1 {
+    :is(h1, h2) {
         margin: 0;
         font-size: clamp(1.5rem, 4vw, 2.25rem);
         text-wrap: balance;
@@ -226,10 +226,12 @@ body:has(.games-tiles) {
         display: none;
     }
 
-    label {
+    :is(label, a) {
         position: relative;
         padding: 0.5rem 1rem;
         border: 2px solid var(--game-text);
+        color: inherit;
+        text-decoration: none;
         transition: background-color 0.2s var(--game-ease), color 0.2s var(--game-ease);
 
         &:hover {
@@ -241,7 +243,7 @@ body:has(.games-tiles) {
             color: var(--game-background);
         }
 
-        &:has(:focus-visible) {
+        &:is(:focus-visible, :has(:focus-visible)) {
             outline: 2px solid var(--game-text);
             outline-offset: 0.2rem;
         }
@@ -258,10 +260,25 @@ body:has(.games-tiles) {
     }
 }
 
+.games__lists {
+    min-block-size: 100vh; /* a short list never shortens the page enough to scroll the filter from under the pointer */
+}
+
+/* Below the other games, and never filtered: the "Sewniverse" link beside the filters scrolls here. */
+.games__sewniverse {
+    margin-block-start: 5rem;
+    scroll-margin-block-start: 2rem;
+    view-transition-name: sewniverse; /* glides with the cards as the list above it changes length */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root:has(.games__sewniverse) {
+        scroll-behavior: smooth;
+    }
+}
+
 .games__grid {
     display: grid;
-    align-content: start;
-    min-block-size: 100vh; /* a short list never shortens the page enough to scroll the filter from under the pointer */
     gap: 1.5rem 2rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 
