@@ -1,4 +1,4 @@
-// The paper ball rolls off the left of the page, and the plane flies off the right. A moment later they're back for another go.
+// The paper ball rolls off the left of the page, the plane and the boat leave by the right, and the lantern by the top. A moment later they're back for another go.
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 const roll = (ball, picture) => {
@@ -25,6 +25,28 @@ const fly = (plane, picture) => {
   return plane.animate({ translate: ['0', '-1.75rem', `${far}px`], offset: [0, 0.2, 1], easing: ['ease-out', 'cubic-bezier(0.4, 0, 0.8, 0.8)'] }, duration)
 }
 
+const rise = (lantern, picture) => {
+  const far = picture.getBoundingClientRect().bottom + 48 // its glow leaves as well
+  const duration = 450 + far * 0.7
+
+  picture.animate({ translate: ['0', '0.5rem', '-0.5rem', '0.25rem'], rotate: ['0deg', '6deg', '-6deg', '3deg'], easing: 'ease-in-out' }, duration)
+  return lantern.animate({ translate: ['0', `0 ${-far}px`] }, { duration, easing: 'cubic-bezier(0.45, 0, 0.85, 0.6)' })
+}
+
+const float = (boat, picture) => {
+  const { left, width } = picture.getBoundingClientRect()
+  const far = document.documentElement.clientWidth - left + width * 0.25
+  const duration = 1500 + far * 2.5
+
+  // It bobs and rocks on the water all the way.
+  picture.animate({
+    translate: ['0 0', '0 -0.3rem', '0 0', '0 -0.3rem', '0 0'],
+    rotate: ['0deg', '-4deg', '0deg', '4deg', '0deg'],
+    easing: 'ease-in-out'
+  }, { duration: 1600, iterations: duration / 1600 })
+  return boat.animate({ translate: ['0', `${far}px`] }, { duration, easing: 'cubic-bezier(0.4, 0, 0.8, 0.8)' })
+}
+
 const listen = (toy, leave) => {
   let away = false
 
@@ -42,3 +64,5 @@ const listen = (toy, leave) => {
 
 listen(document.querySelector('.paper-toys__ball'), roll)
 listen(document.querySelector('.paper-toys__plane'), fly)
+listen(document.querySelector('.paper-toys__lantern'), rise)
+listen(document.querySelector('.paper-toys__boat'), float)

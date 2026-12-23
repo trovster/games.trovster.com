@@ -427,12 +427,20 @@ body:has(.games-tiles) {
     }
 }
 
-/* Above the paper games: a ball that rolls away and a plane that flies off, when they're clicked (js/paper-craft.js). */
+/* Above the paper games: a ball, a plane, a lantern and a boat, which each leave the page when they're clicked (js/paper-craft.js). */
 .paper-toys {
     display: flex;
     align-items: center;
     gap: clamp(1.5rem, 6vw, 3rem);
     margin-block-end: 3rem;
+
+    /* Two by two until all four fit on one row. */
+    @media (width < 48rem) {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        justify-items: center;
+    }
 
     /* They need JavaScript, so they only show with it. */
     @media (scripting: none) {
@@ -478,6 +486,19 @@ main:has(.paper-toys) {
 
 .paper-toys__plane {
     inline-size: clamp(9rem, 38vw, 14rem);
+}
+
+.paper-toys .paper-toys__lantern {
+    inline-size: clamp(4rem, 16vw, 5.5rem);
+    filter: drop-shadow(2px 6px 5px rgb(0 0 0 / 0.35)) drop-shadow(0 0 1rem rgb(255 165 45 / 0.75)); /* and it glows */
+}
+
+.paper-toys__boat {
+    inline-size: clamp(8rem, 30vw, 11rem);
+
+    img {
+        transform-origin: 50% 90%; /* it rocks on its keel */
+    }
 }
 
 /* The Sewniverse's characters, in a dropdown: a picture of each, then a model to spin (js/characters.js). */

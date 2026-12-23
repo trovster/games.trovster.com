@@ -36,9 +36,9 @@ The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for t
 
 The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php`. It shows no particular game, so new ones don't date it. Its tiles, `resources/images/tiles.svg`, are also the pattern at the top and bottom of the home page, where they repeat every eight across and two down. After editing them, export `og-tiles.svg`, which tilts and crops them, over `og-tiles.webp` at 700 × 630 on a transparent background, from a browser: ImageMagick tilts them the wrong way.
 
-### Paper Craft's ball and plane
+### Paper Craft's paper toys
 
-The ball and the plane above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, and a red Dart from Whoosh's `PlaneView`. The ball is lit from where you look, so that turning the picture (`resources/js/paper-craft.js`) looks the same as rolling the ball. `lettering.svg`, on the button, uses the letters from Crumple Zone's `brand/make.mjs`, with an A, an F and a T to match.
+The ball, the plane, the lantern and the boat above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, a red Dart from Whoosh's `PlaneView`, an orange Barrel, lit, from Lantern's `LanternView` (its glow is CSS), and a blue Classic from Drift's `BoatView`, without its reflection. Each leaves the page its own way (`resources/js/paper-craft.js`). The ball is lit from where you look, so that turning the picture looks the same as rolling the ball. `lettering.svg`, on the button, uses the letters from Crumple Zone's `brand/make.mjs`, with an A, an F and a T to match.
 
 ### The Sewniverse's characters
 

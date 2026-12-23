@@ -82,7 +82,7 @@ final class GamesTest extends TestCase
         self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
     }
 
-    /** Its games are only in its own section, which the first button above the filters scrolls to, with the ball and the plane before them. */
+    /** Its games are only in its own section, which the first button above the filters scrolls to, with the paper toys before them. */
     #[Test]
     public function indexKeepsThePaperCraftGamesInTheirOwnSection(): void
     {
@@ -92,8 +92,11 @@ final class GamesTest extends TestCase
         self::assertMatchesRegularExpression('/<a href="#paper-craft" class="mat-button">\s*<img src="[^"]+" alt="Paper Craft" [^>]+>\s*<\/a>\s*<a href="#sewniverse"/', $others);
         self::assertStringContainsString('Paper Craft: <em>Make sure you don’t get detention.</em></h2>', $paperCraft);
         self::assertStringContainsString('<strong>What will you do in your free period?</strong>', $paperCraft);
-        self::assertLessThan(strpos($paperCraft, 'class="game-card"'), strpos($paperCraft, 'class="paper-toys__ball"'));
-        self::assertLessThan(strpos($paperCraft, 'class="game-card"'), strpos($paperCraft, 'class="paper-toys__plane"'));
+
+        foreach (['ball', 'plane', 'lantern', 'boat'] as $toy) {
+            self::assertStringContainsString("class=\"paper-toys__{$toy}\"", $paperCraft);
+            self::assertLessThan(strpos($paperCraft, 'class="game-card"'), strpos($paperCraft, "paper-toys__{$toy}"));
+        }
 
         foreach (['whoosh', 'crumple-zone', 'flick', 'lantern'] as $game) {
             $card = "<a href=\"https://games.trovster.com/{$game}\" class=\"game-card\"";
