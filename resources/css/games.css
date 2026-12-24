@@ -994,7 +994,7 @@ main:has(.paper-toys) {
     font-size: 1.125rem;
 
     @media (min-width: 48rem) {
-        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
     }
 }
 
@@ -1033,7 +1033,7 @@ main:has(.paper-toys) {
 }
 
 .game__button {
-    padding: 1rem 1.75rem;
+    padding: 1rem clamp(1rem, 5vw, 1.75rem);
     border-radius: 0.25rem;
     background-color: var(--game-accent);
     color: var(--game-background);
