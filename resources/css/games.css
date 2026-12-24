@@ -387,7 +387,7 @@ body:has(.games-tiles) {
     scroll-margin-block-start: 2rem;
 }
 
-/* Back to the top of the page, after each list of games. */
+/* Back to the top of the page. */
 .games__top {
     margin: 2rem auto 0;
 
@@ -411,7 +411,7 @@ body:has(.games-tiles) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    :root:has(.games__universe) {
+    :root:has(.games__top) {
         scroll-behavior: smooth;
     }
 }
@@ -890,6 +890,14 @@ main:has(.paper-toys) {
 }
 
 /* Detail: hero, information, then screenshots. */
+.game {
+    padding-block-end: 2rem;
+
+    > .games__top {
+        margin-block-start: 0;
+    }
+}
+
 .game__hero {
     position: relative;
     display: grid;
@@ -978,8 +986,11 @@ main:has(.paper-toys) {
 }
 
 .game__information {
+    --game-information-inset: 2rem;
+
     display: grid;
     gap: 2rem 4rem;
+    padding-block-start: var(--game-information-inset);
     font-size: 1.125rem;
 
     @media (min-width: 48rem) {
@@ -1005,6 +1016,12 @@ main:has(.paper-toys) {
     flex-direction: column;
     justify-self: start;
     gap: 1rem;
+
+    @media (min-width: 48rem) {
+        position: sticky;
+        inset-block-start: var(--game-information-inset);
+        align-self: start;
+    }
 }
 
 .game__button,

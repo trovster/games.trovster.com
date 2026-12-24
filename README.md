@@ -12,11 +12,12 @@ AI-built games, playable in the browser. A static site built with [Jigsaw](https
 ```sh
 composer install
 npm install
-npm run dev     # Vite with live reload; Jigsaw rebuilds build_local/
-npm run build   # Vite, then `jigsaw build production` into build_production/
+flock type node
 ```
 
-Locally, Flock serves `build_local/` at https://games.trovster.test (`flock root build_local`, a PHP site). `.env` needs `APP_URL=https://games.trovster.test`: it is the local base URL, so share images and canonical links are full URLs, and `npm run dev` serves assets over Flock's certificate, on port 5300 so it can run beside the games. Without `npm run dev`, run `vendor/bin/jigsaw build` after `npm run build`.
+Set `APP_URL=https://games.trovster.test` in `.env` to use absolute URLs for share images and canonical links. Open https://games.trovster.test and Flock starts Vite on demand. Vite builds the Jigsaw pages into `build_local/`, serves their assets through the same URL, and reloads when the source changes.
+
+Run `npm run build` to compile the production assets and generate the static site in `build_production/`.
 
 ## Layout
 
@@ -48,7 +49,6 @@ All of those files come from the games themselves, by `scripts/characters.mjs`. 
 
 ```sh
 node scripts/characters.mjs patch   # its model; without a name, all of them
-npm run build && vendor/bin/jigsaw build
 node scripts/characters.mjs pictures https://games.trovster.test
 ```
 

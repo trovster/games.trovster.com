@@ -107,5 +107,7 @@
             <script type="module" src="{{ \App\Support\Asset::vite('resources/js/screenshots.js') }}"></script>
         @endpush
         @endif
+
+        <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
     </article>
 </x-layout>

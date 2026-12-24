@@ -16,7 +16,9 @@
 
         <x-favicon />
 
-        @viteRefresh()
+        @if (\App\Support\Asset::usesViteDevServer())
+            <script type="module" src="/@@vite/client"></script>
+        @endif
         <link rel="stylesheet preload" href="{{ $stylesheet }}" as="style" />
     </head>
 

@@ -1,13 +1,28 @@
 import jigsaw from '@tighten/jigsaw-vite-plugin'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import jigsawDev from './scripts/jigsaw-dev.mjs'
 
-export default defineConfig({
-  // Relative, so the CSS finds its images when the site is in a sub-folder too.
-  base: '',
-  // Not Vite's 5173: the games use it on every address, and macOS lets this site share it instead of moving on.
-  server: { port: 5300 },
-  plugins: [
-    jigsaw({
+export default defineConfig(({ command, mode }) => {
+  if (command === 'serve') {
+    const { APP_URL = 'https://games.trovster.test' } = loadEnv(mode, process.cwd(), 'APP_URL')
+
+    // Flock terminates HTTPS and passes Vite its loopback port on the command line.
+    return {
+      appType: 'custom',
+      publicDir: 'build_local',
+      server: {
+        host: '127.0.0.1',
+        allowedHosts: [new URL(APP_URL).hostname],
+        watch: { ignored: ['**/build_local/**/*.html', '**/source/assets/build/**'] }
+      },
+      plugins: [jigsawDev()]
+    }
+  }
+
+  return {
+    // Relative, so the CSS finds its images when the site is in a sub-folder too.
+    base: '',
+    plugins: [jigsaw({
       input: [
         'resources/css/games.css',
         'resources/js/characters.js',
@@ -17,10 +32,7 @@ export default defineConfig({
         'resources/js/paper-craft.js',
         'resources/js/screenshots.js',
         'resources/js/tiles.js'
-      ],
-      refresh: {
-        files: ['config*.php', 'bootstrap.php', 'source/**/*.{md,php}', 'resources/views/**', 'resources/icons/**', 'src/**']
-      }
-    })
-  ]
+      ]
+    })]
+  }
 })
