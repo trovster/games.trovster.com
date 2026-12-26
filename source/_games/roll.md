@@ -34,7 +34,7 @@ screenshots:
     - image: /img/games/roll/screenshot-9.webp
       alt: "Paused after 1.2 km: petals for your wheels have just opened, above the list of controls."
 enabled: true
-order: 20
+order: 21
 ---
 Dress your skater, pick a season and roll through the park, in and out of the
 sun. There's no score, no timer and no way to fail. Let go and they'll skate by

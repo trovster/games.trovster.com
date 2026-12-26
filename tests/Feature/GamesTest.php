@@ -26,6 +26,7 @@ final class GamesTest extends TestCase
             'soar',
             'transporter',
             'tiny-tarmac',
+            'tiny-tarmac-2',
             'shoebox-skatepark',
             'balloon-bonk',
             'piece-of-me',
@@ -80,7 +81,7 @@ final class GamesTest extends TestCase
         preg_match_all('/<input type="radio" name="category" value="([^"]*)"/', $html, $filters);
 
         self::assertCount(substr_count($html, 'class="game-card"'), $games[1]);
-        self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle'], $filters[1]);
+        self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle', 'Multiplayer'], $filters[1]);
         self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
     }
 
@@ -272,7 +273,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(28, $matches[1]);
+        self::assertCount(29, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -315,6 +316,7 @@ final class GamesTest extends TestCase
             'roll',
             'shoebox-skatepark',
             'soar',
+            'tiny-tarmac-2',
             'tiny-tarmac',
             'transporter',
             'turbo-poly-rally',
@@ -331,7 +333,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(30, $files);
+        self::assertCount(31, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);

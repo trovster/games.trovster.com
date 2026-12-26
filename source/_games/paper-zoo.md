@@ -35,7 +35,7 @@ screenshots:
     - image: /img/games/paper-zoo/screenshot-9.webp
       alt: "Paused, “Keeping your place”, with the controls: hold the mouse button or Space, then let go, and drag away or press Escape to change your mind."
 enabled: true
-order: 29
+order: 30
 ---
 Fold an origami animal and hop it along the tables of the school library, from one
 stack of books to the next. The longer you press, the further it goes.

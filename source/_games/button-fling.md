@@ -35,7 +35,7 @@ screenshots:
     - image: /img/games/button-fling/screenshot-9.webp
       alt: "Perfect! Three stars for clearing a washing line level with one button, and a pleased Spool."
 enabled: true
-order: 25
+order: 26
 ---
 Moths have moved into buildings made of rulers, cotton reels and matchboxes.
 Spool, a cotton reel robot with a tin cannon, would like them to leave. Fling

@@ -33,7 +33,7 @@ screenshots:
     - image: /img/games/cosmic-stitch/screenshot-8.webp
       alt: "The results: Out of fuel! A new best of 657 metres, with 42 saucers unpicked and 41 of 71 shots hit."
 enabled: true
-order: 23
+order: 24
 ---
 Fly a small knitted rocket off a felt Earth and out into open space, with one tank
 of fuel and a tin of buttons to fire. The flying saucers in your way are carrying
