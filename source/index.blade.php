@@ -103,8 +103,8 @@
                     </p>
                     <p>
                         Start in the streets of a small town, then take the road out into the desert, and on through
-                        the woods and fields. After that there’s work at an airport, a movie studio and a circus, and
-                        the odd bank job. It’s the same truck every time, and it’s just as hard to steer.
+                        the woods and fields. After that there’s work at an airport, a movie studio, a circus and a
+                        harbour, and the odd bank job. It’s the same truck every time, and it’s just as hard to steer.
                         <strong>Mind the lamppost…</strong>
                     </p>
                 </div>
