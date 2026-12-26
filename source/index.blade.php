@@ -5,6 +5,7 @@
 
     <section class="games" aria-labelledby="games-title">
         <h1 id="games-title">Small, fun games – <em>playable in the browser</em>.</h1>
+        @include('partials.game-icons', ['items' => $others, 'label' => 'Games'])
         <div class="games__summary">
             <p>
                 My son enjoys playing games on his iPad and has recently started to find online games.
@@ -45,6 +46,7 @@
 
             <section id="paper-craft" class="games__universe" aria-labelledby="paper-craft-title">
                 <h2 id="paper-craft-title">Paper Craft: <em>Make sure you don’t get detention.</em></h2>
+                @include('partials.game-icons', ['items' => $paperCraft, 'label' => 'Paper Craft games'])
                 <div class="games__summary">
                     <p>
                         Scrap paper: fold it, crumple it, flick it, float it.
@@ -88,6 +90,7 @@
 
             <section id="sewniverse" class="games__universe" aria-labelledby="sewniverse-title">
                 <h2 id="sewniverse-title">The Sewniverse: <em>Where Every Thread Leads Somewhere</em></h2>
+                @include('partials.game-icons', ['items' => $sewniverse, 'label' => 'Sewniverse games'])
                 <div class="games__summary">
                     <p>
                         Welcome to a universe made by hand, from felt, wool, buttons and a lot of thread.
