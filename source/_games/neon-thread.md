@@ -42,7 +42,7 @@ The closer you pass to the walls, the brighter the thread burns.
 
 - **Near misses:** skim a building to light up the thread and fill your boost. Ten in a row, without a hit, make a stitch worth 500 metres.
 - **Boost:** break the sound barrier and go straight through whatever is in the way, in a shower of window lights.
-- **Three lives:** the first two hits shatter the tower and you fly on. The third ends the run.
+- **Lives:** you start with three, and get another in each new district. A hit shatters the tower and you fly on, fading in and out while nothing can touch you.
 - **Look back:** see the city from above with your whole route threaded through it. Drag to follow it, or share the picture.
 - **Free flight and Today's city:** a new city every time, or the same one for everyone until midnight.
 
