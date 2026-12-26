@@ -15,7 +15,7 @@ colours:
     accent: "#ffbe3d"
 screenshots:
     - image: /img/games/tiny-tarmac-2/screenshot-1.webp
-      alt: "The Tiny Tarmac 2 opening screen over Canyon Pass, with the five levels, two of them still locked, and the red truck leaving a dirt track past a signpost to the shack."
+      alt: "The Tiny Tarmac 2 opening screen over Canyon Pass, with the five levels, two of them still locked, and the red truck leaving a dirt track past a signpost to the shack as a tanker comes the other way."
     - image: /img/games/tiny-tarmac-2/screenshot-2.webp
       alt: "The start of Dust Road: the truck in the depot yard with all five packages on board, and the arrow pointing to the first delivery, 80 metres away."
     - image: /img/games/tiny-tarmac-2/screenshot-3.webp
