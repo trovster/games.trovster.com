@@ -11,7 +11,7 @@ logoPosition: left
 artwork: /img/games/tiny-tarmac-4/artwork.webp
 image: /img/games/tiny-tarmac-4/og-image.jpg
 colours:
-    background: "#2a2338"
+    background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
 screenshots:
