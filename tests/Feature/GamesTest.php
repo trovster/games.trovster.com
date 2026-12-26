@@ -35,6 +35,7 @@ final class GamesTest extends TestCase
             'marble-arch-rivals',
             'embers',
             'wet-paint-racing',
+            'neon-thread',
             // Paper Craft, below the rest.
             'whoosh',
             'crumple-zone',
@@ -304,7 +305,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(38, $matches[1]);
+        self::assertCount(39, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -354,6 +355,7 @@ final class GamesTest extends TestCase
             'hairpin-heroes',
             'lantern',
             'marble-arch-rivals',
+            'neon-thread',
             'nudge',
             'paper-round',
             'paper-zoo',
@@ -390,7 +392,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(40, $files);
+        self::assertCount(41, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
