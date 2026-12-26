@@ -3,6 +3,7 @@ title: Tiny Tarmac
 tagline: "Mind the lamppost."
 categories: [Driving, Arcade]
 summary: "A Top-Down Delivery Driving Game."
+tinyTarmac: true
 url: https://tiny-tarmac.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac
 logo: /img/games/tiny-tarmac/logo.webp

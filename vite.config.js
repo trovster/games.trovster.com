@@ -31,6 +31,7 @@ export default defineConfig(({ command, mode }) => {
         'resources/js/newspapers.js',
         'resources/js/paper-craft.js',
         'resources/js/screenshots.js',
+        'resources/js/tiny-tarmac.js',
         'resources/js/tiles.js'
       ]
     })]

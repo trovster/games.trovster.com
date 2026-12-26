@@ -3,6 +3,7 @@ title: Tiny Tarmac 3
 tagline: "Chaos at the airport."
 categories: [Driving, Arcade]
 summary: "An Airport Driving Game."
+tinyTarmac: true
 url: https://tiny-tarmac-3.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac-3
 logo: /img/games/tiny-tarmac-3/logo.webp

@@ -26,12 +26,12 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, and `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
 
-Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `paperCraft: true` moves the game from the main list to the Paper Craft section below it on the home page, and `sewniverse: true` to the Sewniverse section below that. The filters leave both alone. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. An optional `border` colours the card's border on the home page, for artwork that blends into `background`. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
+Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `paperCraft: true` moves the game from the main list to the Paper Craft section below it on the home page, `tinyTarmac: true` to the Tiny Tarmac section below that, and `sewniverse: true` to the Sewniverse section below that. The filters leave both alone. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. An optional `border` colours the card's border on the home page, for artwork that blends into `background`. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
 
 The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
 
@@ -40,6 +40,15 @@ The home page's share image, `og-image.webp`, is drawn at build time by `src/Lis
 ### Paper Craft's paper toys
 
 The ball, the plane, the lantern and the boat above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, a red Dart from Whoosh's `PlaneView`, an orange Barrel, lit, from Lantern's `LanternView` (its glow is CSS), and a blue Classic from Drift's `BoatView`, without its reflection. Each leaves the page its own way (`resources/js/paper-craft.js`). The ball is lit from where you look, so that turning the picture looks the same as rolling the ball. `lettering.svg`, on the button, uses the letters from Crumple Zone's `brand/make.mjs`, with an A, an F and a T to match.
+
+### Tiny Tarmac's truck
+
+The truck on the road above the Tiny Tarmac games is the truck from the game, with its five boxes, in `source/models/truck.glb`. `resources/js/tiny-tarmac.js` draws it once it's nearly in view, and drives it to the other end of the road, round in a half circle and back again as it's clicked. The button's lettering, `source/img/tiny-tarmac/lettering.webp`, is the game's logo without its truck and tagline. Both come from the game, so after changing its truck or logo (`playwright-core` is installed without saving, and the game's folder is beside this one):
+
+```sh
+node scripts/truck.mjs
+node scripts/tiny-tarmac-lettering.mjs
+```
 
 ### The Sewniverse's characters
 

@@ -3,6 +3,7 @@ title: Tiny Tarmac 2
 tagline: "Off the road, onto the dust."
 categories: [Driving, Arcade]
 summary: "An Off-Road Delivery Driving Game."
+tinyTarmac: true
 url: https://tiny-tarmac-2.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac-2
 logo: /img/games/tiny-tarmac-2/logo.webp
@@ -40,7 +41,8 @@ across the sand.
 
 - **Tracks:** some dirt tracks are shortcuts, even through a river. Others stop at a roadblock, a rockfall or an old mine, so look for the signposts.
 - **Knocks:** a hard one loses the top package, and the arrow sends you back for it.
-- **Bills:** a cactus costs £50 to fix the truck, a signpost £100 to its owner, and a telegraph pole £200 to the council.
+- **Bills:** a cone costs £5, a cactus £50 to fix the truck, a signpost £100 to pay the owner, and a telegraph pole £200 to the council.
+- **Traffic:** the odd pickup, camper or tanker comes the other way, so keep to your side of the road.
 - **Levels:** Dust Road, Mesa Run, Canyon Pass, Night Haul in the dark, and Christmas with presents to deliver in the snow. Each has its own map. Finish one to open the next.
 
 Each level has three stars: for delivering everything, for beating the time, and
