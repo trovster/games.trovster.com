@@ -46,6 +46,7 @@ final class GamesTest extends TestCase
             'tiny-tarmac',
             'tiny-tarmac-2',
             'tiny-tarmac-3',
+            'tiny-tarmac-4',
             // The Sewniverse, below that.
             'rocket-hop',
             'bobble-up',
@@ -149,7 +150,7 @@ final class GamesTest extends TestCase
         self::assertFileExists(self::buildPath('img/tiny-tarmac/lettering.webp'));
 
         preg_match_all('/<a href="https:\/\/games\.trovster\.com\/([a-z0-9-]+)" class="game-card"/', $tinyTarmac, $cards);
-        self::assertSame(['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3'], $cards[1]);
+        self::assertSame(['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-4'], $cards[1]);
         self::assertStringNotContainsString('<a href="https://games.trovster.com/tiny-tarmac" class="game-card"', $others . $sewniverse);
     }
 
@@ -298,7 +299,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(32, $matches[1]);
+        self::assertCount(33, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -344,6 +345,7 @@ final class GamesTest extends TestCase
             'soar',
             'tiny-tarmac-2',
             'tiny-tarmac-3',
+            'tiny-tarmac-4',
             'tiny-tarmac',
             'transporter',
             'turbo-poly-rally',
@@ -361,7 +363,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(34, $files);
+        self::assertCount(35, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
