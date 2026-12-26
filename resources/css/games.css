@@ -288,8 +288,9 @@ body:has(.games-tiles) {
 }
 
 .felt-button,
-.mat-button {
-    --unit: clamp(0.675rem, (100cqi - 1.1rem) / 27, 1rem); /* the two are 27 wide, with a gap of 1rem: side by side down to a 360px screen */
+.mat-button,
+.tarmac-button {
+    --unit: clamp(0.675rem, (100cqi - 2.1rem) / 37, 1rem); /* the three are 37 wide, with gaps of 1rem: the third drops to a second row on a narrow screen */
 
     position: relative;
     display: inline-grid;
@@ -341,6 +342,28 @@ body:has(.games-tiles) {
 
     &:hover {
         filter: brightness(1.1);
+    }
+}
+
+/* A piece of road, with the logo from Tiny Tarmac, without its truck, on it like a sticker. */
+.tarmac-button {
+    padding: calc(0.5 * var(--unit)) calc(1.5 * var(--unit));
+    border-radius: calc(0.5 * var(--unit));
+    background:
+        repeating-linear-gradient(90deg, #f3ead6 0 calc(1.5 * var(--unit)), transparent 0 calc(3 * var(--unit))) 0 50% / 100% 3px no-repeat,
+        #34353d;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.2), 0 3px 0 #1b1c20, 0 7px 16px rgb(0 0 0 / 0.34);
+
+    img {
+        position: relative;
+        inline-size: calc(8.25 * var(--unit));
+        block-size: auto;
+        rotate: -2deg;
+        filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.4));
+    }
+
+    &:hover {
+        filter: brightness(1.12);
     }
 }
 
@@ -443,6 +466,10 @@ body:has(.games-tiles) {
 
 #paper-craft {
     view-transition-name: paper-craft;
+}
+
+#tiny-tarmac {
+    view-transition-name: tiny-tarmac;
 }
 
 #sewniverse {
@@ -575,6 +602,57 @@ main:has(.paper-toys) {
 
     img {
         transform-origin: 50% 90%; /* it rocks on its keel */
+    }
+}
+
+/* Above the Tiny Tarmac games: a road with the truck on it. It drives to the other end when it's clicked, turns round, and comes back on the next click (js/tiny-tarmac.js). */
+.tarmac-truck {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(8rem, 22vw, 13.5rem);
+    margin-block: -2.5rem 0; /* the road is inset, which is space enough: up into the margin of the text above, and none below */
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    visibility: hidden; /* until it has loaded, so that nothing jumps */
+
+    &.tarmac-truck--ready {
+        visibility: visible;
+    }
+
+    /* The road, two lanes wide: the camera in js/tiny-tarmac.js is set so that it lines up with where the truck drives. */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 22% 0;
+        border-radius: 0.75rem;
+        background:
+            repeating-linear-gradient(90deg, #f3ead6 0 2rem, transparent 0 4rem) 0 50% / 100% 0.25rem no-repeat,
+            linear-gradient(#f3ead6, #f3ead6) 0 0.4rem / 100% 2px no-repeat,
+            linear-gradient(#f3ead6, #f3ead6) 0 calc(100% - 0.4rem) / 100% 2px no-repeat,
+            #34353d;
+        box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.2), 0 3px 0 #1b1c20, 0 7px 16px rgb(0 0 0 / 0.34);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--game-text);
+        outline-offset: 0.5rem;
+    }
+
+    /* It needs JavaScript and WebGL, so it only shows with them. */
+    @media (scripting: none) {
+        display: none;
+    }
+
+    canvas {
+        position: relative;
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
     }
 }
 

@@ -1,5 +1,6 @@
 @php([$sewniverse, $others] = $games->partition(fn ($game) => $game->sewniverse === true))
 @php([$paperCraft, $others] = $others->partition(fn ($game) => $game->paperCraft === true))
+@php([$tinyTarmac, $others] = $others->partition(fn ($game) => $game->tinyTarmac === true))
 <x-layout :$page>
     <div class="games-tiles games-tiles--top"></div>
 
@@ -21,6 +22,9 @@
         <nav class="games__universes" aria-label="Universes">
             <a href="#paper-craft" class="mat-button">
                 <img src="{{ url('img/paper-craft/lettering.svg') }}" alt="Paper Craft" width="940" height="128" />
+            </a>
+            <a href="#tiny-tarmac" class="tarmac-button">
+                <img src="{{ url('img/tiny-tarmac/lettering.webp') }}" alt="Tiny Tarmac" width="1100" height="481" />
             </a>
             <a href="#sewniverse" class="felt-button">Sewniverse</a>
         </nav>
@@ -88,6 +92,37 @@
                 <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
             </section>
 
+            <section id="tiny-tarmac" class="games__universe" aria-labelledby="tiny-tarmac-title">
+                <h2 id="tiny-tarmac-title">Tiny Tarmac: <em>Mind the lamppost.</em></h2>
+                @include('partials.game-icons', ['items' => $tinyTarmac, 'label' => 'Tiny Tarmac games'])
+                <div class="games__summary">
+                    <p>
+                        A big red truck on small roads. Every box you load makes it lean further, so a swerve that was
+                        safe when it was empty will flatten a lamppost when it’s full. Collect the boxes, follow the
+                        arrow, and keep the bill down.
+                    </p>
+                    <p>
+                        Start in the streets of a small town, then take the road out into the desert, then keep an
+                        airport running with suitcases, air mail and the odd tow. It’s the same truck every time,
+                        and it’s just as hard to steer.
+                        <strong>Mind the lamppost…</strong>
+                    </p>
+                </div>
+
+                {{-- js/tiny-tarmac.js loads the truck, and drives it to the other end of the road and back. --}}
+                <button type="button" class="tarmac-truck" data-model="{{ url('models/truck.glb') }}" aria-label="Send the truck to the other end of the road">
+                    <canvas></canvas>
+                </button>
+
+                <div class="games__grid">
+                    @foreach ($tinyTarmac as $game)
+                    @include('partials.game-card')
+                    @endforeach
+                </div>
+
+                <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
+            </section>
+
             <section id="sewniverse" class="games__universe" aria-labelledby="sewniverse-title">
                 <h2 id="sewniverse-title">The Sewniverse: <em>Where Every Thread Leads Somewhere</em></h2>
                 @include('partials.game-icons', ['items' => $sewniverse, 'label' => 'Sewniverse games'])
@@ -127,5 +162,6 @@
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/newspapers.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/paper-craft.js') }}"></script>
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/tiny-tarmac.js') }}"></script>
     @endpush
 </x-layout>

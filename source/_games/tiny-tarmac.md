@@ -1,8 +1,9 @@
 ---
 title: Tiny Tarmac
-tagline: "A small town swerve – mind the lamppost."
+tagline: "Mind the lamppost."
 categories: [Driving, Arcade]
 summary: "A Top-Down Delivery Driving Game."
+tinyTarmac: true
 url: https://tiny-tarmac.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac
 logo: /img/games/tiny-tarmac/logo.webp
@@ -14,7 +15,7 @@ colours:
     accent: "#ffbe3d"
 screenshots:
     - image: /img/games/tiny-tarmac/screenshot-1.webp
-      alt: "The Tiny Tarmac opening screen over the snowy town, with the Morning, Rush Hour, Night and Christmas shifts, and the red truck about to collect a present."
+      alt: "The Tiny Tarmac opening screen over the snowy town, with the Morning, Rush Hour, Night and Christmas shifts, and the red truck passing the Christmas tree with its first present aboard."
     - image: /img/games/tiny-tarmac/screenshot-2.webp
       alt: "The Morning shift: turning a tight corner with four boxes on board, about to collect the fifth."
     - image: /img/games/tiny-tarmac/screenshot-3.webp
