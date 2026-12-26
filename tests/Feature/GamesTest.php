@@ -45,6 +45,7 @@ final class GamesTest extends TestCase
             // Tiny Tarmac, below that.
             'tiny-tarmac',
             'tiny-tarmac-2',
+            'tiny-tarmac-3',
             'tiny-tarmac-airport',
             'tiny-tarmac-movie',
             'tiny-tarmac-escape',
@@ -152,7 +153,7 @@ final class GamesTest extends TestCase
         self::assertFileExists(self::buildPath('img/tiny-tarmac/lettering.webp'));
 
         preg_match_all('/<a href="https:\/\/games\.trovster\.com\/([a-z0-9-]+)" class="game-card"/', $tinyTarmac, $cards);
-        self::assertSame(['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-airport', 'tiny-tarmac-movie', 'tiny-tarmac-escape', 'tiny-tarmac-circus'], $cards[1]);
+        self::assertSame(['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-airport', 'tiny-tarmac-movie', 'tiny-tarmac-escape', 'tiny-tarmac-circus'], $cards[1]);
         self::assertStringNotContainsString('<a href="https://games.trovster.com/tiny-tarmac" class="game-card"', $others . $sewniverse);
     }
 
@@ -301,7 +302,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(35, $matches[1]);
+        self::assertCount(36, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -321,7 +322,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function theTinyTarmacLogosAreTheSameSizeSoTheyStayPutBetweenPages(): void
     {
-        $games = ['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-airport', 'tiny-tarmac-movie', 'tiny-tarmac-escape', 'tiny-tarmac-circus'];
+        $games = ['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-airport', 'tiny-tarmac-movie', 'tiny-tarmac-escape', 'tiny-tarmac-circus'];
         $sizes = array_map(static fn (string $game): array|false => getimagesize(self::buildPath("img/games/{$game}/logo.webp")), $games);
 
         self::assertIsArray($sizes[0]);
@@ -363,6 +364,7 @@ final class GamesTest extends TestCase
             'shoebox-skatepark',
             'soar',
             'tiny-tarmac-2',
+            'tiny-tarmac-3',
             'tiny-tarmac-airport',
             'tiny-tarmac-circus',
             'tiny-tarmac-escape',
@@ -384,7 +386,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(37, $files);
+        self::assertCount(38, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
