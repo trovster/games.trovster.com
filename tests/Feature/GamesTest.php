@@ -312,6 +312,16 @@ final class GamesTest extends TestCase
         }
     }
 
+    /** Cut both from the games' own 1500 × 810 logos with the same crop, 1476x790+16+15. Trimmed to its own edges, one moves when you go from page to page. */
+    #[Test]
+    public function theTinyTarmacLogosAreTheSameSizeSoTheyStayPutBetweenPages(): void
+    {
+        [$first, $second] = array_map(static fn (string $game): array|false => getimagesize(self::buildPath("img/games/{$game}/logo.webp")), ['tiny-tarmac', 'tiny-tarmac-2']);
+
+        self::assertIsArray($first);
+        self::assertSame($first, $second);
+    }
+
     #[Test]
     public function onlyTheGamesAreBuiltAsPages(): void
     {
