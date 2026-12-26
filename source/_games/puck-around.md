@@ -14,13 +14,13 @@ colours:
     accent: "#f2b53a"
 screenshots:
     - image: /img/games/puck-around/screenshot-1.webp
-      alt: "The Puck Around opening screen: two mallets with googly eyes playing on the ice, beside the choice of level, table and Crazy mode."
+      alt: "The Puck Around opening screen: the red mallet, with googly eyes, goes for the puck on the ice, beside the choice of level, table, Crazy mode and Multiplayer."
     - image: /img/games/puck-around/screenshot-2.webp
-      alt: "Three–two down on Ice: the blue mallet hits the puck back up the table in a burst of sparks."
+      alt: "Multiplayer: Two can play, above a QR code for the other player to scan, while the mallets carry on behind it on the picnic cloth."
     - image: /img/games/puck-around/screenshot-3.webp
       alt: "A goal on Baize: confetti flies out of the goal, over a label that says That made a lovely noise."
     - image: /img/games/puck-around/screenshot-4.webp
-      alt: "Changing tables: the picnic cloth is whipped away to show Pub Carpet underneath, without disturbing the puck."
+      alt: "Changing tables: Picnic is whipped away to show Pub Carpet underneath, without disturbing the puck or the mallets."
     - image: /img/games/puck-around/screenshot-5.webp
       alt: "Crazy mode on Denim: the puck bounces off a lit-up cushion, watched by the one with the eyebrow."
     - image: /img/games/puck-around/screenshot-6.webp
@@ -34,14 +34,16 @@ screenshots:
 enabled: true
 order: 21
 ---
-Air hockey against a plastic mallet with googly eyes. First to seven wins, and
-the loser finds out.
+Air hockey against a plastic mallet with googly eyes, or against a friend on
+their own phone. First to seven wins, and the loser finds out.
 
 - **Move:** drag anywhere and your mallet copies your finger, or use the mouse or the arrow keys. The faster you swing, the harder the shot.
 - **Pick your opponent:** Easy is here for the snacks, Medium owns a wristband and Hard called in sick for this.
+- **Or play a friend:** press Multiplayer, and they scan the code with their phone, tablet or laptop to join. You each see the table from your own end. It works best on the same Wi-Fi.
 - **Crazy mode:** three round bumpers on each side throw the puck back faster than it arrived. Matches are about half as long, and anybody might win.
-- **Seven tables:** proper ice, or one that somebody has upholstered in baize, gingham or denim. Win matches to unlock Pub Carpet, Nan’s Curtains and Leopard.
+- **Seven tables:** proper ice, or one that somebody has upholstered in baize, gingham or denim. Beat the computer to unlock Pub Carpet, Nan’s Curtains and Leopard.
 - **Don’t sit on the puck:** leave it on your side for seven seconds and it goes to theirs.
 
 Everything that happens gets a remark, some of them kind. It plays on phones and
-tablets, held either way up, and once it has loaded it runs offline.
+tablets, held either way up, and once it has loaded it runs offline. Two players
+need the internet to find each other, then the match goes straight between them.
