@@ -7,6 +7,7 @@ tinyTarmac: true
 url: https://tiny-tarmac.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac
 logo: /img/games/tiny-tarmac/logo.webp
+logoPosition: left
 artwork: /img/games/tiny-tarmac/artwork.webp
 image: /img/games/tiny-tarmac/og-image.jpg
 colours:

@@ -316,19 +316,18 @@ final class GamesTest extends TestCase
 
     /**
      * Cut from the games' own 1500 × 810 logos with the same crop, never trimmed to their own edges, or the logo moves when you go
-     * from page to page: 1476x790+16+15 for the two in the middle of the page, and 1466x788+16+0 for those on the left.
+     * from page to page: 1476x793+16+0, which holds the widest (the first) and the tallest (the second and the third).
      */
     #[Test]
     public function theTinyTarmacLogosAreTheSameSizeSoTheyStayPutBetweenPages(): void
     {
-        foreach ([['tiny-tarmac', 'tiny-tarmac-2'], ['tiny-tarmac-3', 'tiny-tarmac-4', 'tiny-tarmac-5', 'tiny-tarmac-6']] as $games) {
-            $sizes = array_map(static fn (string $game): array|false => getimagesize(self::buildPath("img/games/{$game}/logo.webp")), $games);
+        $games = ['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-4', 'tiny-tarmac-5', 'tiny-tarmac-6'];
+        $sizes = array_map(static fn (string $game): array|false => getimagesize(self::buildPath("img/games/{$game}/logo.webp")), $games);
 
-            self::assertIsArray($sizes[0]);
+        self::assertIsArray($sizes[0]);
 
-            foreach ($sizes as $size) {
-                self::assertSame($sizes[0], $size);
-            }
+        foreach ($sizes as $size) {
+            self::assertSame($sizes[0], $size);
         }
     }
 
