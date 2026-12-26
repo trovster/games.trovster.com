@@ -43,7 +43,7 @@ everything where it should be.
 - **Suitcases:** find the five that have fallen about the airport, and take them to the conveyor belt that carries them up into the airliner.
 - **Air mail:** collect five packages from the mail plane, and take each one to the terminal with its number.
 - **Towing:** pull a small plane from its hangar to the runway, and watch it take off.
-- **Bills:** a cone costs £10, a sign £100, a lamppost £250 and a bent wing £500. A hard knock also loses your top suitcase or package, or breaks the plane loose.
+- **Bills:** a cone costs £5, a sign £100, a lamppost £250 and a bent wing £500. A hard knock also loses your top suitcase or package, or breaks the plane loose.
 - **Shifts:** Lost Luggage, Air Mail, Wing It at sunset, Red Eye in the dark, and Christmas in the snow. Finish one to open the next.
 
 Each shift has three stars: for finishing it, for beating the time, and for
