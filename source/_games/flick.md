@@ -35,7 +35,7 @@ screenshots:
     - image: /img/games/flick/screenshot-9.webp
       alt: "The Weekend in 3, the best yet, making a best week of 17 flicks, with splashes of juice around both juice boxes. “Now go home.”"
 enabled: true
-order: 26
+order: 27
 ---
 Crumple a sheet of paper into a ball, flick it across the lunch tables and put it
 between two juice boxes, in as few flicks as you can. Mind the custard.

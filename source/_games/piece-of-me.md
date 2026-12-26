@@ -35,7 +35,7 @@ screenshots:
     - image: /img/games/piece-of-me/screenshot-9.webp
       alt: "The finished picture: a candle lantern above a wooden Reindeer Drive sign on a snowy tree, with Rainy Afternoon: done."
 enabled: true
-order: 17
+order: 18
 ---
 Turn any photo into a jigsaw, tip the pieces out onto the table and put it back
 together. Use one of your own, which never leaves your device, or borrow one of

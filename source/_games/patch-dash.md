@@ -33,7 +33,7 @@ screenshots:
     - image: /img/games/patch-dash/screenshot-8.webp
       alt: "The end: Caught it! Patch has his stitch back, and a girl in a bobble hat is there to meet him, with all three big buttons and 63 of 70 stitches."
 enabled: true
-order: 24
+order: 25
 ---
 Patch, a scruffy knitted puppy, has popped a stitch, and it's running away. Chase
 it through twelve levels in four worlds: felt meadows, corduroy canyons, woolly

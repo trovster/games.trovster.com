@@ -35,7 +35,7 @@ screenshots:
     - image: /img/games/bobble-up/screenshot-9.webp
       alt: "Choosing a head: Needle the hedgehog, with quills all round and a threaded needle through a green hat. Always to the point."
 enabled: true
-order: 13
+order: 14
 ---
 Bounce a small knitted doll with an enormous head up a tower of felt cushions,
 from the garden, past the washing line and through the clouds to the stars. The

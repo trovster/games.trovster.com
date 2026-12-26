@@ -31,7 +31,7 @@ screenshots:
     - image: /img/games/paper-round/screenshot-8.webp
       alt: "Friday's front page: News breaks window, with a photograph of the glass flying. The story beside it warns about Saturday: Local derby moved to street."
 enabled: true
-order: 19
+order: 20
 ---
 Ride up one street, seven mornings a week, throwing newspapers at doorsteps and
 trying not to hit anything. White houses take the paper and black houses don't.
