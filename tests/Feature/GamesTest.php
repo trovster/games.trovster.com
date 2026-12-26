@@ -47,6 +47,7 @@ final class GamesTest extends TestCase
             'tiny-tarmac-2',
             'tiny-tarmac-3',
             'tiny-tarmac-4',
+            'tiny-tarmac-6',
             // The Sewniverse, below that.
             'rocket-hop',
             'bobble-up',
@@ -150,7 +151,7 @@ final class GamesTest extends TestCase
         self::assertFileExists(self::buildPath('img/tiny-tarmac/lettering.webp'));
 
         preg_match_all('/<a href="https:\/\/games\.trovster\.com\/([a-z0-9-]+)" class="game-card"/', $tinyTarmac, $cards);
-        self::assertSame(['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-4'], $cards[1]);
+        self::assertSame(['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-4', 'tiny-tarmac-6'], $cards[1]);
         self::assertStringNotContainsString('<a href="https://games.trovster.com/tiny-tarmac" class="game-card"', $others . $sewniverse);
     }
 
@@ -299,7 +300,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(33, $matches[1]);
+        self::assertCount(34, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -312,14 +313,22 @@ final class GamesTest extends TestCase
         }
     }
 
-    /** Cut both from the games' own 1500 × 810 logos with the same crop, 1476x790+16+15. Trimmed to its own edges, one moves when you go from page to page. */
+    /**
+     * Cut from the games' own 1500 × 810 logos with the same crop, never trimmed to their own edges, or the logo moves when you go
+     * from page to page: 1476x790+16+15 for the two in the middle of the page, and 1466x788+16+0 for those on the left.
+     */
     #[Test]
     public function theTinyTarmacLogosAreTheSameSizeSoTheyStayPutBetweenPages(): void
     {
-        [$first, $second] = array_map(static fn (string $game): array|false => getimagesize(self::buildPath("img/games/{$game}/logo.webp")), ['tiny-tarmac', 'tiny-tarmac-2']);
+        foreach ([['tiny-tarmac', 'tiny-tarmac-2'], ['tiny-tarmac-3', 'tiny-tarmac-4', 'tiny-tarmac-6']] as $games) {
+            $sizes = array_map(static fn (string $game): array|false => getimagesize(self::buildPath("img/games/{$game}/logo.webp")), $games);
 
-        self::assertIsArray($first);
-        self::assertSame($first, $second);
+            self::assertIsArray($sizes[0]);
+
+            foreach ($sizes as $size) {
+                self::assertSame($sizes[0], $size);
+            }
+        }
     }
 
     #[Test]
@@ -356,6 +365,7 @@ final class GamesTest extends TestCase
             'tiny-tarmac-2',
             'tiny-tarmac-3',
             'tiny-tarmac-4',
+            'tiny-tarmac-6',
             'tiny-tarmac',
             'transporter',
             'turbo-poly-rally',
@@ -373,7 +383,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(35, $files);
+        self::assertCount(36, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
