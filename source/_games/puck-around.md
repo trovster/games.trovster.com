@@ -1,7 +1,7 @@
 ---
 title: Puck Around
 tagline: "…and find out."
-categories: [Arcade, Sports]
+categories: [Arcade, Sports, Multiplayer]
 summary: "A Funny Arcade Air Hockey Game."
 url: https://puck-around.games.trovster.com
 repository: https://github.com/trovster/puck-around
