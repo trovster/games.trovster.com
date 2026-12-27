@@ -52,7 +52,7 @@ node scripts/tiny-tarmac-lettering.mjs
 
 ### The Dog & Duffer's sign
 
-The pub's sign, and the lettering on its button, are drawn in `resources/images/pub-sign.html`. The board and the bracket are separate pictures in `source/img/dog-and-duffer/`, so that the board swings when you point at it. After editing the drawing (`playwright-core` is installed without saving, and Puck Around's folder, which has the font, is beside this one):
+The pub's sign, and the lettering on its button, are drawn in `resources/images/pub-sign.html`. The board and the bracket are separate pictures in `source/img/dog-and-duffer/`, so that the board swings when it's clicked (`resources/js/dog-and-duffer.js`). After editing the drawing (`playwright-core` is installed without saving, and Puck Around's folder, which has the font, is beside this one):
 
 ```sh
 node scripts/pub-sign.mjs

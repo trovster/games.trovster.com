@@ -157,11 +157,11 @@
             </section>
 
             <section id="dog-and-duffer" class="games__universe" aria-labelledby="dog-and-duffer-title">
-                {{-- The board swings from the bracket: two pictures, one on top of the other (scripts/pub-sign.mjs). --}}
-                <div class="pub-sign">
-                    <img src="{{ url('img/dog-and-duffer/bracket.webp') }}" alt="" width="1000" height="1290" loading="lazy" />
-                    <img src="{{ url('img/dog-and-duffer/board.webp') }}" alt="The pub’s sign: a smug spaniel with the black ball in his mouth, beside a baffled old man in a flat cap, whose cue has a knot in it." width="1000" height="1290" loading="lazy" class="pub-sign__board" />
-                </div>
+                {{-- js/dog-and-duffer.js swings the board from the bracket: two pictures, one on top of the other (scripts/pub-sign.mjs). --}}
+                <button type="button" class="pub-sign" aria-label="Swing the pub’s sign: a smug spaniel with the black ball in his mouth, beside a baffled old man in a flat cap, whose cue has a knot in it">
+                    <img src="{{ url('img/dog-and-duffer/bracket.webp') }}" alt="" width="1000" height="1290" loading="lazy" draggable="false" />
+                    <img src="{{ url('img/dog-and-duffer/board.webp') }}" alt="" width="1000" height="1290" loading="lazy" draggable="false" class="pub-sign__board" />
+                </button>
                 <h2 id="dog-and-duffer-title">The Dog &amp; Duffer: <em>Nobody’s any good.</em></h2>
                 @include('partials.game-icons', ['items' => $dogAndDuffer, 'label' => 'Dog & Duffer games'])
                 <div class="games__summary">
@@ -223,6 +223,7 @@
 
     @push('scripts')
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/filter.js') }}"></script>
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/dog-and-duffer.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/newspapers.js') }}"></script>
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/paper-craft.js') }}"></script>

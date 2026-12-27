@@ -199,7 +199,7 @@ final class GamesTest extends TestCase
 
         self::assertMatchesRegularExpression('/<a href="#dog-and-duffer" class="pub-button">\s*<img src="[^"]+" alt="Dog &amp; Duffer" [^>]+>\s*<\/a>\s*<a href="#sewniverse"/', $others);
         self::assertStringContainsString('The Dog &amp; Duffer: <em>Nobody’s any good.</em></h2>', $pub);
-        self::assertLessThan(strpos($pub, 'class="game-card"'), strpos($pub, 'class="pub-sign"'));
+        self::assertLessThan(strpos($pub, 'class="game-card"'), strpos($pub, '<button type="button" class="pub-sign"'));
 
         // The board only hangs from the bracket if both are the same size.
         self::assertSame([1000, 1290], array_slice(getimagesize(self::buildPath('img/dog-and-duffer/bracket.webp')) ?: [], 0, 2));

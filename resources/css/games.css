@@ -703,8 +703,19 @@ main:has(.paper-toys) {
     display: grid;
     inline-size: min(70%, 15rem);
     margin: 0 auto 2rem;
+    padding: 0;
+    border: 0;
+    background: none;
     filter: drop-shadow(0 0.75rem 1rem rgb(0 0 0 / 0.35));
     perspective: 60rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+        outline: 2px solid var(--game-text);
+        outline-offset: 0.5rem;
+    }
 
     @media (min-width: 45rem) {
         float: inline-end;
@@ -723,7 +734,7 @@ main:has(.paper-toys) {
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        &:hover .pub-sign__board {
+        &.pub-sign--swinging .pub-sign__board {
             animation: pub-sign-swing 3.2s ease-in-out;
         }
     }
