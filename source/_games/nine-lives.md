@@ -1,7 +1,7 @@
 ---
 title: Nine Lives
 tagline: "You’ll need them."
-categories: [Arcade, Sports]
+categories: [Arcade, Sports, Multiplayer]
 summary: "A Classic Pub Skittles Game."
 url: https://nine-lives.games.trovster.com
 repository: https://github.com/trovster/nine-lives

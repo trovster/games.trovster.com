@@ -1,7 +1,7 @@
 ---
 title: Table Manners
 tagline: "There aren’t any."
-categories: [Arcade, Sports]
+categories: [Arcade, Sports, Multiplayer]
 summary: "An Arcade Table Football Game."
 url: https://table-manners.games.trovster.com
 repository: https://github.com/trovster/table-manners

@@ -35,8 +35,8 @@ enabled: true
 dogAndDuffer: true
 order: 23
 ---
-Air hockey against a plastic mallet with googly eyes, or against a friend on
-their own phone. First to seven wins, and the loser finds out.
+Air hockey at the Dog & Duffer, against a plastic mallet with googly eyes or a
+friend on their own phone. First to seven wins, and the loser finds out.
 
 - **Move:** drag anywhere and your mallet copies your finger, or use the mouse or the arrow keys. The faster you swing, the harder the shot.
 - **Pick your opponent:** Easy is here for the snacks, Medium owns a wristband and Hard called in sick for this.

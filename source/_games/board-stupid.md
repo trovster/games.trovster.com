@@ -1,7 +1,7 @@
 ---
 title: Board Stupid
 tagline: "Aim high, hit the wall."
-categories: [Arcade, Sports]
+categories: [Arcade, Sports, Multiplayer]
 summary: "A Classic Game of Pub Darts."
 url: https://board-stupid.games.trovster.com
 repository: https://github.com/trovster/board-stupid

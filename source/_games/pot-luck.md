@@ -1,7 +1,7 @@
 ---
 title: Pot Luck
 tagline: "Cue the excuses."
-categories: [Arcade, Sports]
+categories: [Arcade, Sports, Multiplayer]
 summary: "A Game of Pub Pool."
 url: https://pot-luck.games.trovster.com
 repository: https://github.com/trovster/pot-luck

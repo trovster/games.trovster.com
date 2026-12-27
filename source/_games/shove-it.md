@@ -1,7 +1,7 @@
 ---
 title: Shove It
 tagline: "Push your luck."
-categories: [Arcade, Sports]
+categories: [Arcade, Sports, Multiplayer]
 summary: "A Table Shuffleboard Game."
 url: https://shove-it.games.trovster.com
 repository: https://github.com/trovster/shove-it
