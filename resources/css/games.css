@@ -71,12 +71,14 @@ svg {
         text-decoration: none;
     }
 
+    /* Underlined until you reach it, as on projects.trovster.com. */
     a[rel~="external"] {
+        text-decoration-line: underline;
         text-decoration-thickness: 2px;
-        text-underline-offset: 0.35em;
+        text-underline-offset: 0.25rem;
 
         &:is(:hover, :focus-visible) {
-            text-decoration-line: underline;
+            text-decoration-line: none;
         }
     }
 
@@ -86,16 +88,6 @@ svg {
         inset-inline: 0;
         z-index: 1;
         text-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
-
-        /* Underlined until you reach it, as on projects.trovster.com. */
-        a[rel~="external"] {
-            text-decoration-line: underline;
-            text-underline-offset: 0.25rem;
-
-            &:is(:hover, :focus-visible) {
-                text-decoration-line: none;
-            }
-        }
     }
 }
 
@@ -163,13 +155,13 @@ body:has(.games-tiles) {
             padding: 0.5rem 1rem;
             border: 2px solid currentColor;
             background-color: var(--game-background);
+            text-decoration-line: none;
             transition: background-color 0.2s var(--game-ease), color 0.2s var(--game-ease);
 
             &[data-tile] {
                 border-color: var(--game-text);
                 background-color: var(--tile-background);
                 color: var(--tile-text);
-                text-decoration: none;
             }
         }
     }
