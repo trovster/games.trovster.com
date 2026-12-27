@@ -64,8 +64,8 @@ final class GamesTest extends TestCase
             // Tiny Tarmac: Arcade, below that.
             'tiny-tarmac-stack-and-send',
             'tiny-tarmac-night-sort',
-            'tiny-tarmac-return-to-sender',
             'tiny-tarmac-weak-bridge',
+            'tiny-tarmac-return-to-sender',
             // The Dog & Duffer, below that.
             'puck-around',
             'pot-luck',
@@ -127,6 +127,8 @@ final class GamesTest extends TestCase
         self::assertMatchesRegularExpression('/<a href="#paper-craft" class="mat-button">\s*<img src="[^"]+" alt="Paper Craft" [^>]+>\s*<\/a>\s*<a href="#tiny-tarmac"/', $others);
         self::assertStringContainsString('Paper Craft: <em>Make sure you don’t get detention.</em></h2>', $paperCraft);
         self::assertStringContainsString('<strong>What will you do in your free period?</strong>', $paperCraft);
+        self::assertStringContainsString('Maybe <a href="#paper-craft-newspapers">read the newspapers</a>.', $paperCraft);
+        self::assertMatchesRegularExpression('/<summary>\s*<h3 id="paper-craft-newspapers">Read the newspapers<\/h3>/', $paperCraft);
 
         foreach (['ball', 'plane', 'lantern', 'boat'] as $toy) {
             self::assertStringContainsString("class=\"paper-toys__{$toy}\"", $paperCraft);
@@ -169,6 +171,7 @@ final class GamesTest extends TestCase
 
         self::assertMatchesRegularExpression('/<a href="#tiny-tarmac" class="tarmac-button">\s*<img src="[^"]+" alt="Tiny Tarmac" [^>]+>\s*<\/a>\s*<a href="#dog-and-duffer"/', $others);
         self::assertStringContainsString('Tiny Tarmac: <em>Mind the lamppost.</em></h2>', $tinyTarmac);
+        self::assertStringContainsString('or <a href="#tiny-tarmac-arcade">check out the arcade</a>.', $tinyTarmac);
         self::assertMatchesRegularExpression('/<button type="button" class="tarmac-truck" data-model="[^"]+\/models\/truck\.glb"/', $tinyTarmac);
         self::assertGreaterThan(strrpos($tinyTarmac, 'class="game-card"'), strpos($tinyTarmac, 'class="tarmac-truck"'));
         self::assertFileExists(self::buildPath('models/truck.glb'));
@@ -188,7 +191,7 @@ final class GamesTest extends TestCase
 
         self::assertStringContainsString('Tiny Tarmac: <em>Arcade</em></h2>', $arcade);
 
-        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender', 'tiny-tarmac-weak-bridge'] as $game) {
+        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-weak-bridge', 'tiny-tarmac-return-to-sender'] as $game) {
             self::assertSame(2, substr_count($arcade, "<a href=\"https://games.trovster.com/{$game}\""), $game); // its icon and its card
             self::assertStringNotContainsString("<a href=\"https://games.trovster.com/{$game}\"", $others . $below);
         }
@@ -390,7 +393,7 @@ final class GamesTest extends TestCase
             self::assertSame($sizes[0], $size);
         }
 
-        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender', 'tiny-tarmac-weak-bridge'] as $game) {
+        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-weak-bridge', 'tiny-tarmac-return-to-sender'] as $game) {
             self::assertSame([1200, 768], array_slice(getimagesize(self::buildPath("img/games/{$game}/logo.webp")) ?: [], 0, 2), $game);
         }
     }

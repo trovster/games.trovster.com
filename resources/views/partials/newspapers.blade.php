@@ -1,6 +1,6 @@
 <details class="newspapers">
     <summary>
-        <h3>Read the newspapers</h3>
+        <h3 id="paper-craft-newspapers">Read the newspapers</h3>
         <span class="newspapers__toggle"><x-icon name="arrow-down-01" /></span>
     </summary>
     <div class="games__disclosure-content">

@@ -34,7 +34,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-weak-bridge/screenshot-9.webp
       alt: "The results for Mind the Boat: three stars, for getting across, for £720 or less and with nothing broken, with what it cost and how close it came to breaking."
 enabled: true
-order: 57
+order: 49
 ---
 There is a river in the way. Build a bridge with what the council can spare, send
 the truck, and watch the beams go from green to red. If one snaps, you'll know

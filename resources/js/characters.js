@@ -260,15 +260,17 @@ const animateDropdown = dropdown => {
   return setOpen
 }
 
-const openCharacters = animateDropdown(details)
-animateDropdown(document.querySelector('.newspapers'))
+// "Meet the characters" and "read the newspapers" open them too, as does arriving at either address. Before the browser scrolls, so that there's room to.
+;[details, document.querySelector('.newspapers')].forEach(dropdown => {
+  const setOpen = animateDropdown(dropdown)
+  const hash = `#${dropdown.querySelector('h3').id}`
 
-// "Meet the characters" opens them too, as does arriving at that address. Before the browser scrolls, so that there's room to.
-document.querySelector('a[href="#sewniverse-characters"]').addEventListener('click', () => {
-  openCharacters(true)
+  document.querySelector(`a[href="${hash}"]`).addEventListener('click', () => {
+    setOpen(true)
+  })
+
+  if (location.hash === hash) {
+    dropdown.open = true
+    dropdown.scrollIntoView()
+  }
 })
-
-if (location.hash === '#sewniverse-characters') {
-  details.open = true
-  details.scrollIntoView()
-}

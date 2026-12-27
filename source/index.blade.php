@@ -67,6 +67,7 @@
                         Feeling competitive? Aim for the bin, flick a ball past the custard, or hop a paper frog round the library.
                         Missed? Nobody saw. Grab another sheet.
                         <strong>What will you do in your free period?</strong>
+                        Maybe <a href="#paper-craft-newspapers">read the newspapers</a>.
                     </p>
                 </div>
 
@@ -112,6 +113,7 @@
                         harbour and a farm, and the odd bank job. It’s the same truck every time, and it’s just as hard
                         to steer.
                         <strong>Mind the lamppost…</strong>
+                        or <a href="#tiny-tarmac-arcade">check out the arcade</a>.
                     </p>
                 </div>
 
