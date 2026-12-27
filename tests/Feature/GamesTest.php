@@ -31,7 +31,6 @@ final class GamesTest extends TestCase
             'nudge',
             'paper-round',
             'roll',
-            'puck-around',
             'marble-arch-rivals',
             'embers',
             'wet-paint-racing',
@@ -63,6 +62,13 @@ final class GamesTest extends TestCase
             'tiny-tarmac-stack-and-send',
             'tiny-tarmac-night-sort',
             'tiny-tarmac-return-to-sender',
+            // The Dog & Duffer, below that.
+            'puck-around',
+            'pot-luck',
+            'shove-it',
+            'table-manners',
+            'nine-lives',
+            'board-stupid',
             // The Sewniverse, below that.
             'rocket-hop',
             'bobble-up',
@@ -102,7 +108,7 @@ final class GamesTest extends TestCase
         preg_match_all('/<input type="radio" name="category" value="([^"]*)"/', $html, $filters);
 
         self::assertCount(substr_count($html, 'class="game-card"'), $games[1]);
-        self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle', 'Multiplayer'], $filters[1]);
+        self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle'], $filters[1]);
         self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
     }
 
@@ -157,7 +163,7 @@ final class GamesTest extends TestCase
         [$others, $rest] = explode('<section id="tiny-tarmac"', self::page('/'));
         [$tinyTarmac, $rest] = explode('<section id="tiny-tarmac-arcade"', $rest);
 
-        self::assertMatchesRegularExpression('/<a href="#tiny-tarmac" class="tarmac-button">\s*<img src="[^"]+" alt="Tiny Tarmac" [^>]+>\s*<\/a>\s*<a href="#sewniverse"/', $others);
+        self::assertMatchesRegularExpression('/<a href="#tiny-tarmac" class="tarmac-button">\s*<img src="[^"]+" alt="Tiny Tarmac" [^>]+>\s*<\/a>\s*<a href="#dog-and-duffer"/', $others);
         self::assertStringContainsString('Tiny Tarmac: <em>Mind the lamppost.</em></h2>', $tinyTarmac);
         self::assertMatchesRegularExpression('/<button type="button" class="tarmac-truck" data-model="[^"]+\/models\/truck\.glb"/', $tinyTarmac);
         self::assertGreaterThan(strrpos($tinyTarmac, 'class="game-card"'), strpos($tinyTarmac, 'class="tarmac-truck"'));
@@ -169,17 +175,38 @@ final class GamesTest extends TestCase
         self::assertStringNotContainsString('<a href="https://games.trovster.com/tiny-tarmac" class="game-card"', $others . $rest);
     }
 
-    /** Its games, and their icons, are only in its own section, between Tiny Tarmac's and the Sewniverse's. */
+    /** Its games, and their icons, are only in its own section, between Tiny Tarmac's and the Dog & Duffer's. */
     #[Test]
     public function indexKeepsTheTinyTarmacArcadeGamesInTheirOwnSection(): void
     {
         [$others, $rest] = explode('<section id="tiny-tarmac-arcade"', self::page('/'));
-        [$arcade, $sewniverse] = explode('<section id="sewniverse"', $rest);
+        [$arcade, $below] = explode('<section id="dog-and-duffer"', $rest);
 
         self::assertStringContainsString('Tiny Tarmac: <em>Arcade</em></h2>', $arcade);
 
         foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender'] as $game) {
             self::assertSame(2, substr_count($arcade, "<a href=\"https://games.trovster.com/{$game}\""), $game); // its icon and its card
+            self::assertStringNotContainsString("<a href=\"https://games.trovster.com/{$game}\"", $others . $below);
+        }
+    }
+
+    /** Its games, and their icons, are only in its own section, between the Arcade games' and the Sewniverse's, with the pub's sign before them. */
+    #[Test]
+    public function indexKeepsTheDogAndDufferGamesInTheirOwnSectionUnderItsSign(): void
+    {
+        [$others, $rest] = explode('<section id="dog-and-duffer"', self::page('/'));
+        [$pub, $sewniverse] = explode('<section id="sewniverse"', $rest);
+
+        self::assertMatchesRegularExpression('/<a href="#dog-and-duffer" class="pub-button">\s*<img src="[^"]+" alt="Dog &amp; Duffer" [^>]+>\s*<\/a>\s*<a href="#sewniverse"/', $others);
+        self::assertStringContainsString('The Dog &amp; Duffer: <em>Nobody’s any good.</em></h2>', $pub);
+        self::assertLessThan(strpos($pub, 'class="game-card"'), strpos($pub, '<button type="button" class="pub-sign"'));
+
+        // The board only hangs from the bracket if both are the same size.
+        self::assertSame([1000, 1290], array_slice(getimagesize(self::buildPath('img/dog-and-duffer/bracket.webp')) ?: [], 0, 2));
+        self::assertSame([1000, 1290], array_slice(getimagesize(self::buildPath('img/dog-and-duffer/board.webp')) ?: [], 0, 2));
+
+        foreach (['puck-around', 'pot-luck', 'shove-it', 'table-manners', 'nine-lives', 'board-stupid'] as $game) {
+            self::assertSame(2, substr_count($pub, "<a href=\"https://games.trovster.com/{$game}\""), $game); // its icon and its card
             self::assertStringNotContainsString("<a href=\"https://games.trovster.com/{$game}\"", $others . $sewniverse);
         }
     }
@@ -187,7 +214,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function indexHasAButtonBackToTheTopAfterEachListOfGames(): void
     {
-        foreach (preg_split('/<section id="(?:paper-craft|tiny-tarmac|tiny-tarmac-arcade|sewniverse)"/', self::page('/')) ?: [] as $list) {
+        foreach (preg_split('/<section id="(?:paper-craft|tiny-tarmac|tiny-tarmac-arcade|dog-and-duffer|sewniverse)"/', self::page('/')) ?: [] as $list) {
             self::assertSame(1, substr_count($list, '<a href="#" class="games__top" aria-label="Back to top">'));
             self::assertGreaterThan(strrpos($list, 'class="game-card"'), strpos($list, 'class="games__top"'));
         }
@@ -329,7 +356,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(48, $matches[1]);
+        self::assertCount(53, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -372,6 +399,7 @@ final class GamesTest extends TestCase
         self::assertSame([
             'backcountry-run',
             'balloon-bonk',
+            'board-stupid',
             'bobble-up',
             'button-fling',
             'cosmic-stitch',
@@ -386,18 +414,22 @@ final class GamesTest extends TestCase
             'lofty',
             'marble-arch-rivals',
             'neon-thread',
+            'nine-lives',
             'nudge',
             'paper-round',
             'paper-zoo',
             'patch-dash',
             'peak-alpine-rush',
             'piece-of-me',
+            'pot-luck',
             'puck-around',
             'rocket-hop',
             'roll',
             'rough-draft',
             'shoebox-skatepark',
+            'shove-it',
             'soar',
+            'table-manners',
             'tiny-tarmac-2',
             'tiny-tarmac-3',
             'tiny-tarmac-airport',
@@ -430,7 +462,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(50, $files);
+        self::assertCount(55, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);

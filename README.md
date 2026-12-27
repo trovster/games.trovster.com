@@ -26,12 +26,12 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, and `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, and `pub-sign.mjs`, which draws the Dog & Duffer's sign. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
 
-Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `paperCraft: true` moves the game from the main list to the Paper Craft section below it on the home page, `tinyTarmac: true` to the Tiny Tarmac section below that, `tinyTarmacArcade: true` to the Tiny Tarmac: Arcade section below that, and `sewniverse: true` to the Sewniverse section below that. The filters leave all four alone. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. An optional `border` colours the card's border on the home page, for artwork that blends into `background`. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
+Each game is a Markdown file in `source/_games/`, its images in `source/img/games/{game}/`. Set `enabled: true` to publish it; `order` sets its place on the home page, and `categories` the filters it appears under there, e.g. `[Driving, Racing]`: reuse them, or a new name (without a comma) adds a filter. `paperCraft: true` moves the game from the main list to the Paper Craft section below it on the home page, `tinyTarmac: true` to the Tiny Tarmac section below that, `tinyTarmacArcade: true` to the Tiny Tarmac: Arcade section below that, `dogAndDuffer: true` to the Dog & Duffer section below that, and `sewniverse: true` to the Sewniverse section below that. The filters leave all five alone. `colours` takes six-digit hex values only, with `background` darker than `accent`: the QR code uses both. An optional `border` colours the card's border on the home page, for artwork that blends into `background`. `logoScale` (default 1) draws a wide, single-line logo larger, or a tall badge smaller (e.g. 0.8). `logoPosition` moves the logo from the centre, for artwork with its subject in the way: `left` (halfway down) or `top-left`.
 
 The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
 
@@ -48,6 +48,14 @@ The truck on the road between the Tiny Tarmac games and the Arcade ones is the t
 ```sh
 node scripts/truck.mjs
 node scripts/tiny-tarmac-lettering.mjs
+```
+
+### The Dog & Duffer's sign
+
+The pub's sign, and the lettering on its button, are drawn in `resources/images/pub-sign.html`. The board and the bracket are separate pictures in `source/img/dog-and-duffer/`, so that the board swings when it's clicked (`resources/js/dog-and-duffer.js`). After editing the drawing (`playwright-core` is installed without saving, and Puck Around's folder, which has the font, is beside this one):
+
+```sh
+node scripts/pub-sign.mjs
 ```
 
 ### The Sewniverse's characters
