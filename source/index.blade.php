@@ -2,6 +2,7 @@
 @php([$paperCraft, $others] = $others->partition(fn ($game) => $game->paperCraft === true))
 @php([$tinyTarmac, $others] = $others->partition(fn ($game) => $game->tinyTarmac === true))
 @php([$tinyTarmacArcade, $others] = $others->partition(fn ($game) => $game->tinyTarmacArcade === true))
+@php([$dogAndDuffer, $others] = $others->partition(fn ($game) => $game->dogAndDuffer === true))
 <x-layout :$page>
     <div class="games-tiles games-tiles--top"></div>
 
@@ -26,6 +27,9 @@
             </a>
             <a href="#tiny-tarmac" class="tarmac-button">
                 <img src="{{ url('img/tiny-tarmac/lettering.webp') }}" alt="Tiny Tarmac" width="1100" height="481" />
+            </a>
+            <a href="#dog-and-duffer" class="pub-button">
+                <img src="{{ url('img/dog-and-duffer/lettering.webp') }}" alt="Dog &amp; Duffer" width="652" height="121" />
             </a>
             <a href="#sewniverse" class="felt-button">Sewniverse</a>
         </nav>
@@ -145,6 +149,37 @@
 
                 <div class="games__grid">
                     @foreach ($tinyTarmacArcade as $game)
+                    @include('partials.game-card')
+                    @endforeach
+                </div>
+
+                <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
+            </section>
+
+            <section id="dog-and-duffer" class="games__universe" aria-labelledby="dog-and-duffer-title">
+                {{-- The board swings from the bracket: two pictures, one on top of the other (scripts/pub-sign.mjs). --}}
+                <div class="pub-sign">
+                    <img src="{{ url('img/dog-and-duffer/bracket.webp') }}" alt="" width="1000" height="1290" loading="lazy" />
+                    <img src="{{ url('img/dog-and-duffer/board.webp') }}" alt="The pub’s sign: a smug spaniel with a rosette and the black ball in his mouth, beside a baffled old man in a flat cap, whose cue has a knot in it." width="1000" height="1290" loading="lazy" class="pub-sign__board" />
+                </div>
+                <h2 id="dog-and-duffer-title">The Dog &amp; Duffer: <em>Everyone’s welcome, nobody’s good.</em></h2>
+                @include('partials.game-icons', ['items' => $dogAndDuffer, 'label' => 'Dog & Duffer games'])
+                <div class="games__summary">
+                    <p>
+                        A proper English pub, with a patterned carpet, a dog who’s better than you, and a game in every corner.
+                        Rack up the pool table, shove a puck down the long one, fight over the football, or roll a ball at nine
+                        nervous skittles in the back room.
+                    </p>
+                    <p>
+                        Nobody here is any good, and everybody has an excuse: the table’s on a slope, the light was in your
+                        eyes, somebody moved the pins. So have a go, blame the cue, and have another.
+                        “One more game.”
+                        <strong>You said that an hour ago.</strong>
+                    </p>
+                </div>
+
+                <div class="games__grid">
+                    @foreach ($dogAndDuffer as $game)
                     @include('partials.game-card')
                     @endforeach
                 </div>
