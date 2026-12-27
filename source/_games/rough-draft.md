@@ -18,34 +18,35 @@ screenshots:
     - image: /img/games/rough-draft/screenshot-1.webp
       alt: "The Rough Draft opening screen: a small red rally car in mid-air over a crest, drawn in ink among pine trees."
     - image: /img/games/rough-draft/screenshot-2.webp
-      alt: "Choosing the car's colour and number: a yellow car, number 07, with green, orange and red to pick from as well."
+      alt: "Choosing a car: a yellow Subaru Impreza, number 07, with green, orange and red to pick from as well."
     - image: /img/games/rough-draft/screenshot-3.webp
-      alt: "Choosing a stage: First Sketch, Monte Carlo, White Space or Vanishing Point, each with its route, length, surface and best time."
+      alt: "Choosing a stage, by day or night: eight cards, each with its route, length, surface and best time. The last in each row is a special stage of two laps."
     - image: /img/games/rough-draft/screenshot-4.webp
-      alt: "First Sketch: the car leaving the ground over a crest, with an orange sign for the left-hander ahead."
+      alt: "Vanishing Point: a red Mini in the air at 68 mph, on a moor with sheep, cottages and telegraph poles."
     - image: /img/games/rough-draft/screenshot-5.webp
-      alt: "Monte Carlo: along the harbour at 46 mph, with town houses on the left, and palms and yachts on the right."
+      alt: "Monte Carlo at night: a red Toyota Celica's headlights sweep across a bend below lit windows, and an orange sign shines back."
     - image: /img/games/rough-draft/screenshot-6.webp
-      alt: "Monte Carlo: through a bend between the barriers, with the casino's green dome behind a row of palms."
+      alt: "Cross Hatch: a yellow Lancia Delta heads for the bridge where the figure of eight crosses itself, past a waving crowd."
     - image: /img/games/rough-draft/screenshot-7.webp
-      alt: "White Space: a green car throwing up snow on the way into a hairpin, below a hillside of pine trees."
+      alt: "White Space: a green Audi Quattro throwing up snow on the way into a hairpin, below a hillside of pine trees."
     - image: /img/games/rough-draft/screenshot-8.webp
-      alt: "Vanishing Point: an orange car in the air at 68 mph, on a moor with sheep, cottages and telegraph poles."
+      alt: "Dry Point: an orange Peugeot 205 over a crest at 59 mph, between desert rocks and cactuses."
     - image: /img/games/rough-draft/screenshot-9.webp
-      alt: "New best: 1:21.68 in Monte Carlo, 3.27 seconds faster than before."
+      alt: "New best: 1:43.05 in Final Draft at night, 3.26 seconds faster than before, in front of a floodlit grandstand."
 enabled: true
 order: 42
 ---
-A rally against the clock, drawn in pen on paper. One small car, one road, and
-a time to beat.
+A rally against the clock, drawn in pen on paper. Six cars, eight stages, and a
+time to beat.
 
 - **Read the arrows:** the sign for each corner changes colour with your speed. Green is flat out, yellow lift, orange brake, and red brake hard.
-- **Four stages:** gravel through the pines, the streets of Monte Carlo, a snowy mountain, and fast tarmac over a moor.
+- **Eight stages:** pine forest, the streets of Monte Carlo, a snowy mountain, a moor, a muddy autumn wood and the desert. Two are special stages: two laps of a figure of eight, which crosses itself on a bridge.
+- **Day or night:** after dark you have your headlights, the street lamps, and whatever road signs shine back. Night has its own best times.
 - **Feel the car:** it squats when you accelerate, dives when you brake, leans in the corners and flies off the crests. The handbrake swings it round a hairpin.
-- **Mind the edges:** the city's barriers and the snow banks keep you in. In the forest and on the moor, nothing does.
-- **Your car:** paint it green, yellow, orange or red, and give it any number from 00 to 99.
+- **Mind the edges:** barriers and snow banks keep you in on some stages. In the forest and on the moor, nothing does.
+- **Your car:** pick a Mini Cooper, Subaru Impreza, Audi Quattro, Toyota Celica, Peugeot 205 or Lancia Delta. Paint it green, yellow, orange or red, and give it any number from 00 to 99. They all drive the same.
 - **Listen to it:** a real Mini's engine, tyres on gravel, snow and tarmac, and a horn.
 - **Stuck?** One button puts you back on the road, for five seconds on the clock.
 
-Your car and your best time on each stage are saved. It plays on phones and
-tablets, held either way up, and once it has loaded it runs offline.
+Your car and your best times are saved. It plays on phones and tablets, held
+either way up, and once it has loaded it runs offline.
