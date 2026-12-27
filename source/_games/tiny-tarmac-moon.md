@@ -4,7 +4,7 @@ tagline: "Small bumps, big bounces."
 categories: [Driving, Arcade]
 summary: "A Low Gravity Driving Game."
 tinyTarmac: true
-url: https://trovster.github.io/tiny-tarmac-moon/
+url: https://tiny-tarmac-moon.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac-moon
 logo: /img/games/tiny-tarmac-moon/logo.webp
 logoPosition: left

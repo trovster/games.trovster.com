@@ -4,7 +4,7 @@ tagline: "Black ice, cold deliveries."
 categories: [Driving, Arcade]
 summary: "A Snow Plough Driving Game."
 tinyTarmac: true
-url: https://trovster.github.io/tiny-tarmac-snow/
+url: https://tiny-tarmac-snow.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac-snow
 logo: /img/games/tiny-tarmac-snow/logo.webp
 logoPosition: left
