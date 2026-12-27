@@ -7,6 +7,7 @@ url: https://shove-it.games.trovster.com
 repository: https://github.com/trovster/shove-it
 logo: /img/games/shove-it/logo.webp
 logoScale: 0.75
+logoPosition: left
 artwork: /img/games/shove-it/artwork.webp
 image: /img/games/shove-it/og-image.jpg
 colours:
