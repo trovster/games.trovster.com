@@ -44,6 +44,7 @@ a time to beat.
 - **Feel the car:** it squats when you accelerate, dives when you brake, leans in the corners and flies off the crests. The handbrake swings it round a hairpin.
 - **Mind the edges:** the city's barriers and the snow banks keep you in. In the forest and on the moor, nothing does.
 - **Your car:** paint it green, yellow, orange or red, and give it any number from 00 to 99.
+- **Listen to it:** a real Mini's engine, tyres on gravel, snow and tarmac, and a horn.
 - **Stuck?** One button puts you back on the road, for five seconds on the clock.
 
 Your car and your best time on each stage are saved. It plays on phones and
