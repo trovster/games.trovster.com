@@ -1,15 +1,15 @@
 ---
-title: Lucky Strike
-tagline: "Set the pins on fire."
+title: Nine Lives
+tagline: "You’ll need them."
 categories: [Arcade, Sports]
 summary: "A Classic Pub Skittles Game."
-url: https://lucky-strike.games.trovster.com
-repository: https://github.com/trovster/lucky-strike
-logo: /img/games/lucky-strike/logo.webp
+url: https://nine-lives.games.trovster.com
+repository: https://github.com/trovster/nine-lives
+logo: /img/games/nine-lives/logo.webp
 logoScale: 0.65
 logoPosition: left
-artwork: /img/games/lucky-strike/artwork.webp
-image: /img/games/lucky-strike/og-image.jpg
+artwork: /img/games/nine-lives/artwork.webp
+image: /img/games/nine-lives/og-image.jpg
 colours:
     background: "#2a1013"
     text: "#fff3dc"

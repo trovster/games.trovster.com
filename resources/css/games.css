@@ -393,6 +393,7 @@ body:has(.games-tiles) {
 
     img {
         inline-size: calc(10.5 * var(--unit));
+        translate: 0 calc(0.22 * var(--unit)); /* the g hangs below the line, so the middle of the picture isn't the middle of the words */
         block-size: auto;
     }
 

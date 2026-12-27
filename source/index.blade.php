@@ -160,19 +160,19 @@
                 {{-- The board swings from the bracket: two pictures, one on top of the other (scripts/pub-sign.mjs). --}}
                 <div class="pub-sign">
                     <img src="{{ url('img/dog-and-duffer/bracket.webp') }}" alt="" width="1000" height="1290" loading="lazy" />
-                    <img src="{{ url('img/dog-and-duffer/board.webp') }}" alt="The pub’s sign: a smug spaniel with a rosette and the black ball in his mouth, beside a baffled old man in a flat cap, whose cue has a knot in it." width="1000" height="1290" loading="lazy" class="pub-sign__board" />
+                    <img src="{{ url('img/dog-and-duffer/board.webp') }}" alt="The pub’s sign: a smug spaniel with the black ball in his mouth, beside a baffled old man in a flat cap, whose cue has a knot in it." width="1000" height="1290" loading="lazy" class="pub-sign__board" />
                 </div>
-                <h2 id="dog-and-duffer-title">The Dog &amp; Duffer: <em>Everyone’s welcome, nobody’s good.</em></h2>
+                <h2 id="dog-and-duffer-title">The Dog &amp; Duffer: <em>Nobody’s any good.</em></h2>
                 @include('partials.game-icons', ['items' => $dogAndDuffer, 'label' => 'Dog & Duffer games'])
                 <div class="games__summary">
                     <p>
                         A proper English pub, with a patterned carpet, a dog who’s better than you, and a game in every corner.
-                        Rack up the pool table, shove a puck down the long one, fight over the football, or roll a ball at nine
-                        nervous skittles in the back room.
+                        Rack up the pool table, smack a puck across the air hockey, shove one down the long table, fight over
+                        the football, bowl at nine nervous skittles, or throw a dart at the wallpaper.
                     </p>
                     <p>
-                        Nobody here is any good, and everybody has an excuse: the table’s on a slope, the light was in your
-                        eyes, somebody moved the pins. So have a go, blame the cue, and have another.
+                        Everybody has an excuse: the table’s on a slope, the light was in your eyes, somebody moved the board.
+                        So have a go, blame the cue, and have another.
                         “One more game.”
                         <strong>You said that an hour ago.</strong>
                     </p>

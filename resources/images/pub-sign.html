@@ -29,11 +29,10 @@
     <path id="shape" d="M120 1200V340Q120 250 210 250H282Q318 122 500 122Q682 122 718 250H790Q880 250 880 340V1200Q880 1262 818 1262H182Q120 1262 120 1200Z"/>
   </defs>
 
-  <!-- The bracket: a bar out from the wall, a scroll under it and two eyes for the hooks. -->
-  <g id="bracket">
+  <!-- The bracket: a bar out from the wall, on the right, and a brace under it. -->
+  <g id="bracket" transform="translate(1000 0) scale(-1 1)">
     <g fill="none" stroke="#14161b" stroke-linecap="round">
       <path d="M52 330C52 180 130 92 250 74" stroke-width="20"/><path d="M52 330C52 180 130 92 250 74" stroke="#4a4f5a" stroke-width="6" transform="translate(-3 -4)"/>
-      <path d="M130 176c44-34 92 4 72 44s-72 14-52-16" stroke-width="13"/><path d="M130 176c44-34 92 4 72 44s-72 14-52-16" stroke="#4a4f5a" stroke-width="4" transform="translate(-2 -3)"/>
     </g>
     <rect x="16" y="10" width="34" height="372" rx="10" fill="url(#iron)"/>
     <g fill="url(#gold)"><circle cx="33" cy="112" r="8"/><circle cx="33" cy="346" r="8"/><circle cx="33" cy="26" r="8"/></g>
@@ -57,7 +56,7 @@
       <path d="M180 730Q340 640 520 704T820 660V890H180Z" fill="url(#hill2)"/>
 
       <!-- The duck got away. -->
-      <g transform="translate(500 268) rotate(-8)" stroke="#2f2716" stroke-width="4" stroke-linejoin="round">
+      <g transform="translate(483 288) rotate(-8)" stroke="#2f2716" stroke-width="4" stroke-linejoin="round">
         <path d="M-74 6l-34-12 8 18-12 10 40 2z" fill="#6b4a2a"/><path d="M-82 10C-50-18 10-20 44 0 30 30-40 38-82 10Z" fill="#b08a5a"/><path d="M34 2C50-22 66-24 78-26L82-6C66 0 60 14 40 18Z" fill="#fff6e2"/>
         <circle cx="92" cy="-24" r="21" fill="#1f6b4c"/><path d="M110-30l32 6-2 9-32 2z" fill="#eaa42c"/><circle cx="98" cy="-29" r="7" fill="#fff" stroke-width="2"/><circle cx="100" cy="-28" r="3" fill="#101218" stroke="none"/>
         <path d="M-34 0C-60-40-52-66-40-78-10-66 18-40 14 2Z" fill="#7d5a34"/><path d="M-40-52Q-14-38-6-6M-46-28Q-28-20-22-4" fill="none"/>
@@ -91,7 +90,7 @@
         <path d="M730 742c-6-26 16-40 40-38s46 10 44 32-10 40-40 40-38-10-44-34z" fill="url(#skin)" stroke="#8d4a35" stroke-width="5"/><path d="M746 726h52M748 744h50" stroke="#8d4a35" stroke-width="4" stroke-linecap="round"/>
       </g>
 
-      <!-- The dog, who won. -->
+      <!-- The dog, who is better at this. -->
       <g transform="translate(-6 0)">
         <ellipse cx="352" cy="884" rx="190" ry="26" fill="#17330f" opacity="0.5" filter="url(#soft)"/>
         <path d="M226 900C214 800 236 700 346 696S488 800 482 900Z" fill="url(#fur)" stroke="#6b4a2a" stroke-width="6"/>
@@ -111,9 +110,6 @@
         <path d="M354 634C330 630 290 640 284 666 300 684 340 680 354 664 368 680 408 684 424 666 418 640 378 630 354 634Z" fill="#fffaf0" stroke="#6b4a2a" stroke-width="5" stroke-linejoin="round"/>
         <g fill="#b59468"><circle cx="312" cy="661" r="3.500"/><circle cx="325" cy="667" r="3.500"/><circle cx="396" cy="661" r="3.500"/><circle cx="383" cy="667" r="3.500"/></g>
         <path d="M322 616q32-20 64 0 2 28-32 36-34-8-32-36z" fill="#1c1a20"/><ellipse cx="342" cy="616" rx="11" ry="5" fill="#fff" opacity="0.5"/>
-        <!-- Rosette -->
-        <path d="M424 806l-22 78 24-12 10 26 14-82zM438 806l28 76-24-8-6 28-18-80z" fill="#8f1a26"/>
-        <g transform="translate(432 796)"><g fill="#cf2a35" stroke="#7a111c" stroke-width="3"><circle r="39"/></g><g fill="none" stroke="#ffd9d4" stroke-width="3" stroke-dasharray="4 7"><circle r="33"/></g><circle r="25" fill="url(#gold)"/><text y="11" font-size="31" fill="#5a2e07">1</text></g>
       </g>
       <rect x="180" y="180" width="640" height="710" filter="url(#paint)" opacity="0.17"/>
     </g>
@@ -125,7 +121,7 @@
     <path d="M240 933h160v6H240zM600 933h160v6H600zM408 936l11-10 11 10-11 10zM570 936l11-10 11 10-11 10z" fill="#dba63a"/>
     <g id="name" font-size="116" text-anchor="middle"><text x="506" y="1072" fill="#04150e" textLength="648" lengthAdjust="spacingAndGlyphs">Dog &amp; Duffer</text><text x="500" y="1066" fill="url(#gold)" stroke="#7d4f0f" stroke-width="2.500" paint-order="stroke" textLength="648" lengthAdjust="spacingAndGlyphs">Dog &amp; Duffer</text></g>
     <path d="M240 1106h520v4H240z" fill="#dba63a"/>
-    <text x="500" y="1160" font-size="38" fill="#fff3dc">Everyone’s welcome.</text><text x="500" y="1206" font-size="38" fill="#fff3dc">Nobody’s good.</text>
+    <text x="500" y="1181" font-size="50" fill="#fff3dc">Nobody’s any good.</text>
     <use href="#shape" filter="url(#paint)" opacity="0.14"/>
   </g>
 </svg>

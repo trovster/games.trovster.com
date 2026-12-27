@@ -32,6 +32,7 @@ screenshots:
     - image: /img/games/puck-around/screenshot-9.webp
       alt: "Winning seven–nil: They found out quickly, and Pub Carpet has been unlocked."
 enabled: true
+dogAndDuffer: true
 order: 23
 ---
 Air hockey against a plastic mallet with googly eyes, or against a friend on

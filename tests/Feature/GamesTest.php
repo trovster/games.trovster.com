@@ -31,7 +31,6 @@ final class GamesTest extends TestCase
             'nudge',
             'paper-round',
             'roll',
-            'puck-around',
             'marble-arch-rivals',
             'embers',
             'wet-paint-racing',
@@ -64,10 +63,12 @@ final class GamesTest extends TestCase
             'tiny-tarmac-night-sort',
             'tiny-tarmac-return-to-sender',
             // The Dog & Duffer, below that.
+            'puck-around',
             'pot-luck',
             'shove-it',
             'table-manners',
-            'lucky-strike',
+            'nine-lives',
+            'board-stupid',
             // The Sewniverse, below that.
             'rocket-hop',
             'bobble-up',
@@ -107,7 +108,7 @@ final class GamesTest extends TestCase
         preg_match_all('/<input type="radio" name="category" value="([^"]*)"/', $html, $filters);
 
         self::assertCount(substr_count($html, 'class="game-card"'), $games[1]);
-        self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle', 'Multiplayer'], $filters[1]);
+        self::assertSame(['', 'Driving', 'Racing', 'Arcade', 'Relaxing', 'Sports', 'Puzzle'], $filters[1]);
         self::assertSame(array_values(array_unique(explode(',', implode(',', $games[1])))), array_slice($filters[1], 1));
     }
 
@@ -197,14 +198,14 @@ final class GamesTest extends TestCase
         [$pub, $sewniverse] = explode('<section id="sewniverse"', $rest);
 
         self::assertMatchesRegularExpression('/<a href="#dog-and-duffer" class="pub-button">\s*<img src="[^"]+" alt="Dog &amp; Duffer" [^>]+>\s*<\/a>\s*<a href="#sewniverse"/', $others);
-        self::assertStringContainsString('The Dog &amp; Duffer: <em>Everyone’s welcome, nobody’s good.</em></h2>', $pub);
+        self::assertStringContainsString('The Dog &amp; Duffer: <em>Nobody’s any good.</em></h2>', $pub);
         self::assertLessThan(strpos($pub, 'class="game-card"'), strpos($pub, 'class="pub-sign"'));
 
         // The board only hangs from the bracket if both are the same size.
         self::assertSame([1000, 1290], array_slice(getimagesize(self::buildPath('img/dog-and-duffer/bracket.webp')) ?: [], 0, 2));
         self::assertSame([1000, 1290], array_slice(getimagesize(self::buildPath('img/dog-and-duffer/board.webp')) ?: [], 0, 2));
 
-        foreach (['pot-luck', 'shove-it', 'table-manners', 'lucky-strike'] as $game) {
+        foreach (['puck-around', 'pot-luck', 'shove-it', 'table-manners', 'nine-lives', 'board-stupid'] as $game) {
             self::assertSame(2, substr_count($pub, "<a href=\"https://games.trovster.com/{$game}\""), $game); // its icon and its card
             self::assertStringNotContainsString("<a href=\"https://games.trovster.com/{$game}\"", $others . $sewniverse);
         }
@@ -355,7 +356,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(52, $matches[1]);
+        self::assertCount(53, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -398,6 +399,7 @@ final class GamesTest extends TestCase
         self::assertSame([
             'backcountry-run',
             'balloon-bonk',
+            'board-stupid',
             'bobble-up',
             'button-fling',
             'cosmic-stitch',
@@ -410,9 +412,9 @@ final class GamesTest extends TestCase
             'hairpin-heroes',
             'lantern',
             'lofty',
-            'lucky-strike',
             'marble-arch-rivals',
             'neon-thread',
+            'nine-lives',
             'nudge',
             'paper-round',
             'paper-zoo',
@@ -460,7 +462,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(54, $files);
+        self::assertCount(55, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
