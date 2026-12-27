@@ -134,7 +134,7 @@
                 @include('partials.game-icons', ['items' => $tinyTarmacArcade, 'label' => 'Tiny Tarmac: Arcade games'])
                 <div class="games__summary">
                     <p>
-                        There’s more to a parcel than the drive. Somebody has to pack the truck, somebody has to sort
+                        There’s more to a parcel than the driving. Somebody has to pack the truck, somebody has to sort
                         the boxes in the middle of the night, and somebody has to find out who they were for. These
                         smaller games are about the rest of the job.
                     </p>
