@@ -472,6 +472,10 @@ body:has(.games-tiles) {
     view-transition-name: tiny-tarmac;
 }
 
+#tiny-tarmac-arcade {
+    view-transition-name: tiny-tarmac-arcade;
+}
+
 #sewniverse {
     view-transition-name: sewniverse;
 }
@@ -579,7 +583,7 @@ body:has(.games-tiles) {
     }
 }
 
-/* As wide as the page, so the plane flies off the side without making it wider. */
+/* As wide as the page, so the plane flies off the side, and the road runs off both, without making it wider. */
 main:has(.paper-toys) {
     overflow-x: clip;
 }
@@ -605,13 +609,13 @@ main:has(.paper-toys) {
     }
 }
 
-/* Above the Tiny Tarmac games: a road with the truck on it. It drives to the other end when it's clicked, turns round, and comes back on the next click (js/tiny-tarmac.js). */
+/* Between the Tiny Tarmac games and the Arcade ones: a road from one side of the page to the other, with the truck on it. It drives to the other end when it's clicked, turns round, and comes back on the next click (js/tiny-tarmac.js). */
 .tarmac-truck {
     position: relative;
     display: block;
-    inline-size: 100%;
+    inline-size: 100vw; /* with a scrollbar, that is a few pixels too wide at each end, which main clips */
     block-size: clamp(8rem, 22vw, 13.5rem);
-    margin-block: -2.5rem 0; /* the road is inset, which is space enough: up into the margin of the text above, and none below */
+    margin: 2rem calc(50% - 50vw) -2rem; /* the road is inset, which is space enough below */
     padding: 0;
     border: 0;
     background: none;
@@ -629,7 +633,6 @@ main:has(.paper-toys) {
         content: "";
         position: absolute;
         inset: 22% 0;
-        border-radius: 0.75rem;
         background:
             repeating-linear-gradient(90deg, #f3ead6 0 2rem, transparent 0 4rem) 0 50% / 100% 0.25rem no-repeat,
             linear-gradient(#f3ead6, #f3ead6) 0 0.4rem / 100% 2px no-repeat,
@@ -640,7 +643,7 @@ main:has(.paper-toys) {
 
     &:focus-visible {
         outline: 2px solid var(--game-text);
-        outline-offset: 0.5rem;
+        outline-offset: -0.75rem; /* inside, as its ends are at the edges of the screen */
     }
 
     /* It needs JavaScript and WebGL, so it only shows with them. */

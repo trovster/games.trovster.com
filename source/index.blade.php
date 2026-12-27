@@ -1,6 +1,7 @@
 @php([$sewniverse, $others] = $games->partition(fn ($game) => $game->sewniverse === true))
 @php([$paperCraft, $others] = $others->partition(fn ($game) => $game->paperCraft === true))
 @php([$tinyTarmac, $others] = $others->partition(fn ($game) => $game->tinyTarmac === true))
+@php([$tinyTarmacArcade, $others] = $others->partition(fn ($game) => $game->tinyTarmacArcade === true))
 <x-layout :$page>
     <div class="games-tiles games-tiles--top"></div>
 
@@ -110,13 +111,40 @@
                     </p>
                 </div>
 
+                <div class="games__grid">
+                    @foreach ($tinyTarmac as $game)
+                    @include('partials.game-card')
+                    @endforeach
+                </div>
+
+                <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
+
                 {{-- js/tiny-tarmac.js loads the truck, and drives it to the other end of the road and back. --}}
                 <button type="button" class="tarmac-truck" data-model="{{ url('models/truck.glb') }}" aria-label="Send the truck to the other end of the road">
                     <canvas></canvas>
                 </button>
+            </section>
+
+            <section id="tiny-tarmac-arcade" class="games__universe" aria-labelledby="tiny-tarmac-arcade-title">
+                <h2 id="tiny-tarmac-arcade-title">Tiny Tarmac: <em>Arcade</em></h2>
+                @include('partials.game-icons', ['items' => $tinyTarmacArcade, 'label' => 'Tiny Tarmac: Arcade games'])
+                <div class="games__summary">
+                    <p>
+                        There’s more to a parcel than the drive. Somebody has to pack the truck, somebody has to sort
+                        the boxes in the middle of the night, and somebody has to find out who they were for. These
+                        smaller games are about the rest of the job.
+                    </p>
+                    <p>
+                        Fill a truck as full as you dare in Stack &amp; Send, before it all comes out over the tailgate.
+                        Run the depot from ten at night until sunrise in Night Sort, through fog, a rush and a power
+                        cut. Or take your time in Return to Sender, with one street, twelve very late parcels, and
+                        labels that nobody can read.
+                        <strong>Which shift do you want?</strong>
+                    </p>
+                </div>
 
                 <div class="games__grid">
-                    @foreach ($tinyTarmac as $game)
+                    @foreach ($tinyTarmacArcade as $game)
                     @include('partials.game-card')
                     @endforeach
                 </div>

@@ -59,6 +59,10 @@ final class GamesTest extends TestCase
             'tiny-tarmac-construction',
             'tiny-tarmac-garbage',
             'tiny-tarmac-moon',
+            // Tiny Tarmac: Arcade, below that.
+            'tiny-tarmac-stack-and-send',
+            'tiny-tarmac-night-sort',
+            'tiny-tarmac-return-to-sender',
             // The Sewniverse, below that.
             'rocket-hop',
             'bobble-up',
@@ -146,30 +150,44 @@ final class GamesTest extends TestCase
         }
     }
 
-    /** Its games are only in its own section, between Paper Craft's and the Sewniverse's, with the truck on its road before them. */
+    /** Its games are only in its own section, between Paper Craft's and the Arcade games', with the truck on its road after them. */
     #[Test]
     public function indexKeepsTheTinyTarmacGamesInTheirOwnSectionWithATruckOnTheRoad(): void
     {
         [$others, $rest] = explode('<section id="tiny-tarmac"', self::page('/'));
-        [$tinyTarmac, $sewniverse] = explode('<section id="sewniverse"', $rest);
+        [$tinyTarmac, $rest] = explode('<section id="tiny-tarmac-arcade"', $rest);
 
         self::assertMatchesRegularExpression('/<a href="#tiny-tarmac" class="tarmac-button">\s*<img src="[^"]+" alt="Tiny Tarmac" [^>]+>\s*<\/a>\s*<a href="#sewniverse"/', $others);
         self::assertStringContainsString('Tiny Tarmac: <em>Mind the lamppost.</em></h2>', $tinyTarmac);
         self::assertMatchesRegularExpression('/<button type="button" class="tarmac-truck" data-model="[^"]+\/models\/truck\.glb"/', $tinyTarmac);
-        self::assertLessThan(strpos($tinyTarmac, 'class="game-card"'), strpos($tinyTarmac, 'class="tarmac-truck"'));
-        self::assertGreaterThan(strpos($tinyTarmac, '</div>'), strpos($tinyTarmac, 'class="tarmac-truck"'));
+        self::assertGreaterThan(strrpos($tinyTarmac, 'class="game-card"'), strpos($tinyTarmac, 'class="tarmac-truck"'));
         self::assertFileExists(self::buildPath('models/truck.glb'));
         self::assertFileExists(self::buildPath('img/tiny-tarmac/lettering.webp'));
 
         preg_match_all('/<a href="https:\/\/games\.trovster\.com\/([a-z0-9-]+)" class="game-card"/', $tinyTarmac, $cards);
         self::assertSame(['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-airport', 'tiny-tarmac-movie', 'tiny-tarmac-escape', 'tiny-tarmac-circus', 'tiny-tarmac-harbour', 'tiny-tarmac-farm', 'tiny-tarmac-snow', 'tiny-tarmac-construction', 'tiny-tarmac-garbage', 'tiny-tarmac-moon'], $cards[1]);
-        self::assertStringNotContainsString('<a href="https://games.trovster.com/tiny-tarmac" class="game-card"', $others . $sewniverse);
+        self::assertStringNotContainsString('<a href="https://games.trovster.com/tiny-tarmac" class="game-card"', $others . $rest);
+    }
+
+    /** Its games, and their icons, are only in its own section, between Tiny Tarmac's and the Sewniverse's. */
+    #[Test]
+    public function indexKeepsTheTinyTarmacArcadeGamesInTheirOwnSection(): void
+    {
+        [$others, $rest] = explode('<section id="tiny-tarmac-arcade"', self::page('/'));
+        [$arcade, $sewniverse] = explode('<section id="sewniverse"', $rest);
+
+        self::assertStringContainsString('Tiny Tarmac: <em>Arcade</em></h2>', $arcade);
+
+        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender'] as $game) {
+            self::assertSame(2, substr_count($arcade, "<a href=\"https://games.trovster.com/{$game}\""), $game); // its icon and its card
+            self::assertStringNotContainsString("<a href=\"https://games.trovster.com/{$game}\"", $others . $sewniverse);
+        }
     }
 
     #[Test]
     public function indexHasAButtonBackToTheTopAfterEachListOfGames(): void
     {
-        foreach (preg_split('/<section id="(?:paper-craft|tiny-tarmac|sewniverse)"/', self::page('/')) ?: [] as $list) {
+        foreach (preg_split('/<section id="(?:paper-craft|tiny-tarmac|tiny-tarmac-arcade|sewniverse)"/', self::page('/')) ?: [] as $list) {
             self::assertSame(1, substr_count($list, '<a href="#" class="games__top" aria-label="Back to top">'));
             self::assertGreaterThan(strrpos($list, 'class="game-card"'), strpos($list, 'class="games__top"'));
         }
@@ -311,7 +329,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(45, $matches[1]);
+        self::assertCount(48, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -326,7 +344,8 @@ final class GamesTest extends TestCase
 
     /**
      * Cut from the games' own 1500 × 810 logos with the same crop, never trimmed to their own edges, or the logo moves when you go
-     * from page to page: 1476x793+16+0, which holds the widest (the first) and the tallest (the second and the third).
+     * from page to page: 1476x793+16+0, which holds the widest (the first) and the tallest (the second and the third). The Arcade games'
+     * are taller, for their taglines, and are only the same size as each other: 1476x945+12+4 of 1500 × 960.
      */
     #[Test]
     public function theTinyTarmacLogosAreTheSameSizeSoTheyStayPutBetweenPages(): void
@@ -338,6 +357,10 @@ final class GamesTest extends TestCase
 
         foreach ($sizes as $size) {
             self::assertSame($sizes[0], $size);
+        }
+
+        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender'] as $game) {
+            self::assertSame([1200, 768], array_slice(getimagesize(self::buildPath("img/games/{$game}/logo.webp")) ?: [], 0, 2), $game);
         }
     }
 
@@ -386,7 +409,10 @@ final class GamesTest extends TestCase
             'tiny-tarmac-harbour',
             'tiny-tarmac-moon',
             'tiny-tarmac-movie',
+            'tiny-tarmac-night-sort',
+            'tiny-tarmac-return-to-sender',
             'tiny-tarmac-snow',
+            'tiny-tarmac-stack-and-send',
             'tiny-tarmac',
             'transporter',
             'turbo-poly-rally',
@@ -404,7 +430,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(47, $files);
+        self::assertCount(50, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);

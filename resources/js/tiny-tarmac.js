@@ -1,4 +1,4 @@
-// The truck above the Tiny Tarmac games. A click sends it to the other end of the road, where it turns round, and the next brings it back.
+// The truck below the Tiny Tarmac games. A click sends it to the other end of the road, where it turns round, and the next brings it back.
 // It is the truck from the game (scripts/truck.mjs), drawn in 3D once it's nearly in view, and not at all without WebGL.
 const stage = document.querySelector('.tarmac-truck')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
