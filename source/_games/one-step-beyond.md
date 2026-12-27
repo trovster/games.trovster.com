@@ -1,37 +1,37 @@
 ---
-title: One More Step
+title: One Step Beyond
 tagline: "Every spring has its own rhythm."
 categories: [Relaxing]
 summary: "A Calm Game About Pushing a Spring Down the Stairs."
-url: https://one-more-step.games.trovster.com
-repository: https://github.com/trovster/one-more-step
-logo: /img/games/one-more-step/logo.webp
+url: https://one-step-beyond.games.trovster.com
+repository: https://github.com/trovster/one-step-beyond
+logo: /img/games/one-step-beyond/logo.webp
 logoScale: 0.7
 logoPosition: left
-artwork: /img/games/one-more-step/artwork.webp
-image: /img/games/one-more-step/og-image.jpg
+artwork: /img/games/one-step-beyond/artwork.webp
+image: /img/games/one-step-beyond/og-image.jpg
 colours:
     background: "#2b1a63"
     text: "#fff6e6"
     accent: "#ffd27a"
 screenshots:
-    - image: /img/games/one-more-step/screenshot-1.webp
-      alt: "The One More Step opening screen: a steel spring walking off the top stair at home, beside the choice of springs, colours and stairs. Five of the springs are still to be found."
-    - image: /img/games/one-more-step/screenshot-2.webp
+    - image: /img/games/one-step-beyond/screenshot-1.webp
+      alt: "The One Step Beyond opening screen: a steel spring walking off the top stair at home, beside the choice of springs, colours and stairs. Five of the springs are still to be found."
+    - image: /img/games/one-step-beyond/screenshot-2.webp
       alt: "Home: Steel half way over a stair on the red carpet, past a wall lamp and two small pictures."
-    - image: /img/games/one-more-step/screenshot-3.webp
+    - image: /img/games/one-step-beyond/screenshot-3.webp
       alt: "The Garden at night: Rainbow walking down old stone steps, past a hedge full of flowers and a lantern."
-    - image: /img/games/one-more-step/screenshot-4.webp
+    - image: /img/games/one-step-beyond/screenshot-4.webp
       alt: "The Town hall: Brass on a wide marble staircase, with a blue carpet, a balustrade and banners."
-    - image: /img/games/one-more-step/screenshot-5.webp
+    - image: /img/games/one-step-beyond/screenshot-5.webp
       alt: "The Seaside: Long, a tall blue spring, stepping over a whole stair on the wooden steps down the cliff, under a string of lights and the moon."
-    - image: /img/games/one-more-step/screenshot-6.webp
+    - image: /img/games/one-step-beyond/screenshot-6.webp
       alt: "The Turret: Wonky, a violet spring, on the spiral stairs of a castle tower, by a burning torch."
-    - image: /img/games/one-more-step/screenshot-7.webp
+    - image: /img/games/one-step-beyond/screenshot-7.webp
       alt: "The bottom of the Garden stairs, beside a bench and a pond: “You found Pocket! Tiny and quick. Needs you most. The Town hall stairs are open”."
-    - image: /img/games/one-more-step/screenshot-8.webp
+    - image: /img/games/one-step-beyond/screenshot-8.webp
       alt: "The opening screen with all six springs found and every staircase open: a red Brass at the top of the Turret."
-    - image: /img/games/one-more-step/screenshot-9.webp
+    - image: /img/games/one-step-beyond/screenshot-9.webp
       alt: "Paused, “Take your time”, with the controls: flick the spring or hold Space to push, click or press Space just as it lands to nudge, and drag to look up and down the stairs."
 enabled: true
 order: 58

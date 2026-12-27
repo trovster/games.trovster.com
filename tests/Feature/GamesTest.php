@@ -39,7 +39,7 @@ final class GamesTest extends TestCase
             'rough-draft',
             'the-last-pickaxe',
             'tailhook',
-            'one-more-step',
+            'one-step-beyond',
             // Paper Craft, below the rest.
             'whoosh',
             'crumple-zone',
@@ -423,7 +423,7 @@ final class GamesTest extends TestCase
             'neon-thread',
             'nine-lives',
             'nudge',
-            'one-more-step',
+            'one-step-beyond',
             'paper-round',
             'paper-zoo',
             'patch-dash',
