@@ -1,7 +1,7 @@
 {
-    "name": "AI-Built Games",
-    "short_name": "AI-Built Games",
-    "description": "Small, fun games – playable in the browser.",
+    "name": "Games by Trevor Morris",
+    "short_name": "TM Games",
+    "description": "Small games. Playable in the browser. No adverts. No popups. Works offline.",
     "start_url": "./",
     "scope": "./",
     "display": "minimal-ui",

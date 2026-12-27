@@ -17,8 +17,8 @@ return [
     'baseUrl' => rtrim((string) getenv('APP_URL'), '/'),
     'language' => 'en',
 
-    'title' => 'AI-Built Games',
-    'description' => 'Small, fun games – playable in the browser.',
+    'title' => 'Games by Trevor Morris',
+    'description' => 'Small games. Playable in the browser. No adverts. No popups. Works offline.',
 
     'author' => 'Trevor Morris',
     'siteName' => 'Trevor Morris',

@@ -86,6 +86,16 @@ svg {
         inset-inline: 0;
         z-index: 1;
         text-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+
+        /* Underlined until you reach it, as on projects.trovster.com. */
+        a[rel~="external"] {
+            text-decoration-line: underline;
+            text-underline-offset: 0.25rem;
+
+            &:is(:hover, :focus-visible) {
+                text-decoration-line: none;
+            }
+        }
     }
 }
 
@@ -131,12 +141,6 @@ svg {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-
-    small {
-        display: block;
-        font-size: 0.625rem;
-        opacity: 0.75;
-    }
 }
 
 /* The share image's tiles, cut off by the edges of the page: tilted at the top, as they are there, and straight at the bottom. */
@@ -227,6 +231,10 @@ body:has(.games-tiles) {
         margin: 0;
         font-size: clamp(1.5rem, 4vw, 2.25rem);
         text-wrap: balance;
+    }
+
+    h1 strong {
+        font-weight: 800; /* as in the share image: "bolder" than 300 is only 400 */
     }
 }
 

@@ -27,7 +27,7 @@
             {{-- On the home page it goes to the top, without loading the page again. --}}
             <a href="{{ trim($page->getPath(), '/') === '' ? '#' : url('/') }}" class="games-header__logo">
                 <span>TM</span>
-                <span>Games <small>AI-Built</small></span>
+                <span>Games</span>
             </a>
             <a href="{{ $page->mainUrl }}" rel="me external">trovster.com</a>
         </header>

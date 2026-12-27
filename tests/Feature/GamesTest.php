@@ -70,8 +70,8 @@ final class GamesTest extends TestCase
             'patch-dash',
             'button-fling',
         ], $matches[1]);
-        self::assertStringContainsString('Small, fun games – <em>playable in the browser</em>.', $html);
-        self::assertStringContainsString('<small>AI-Built</small>', $html);
+        self::assertStringContainsString('<strong>Small games.</strong> Playable in the browser.', $html);
+        self::assertStringNotContainsString('AI-Built', $html);
         self::assertStringContainsString(
             '<a href="https://games.trovster.com/turbo-poly-rally" class="game-card" style="--game-background: #3b2a6b; --game-text: #fbf3e4; --game-accent: #ff9a1f;" data-categories="Driving,Racing,Arcade">',
             $html
@@ -85,7 +85,7 @@ final class GamesTest extends TestCase
             $html
         );
         self::assertStringContainsString('<body id="games" style="">', $html);
-        self::assertStringContainsString('<title>AI-Built Games</title>', $html);
+        self::assertStringContainsString('<title>Games by Trevor Morris</title>', $html);
         self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com" />', $html);
         self::assertStringContainsString('<meta property="og:image" content="https://games.trovster.com/og-image.webp" />', $html);
         self::assertStringContainsString('<meta property="og:image:width" content="1200" />', $html);

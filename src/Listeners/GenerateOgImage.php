@@ -61,15 +61,13 @@ final class GenerateOgImage
             $font->align(Alignment::CENTER, Alignment::CENTER);
         });
 
-        $this->text('GAMES', 130, 54, 22, bold: true);
-        $this->text('AI-BUILT', 130, 82, 16);
+        $this->text('GAMES', 130, 66, 22, bold: true);
 
-        $this->text('Small games.', 64, 160, 56, bold: true);
-        $this->text('Playable in', 64, 230, 66);
-        $this->text('the browser.', 64, 300, 66);
-        $this->text('No adverts. No popups. Works offline.', 64, 388, 25);
+        $this->text('Small games.', 64, 200, 56, bold: true);
+        $this->text('Playable in', 64, 270, 66);
+        $this->text('the browser.', 64, 340, 66);
 
-        $this->button('JOIN THE FUN', 64, 450, 216, 65);
+        $this->button('JOIN THE FUN', 64, 420, 216, 65);
     }
 
     /** A button like the home page's chosen filter: solid ink, square corners, the label spaced out and centred on it. */

@@ -6,16 +6,16 @@
     <div class="games-tiles games-tiles--top"></div>
 
     <section class="games" aria-labelledby="games-title">
-        <h1 id="games-title">Small, fun games – <em>playable in the browser</em>.</h1>
+        <h1 id="games-title"><strong>Small games.</strong> Playable in the browser.</h1>
         @include('partials.game-icons', ['items' => $others, 'label' => 'Games'])
         <div class="games__summary">
             <p>
-                My son enjoys playing games on his iPad and has recently started to find online games.
-                These games are fun, but also frustrating, and dangerous with adverts and popups.
+                My son enjoys playing games on his iPad, but the ones he finds online are often frustrating,
+                and full of adverts and popups. So, I started making some for him instead.
             </p>
             <p>
-                So, I turned to AI to build some games for him to play. These work in the browser,
-                are installable as standalone apps, and even work offline.
+                Every game starts with one of my own ideas, which I build up with AI into something he’ll want to play.
+                There are no adverts and no popups. They work in the browser, install like apps, and even play offline.
                 <strong>Give them a go…</strong>
             </p>
         </div>
