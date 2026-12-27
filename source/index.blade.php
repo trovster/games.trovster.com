@@ -135,14 +135,15 @@
                 <div class="games__summary">
                     <p>
                         There’s more to a parcel than the driving. Somebody has to pack the truck, somebody has to sort
-                        the boxes in the middle of the night, and somebody has to find out who they were for. These
-                        smaller games are about the rest of the job.
+                        the boxes in the middle of the night, somebody has to find out who they were for, and somebody
+                        has to build the bridge. These smaller games are about the rest of the job.
                     </p>
                     <p>
                         Fill a truck as full as you dare in Stack &amp; Send, before it all comes out over the tailgate.
                         Run the depot from ten at night until sunrise in Night Sort, through fog, a rush and a power
-                        cut. Or take your time in Return to Sender, with one street, twelve very late parcels, and
-                        labels that nobody can read.
+                        cut. Take your time in Return to Sender, with one street, twelve very late parcels, and
+                        labels that nobody can read. Or get a truck over the river in Weak Bridge, on a council
+                        budget, and watch the beams go red.
                         <strong>Which shift do you want?</strong>
                     </p>
                 </div>

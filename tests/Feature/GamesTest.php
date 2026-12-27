@@ -64,6 +64,7 @@ final class GamesTest extends TestCase
             'tiny-tarmac-stack-and-send',
             'tiny-tarmac-night-sort',
             'tiny-tarmac-return-to-sender',
+            'tiny-tarmac-weak-bridge',
             // The Dog & Duffer, below that.
             'puck-around',
             'pot-luck',
@@ -186,7 +187,7 @@ final class GamesTest extends TestCase
 
         self::assertStringContainsString('Tiny Tarmac: <em>Arcade</em></h2>', $arcade);
 
-        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender'] as $game) {
+        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender', 'tiny-tarmac-weak-bridge'] as $game) {
             self::assertSame(2, substr_count($arcade, "<a href=\"https://games.trovster.com/{$game}\""), $game); // its icon and its card
             self::assertStringNotContainsString("<a href=\"https://games.trovster.com/{$game}\"", $others . $below);
         }
@@ -358,7 +359,7 @@ final class GamesTest extends TestCase
     {
         preg_match_all('/<span class="game-card__artwork">\s*<img [^>]*srcset="([^"]+)"/', self::page('/'), $matches);
 
-        self::assertCount(55, $matches[1]);
+        self::assertCount(56, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -388,7 +389,7 @@ final class GamesTest extends TestCase
             self::assertSame($sizes[0], $size);
         }
 
-        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender'] as $game) {
+        foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-return-to-sender', 'tiny-tarmac-weak-bridge'] as $game) {
             self::assertSame([1200, 768], array_slice(getimagesize(self::buildPath("img/games/{$game}/logo.webp")) ?: [], 0, 2), $game);
         }
     }
@@ -449,6 +450,7 @@ final class GamesTest extends TestCase
             'tiny-tarmac-return-to-sender',
             'tiny-tarmac-snow',
             'tiny-tarmac-stack-and-send',
+            'tiny-tarmac-weak-bridge',
             'tiny-tarmac',
             'transporter',
             'turbo-poly-rally',
@@ -466,7 +468,7 @@ final class GamesTest extends TestCase
             ...glob(self::buildPath('assets/build/assets/*.css')) ?: [],
         ];
 
-        self::assertCount(57, $files);
+        self::assertCount(58, $files);
 
         foreach ($files as $file) {
             self::assertDoesNotMatchRegularExpression('#(?:href|src|content)="/(?!/)|url\\(["\']?/(?!/)#', (string) file_get_contents($file), $file);
