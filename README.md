@@ -41,6 +41,8 @@ The home page's share image, `og-image.webp`, is drawn at build time by `src/Lis
 
 The ball, the plane, the lantern and the boat above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, a red Dart from Whoosh's `PlaneView`, an orange Barrel, lit, from Lantern's `LanternView` (its glow is CSS), and a blue Classic from Drift's `BoatView`, without its reflection. Each leaves the page its own way (`resources/js/paper-craft.js`). The ball is lit from where you look, so that turning the picture looks the same as rolling the ball. `lettering.svg`, on the button, uses the letters from Crumple Zone's `brand/make.mjs`, with an A, an F and a T to match.
 
+Each game's newspaper has a 1050 × 1485 `newspaper.webp` for reading and a 600-pixel-wide `newspaper-600.webp` for the responsive thumbnails. Create the smaller copy from the original with `cwebp -q 75 -m 6 -resize 600 0 newspaper.webp -o newspaper-600.webp`.
+
 ### Tiny Tarmac's truck
 
 The truck on the road between the Tiny Tarmac games and the Arcade ones is the truck from the game, with its five boxes, in `source/models/truck.glb`. `resources/js/tiny-tarmac.js` draws it once it's nearly in view, and drives it to the other end of the road, round in a half circle and back again as it's clicked. The button's lettering, `source/img/tiny-tarmac/lettering.webp`, is the game's logo without its truck and tagline. Both come from the game, so after changing its truck or logo (`playwright-core` is installed without saving, and the game's folder is beside this one):

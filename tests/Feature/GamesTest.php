@@ -157,6 +157,10 @@ final class GamesTest extends TestCase
         foreach ($games as $game) {
             self::assertStringContainsString("popovertarget=\"newspaper-{$game}\"", $newspaperHtml);
             self::assertStringContainsString("<dialog popover=\"auto\" id=\"newspaper-{$game}\"", $newspaperHtml);
+            self::assertStringContainsString("srcset=\"https://games.trovster.com/img/games/{$game}/newspaper-600.webp 600w, https://games.trovster.com/img/games/{$game}/newspaper.webp 1050w\"", $newspaperHtml);
+            $thumbnailSize = getimagesize(self::buildPath("img/games/{$game}/newspaper-600.webp"));
+            self::assertIsArray($thumbnailSize);
+            self::assertSame([600, 849], array_slice($thumbnailSize, 0, 2));
             $size = getimagesize(self::buildPath("img/games/{$game}/newspaper.webp"));
             self::assertIsArray($size);
             self::assertSame([1050, 1485], array_slice($size, 0, 2));

@@ -13,7 +13,7 @@
             <li>
                 <figure>
                     <button type="button" class="newspapers__thumbnail project__screenshot-trigger" popovertarget="{{ $id }}" aria-haspopup="dialog" aria-label="Read the {{ $game->title }} newspaper">
-                        <img src="{{ $image }}" alt="" width="1050" height="1485" loading="lazy" />
+                        <img src="{{ url("img/games/{$slug}/newspaper-600.webp") }}" srcset="{{ url("img/games/{$slug}/newspaper-600.webp") }} 600w, {{ $image }} 1050w" sizes="(min-width: 87.5rem) 10.6rem, (min-width: 72rem) 22.2rem, (min-width: 48rem) calc((100vw - 5.5rem) / 3), calc((100vw - 4.5rem) / 2)" alt="" width="600" height="849" loading="lazy" />
                     </button>
                     <figcaption>{{ $game->title }}</figcaption>
                 </figure>
