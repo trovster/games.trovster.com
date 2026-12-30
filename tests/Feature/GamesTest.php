@@ -91,7 +91,7 @@ final class GamesTest extends TestCase
         $home = self::page('/');
         $series = [
             'paper-craft' => ['Paper Craft', ['whoosh', 'crumple-zone', 'flick', 'drift', 'lantern', 'paper-zoo']],
-            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'airport', 'movie', 'escape', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'heavy-traffic', 'mud-scramble']],
+            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'airport', 'movie', 'escape', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark']],
             'dog-and-duffer' => ['The Dog &amp; Duffer', ['puck-around', 'pot-luck', 'shove-it', 'table-manners', 'nine-lives', 'board-stupid']],
             'sewniverse' => ['The Sewniverse', ['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling']],
         ];
@@ -246,7 +246,7 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<p class="game__summary">A Closed-Road City Racing Game.</p>', $kerbAppeal);
         self::assertStringContainsString('series-hero--page series-hero--tiny-tarmac', $html);
         self::assertSame(3, substr_count($html, 'class="series-game"'));
-        foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble'] as $slug) {
+        foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark'] as $slug) {
             self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac' . $slug . '"', $html);
         }
         foreach (['Odd Jobs', 'The Arcade', 'Flat Out', 'Loose Ends'] as $heading) {
@@ -318,7 +318,7 @@ final class GamesTest extends TestCase
             $matches[1] = [...$matches[1], ...$pageMatches[1]];
         }
 
-        self::assertCount(61, $matches[1]);
+        self::assertCount(62, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -356,7 +356,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function onlyTheGamesAreBuiltAsPages(): void
     {
-        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble'] as $path) {
+        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble', 'tiny-tarmac/quick-off-the-mark'] as $path) {
             $html = self::page($path);
             self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/' . $path . '" />', $html);
             self::assertStringContainsString('class="game__button"', $html);
