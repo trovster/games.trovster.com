@@ -26,6 +26,7 @@ export default defineConfig(({ command, mode }) => {
       input: [
         'resources/css/games.css',
         'resources/js/truck.js',
+        'resources/js/sewniverse.js',
         'resources/js/characters.js',
         'resources/js/dog-and-duffer.js',
         'resources/js/favicon.js',

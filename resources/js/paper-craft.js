@@ -1,13 +1,13 @@
-// The paper ball rolls left, the plane flies to the bottom right, the boat floats right, and the lantern rises. A moment later they're back for another go.
-const calm = matchMedia('(prefers-reduced-motion: reduce)')
+// The paper ball rolls right, the plane flies to the bottom right, the boat floats right, and the lantern rises. A moment later they're back for another go.
+import { listen } from './leave.js'
 
 const roll = (ball, picture) => {
-  const { right, width } = picture.getBoundingClientRect()
-  const far = right + width * 0.25 // its shadow leaves as well
+  const { left, width } = picture.getBoundingClientRect()
+  const far = document.documentElement.clientWidth - left + width * 0.25 // its shadow leaves as well
   const timing = { duration: 600 + far * 1.1, easing: 'cubic-bezier(0.35, 0.1, 0.7, 0.75)' }
 
-  picture.animate({ rotate: ['0rad', `${-far / (width / 2)}rad`] }, timing) // as far round as it has rolled along
-  return ball.animate({ translate: ['0', `${-far}px`] }, timing)
+  picture.animate({ rotate: ['0rad', `${far / (width / 2)}rad`] }, timing) // as far round as it has rolled along
+  return ball.animate({ translate: ['0', `${far}px`] }, timing)
 }
 
 const fly = (plane, picture) => {
@@ -49,23 +49,14 @@ const float = (boat, picture) => {
   return boat.animate({ translate: ['0', `${far}px`] }, { duration, easing: 'cubic-bezier(0.4, 0, 0.8, 0.8)' })
 }
 
-const listen = (toy, leave) => {
-  let away = false
+// Whichever was clicked last goes over the others.
+document.querySelector('.paper-toys').addEventListener('click', ({ target, currentTarget }) => {
+  const toy = target.closest('button')
 
-  toy.addEventListener('click', async () => {
-    toy.parentElement.querySelectorAll('button').forEach(button => button.classList.remove('paper-toys__front'))
-    toy.classList.add('paper-toys__front')
-
-    if (away) {
-      return
-    }
-
-    away = true
-    await (calm.matches ? toy.animate({ opacity: [1, 0] }, 300) : leave(toy, toy.firstElementChild)).finished
-    await toy.animate({ opacity: [0, 1] }, { delay: 900, duration: 400, fill: 'backwards' }).finished
-    away = false
-  })
-}
+  if (toy) {
+    currentTarget.querySelectorAll('button').forEach(button => button.classList.toggle('paper-toys__front', button === toy))
+  }
+})
 
 listen(document.querySelector('.paper-toys__ball'), roll)
 listen(document.querySelector('.paper-toys__plane'), fly)

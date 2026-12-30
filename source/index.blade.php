@@ -9,7 +9,7 @@
     <div class="games-tiles games-tiles--top"></div>
 
     <section class="games" aria-labelledby="games-title">
-        <h1 id="games-title"><strong>Small games.</strong> Playable in the browser.</h1>
+        <h1 id="games-title"><strong>Small games.</strong> <span>Playable in the browser.</span></h1>
         @include('partials.game-icons', ['items' => $others, 'label' => 'Games'])
         <div class="games__summary games__summary--intro">
             <p>
@@ -21,39 +21,6 @@
                 There are no adverts and no popups. They work in the browser, install like apps, and even play offline.
                 <strong>Give them a go…</strong>
             </p>
-        </div>
-
-        <nav class="games__universes" aria-label="Universes">
-            <a href="#paper-craft" class="paper-button">
-                <img src="{{ url('img/paper-craft/lettering.webp') }}" alt="Paper Craft" width="934" height="108" />
-            </a>
-            <a href="#tiny-tarmac" class="tarmac-button">
-                <img src="{{ url('img/tiny-tarmac/lettering.webp') }}" alt="Tiny Tarmac" width="1100" height="470" />
-            </a>
-            <a href="#dog-and-duffer" class="pub-button">
-                <img src="{{ url('img/dog-and-duffer/lettering.webp') }}" alt="Dog &amp; Duffer" width="638" height="103" />
-            </a>
-            <a href="#sewniverse" class="felt-button">
-                <img src="{{ url('img/sewniverse/lettering.webp') }}" alt="Sewniverse" width="800" height="142" />
-            </a>
-        </nav>
-
-        <fieldset class="games__filter" aria-label="Type of game">
-            @foreach ($others->flatMap(fn ($game) => collect($game->categories))->unique()->prepend('All') as $category)
-            {{-- autocomplete="off" stops a reload from restoring a choice that the cards no longer show. --}}
-            <label>
-                <input type="radio" name="category" value="{{ $loop->first ? '' : $category }}" autocomplete="off" @checked($loop->first) />
-                {{ $category }}
-            </label>
-            @endforeach
-        </fieldset>
-
-        <div class="games__lists">
-            <div class="games__grid">
-                @foreach ($others as $game)
-                @include('partials.game-card', ['wide' => true])
-                @endforeach
-            </div>
         </div>
     </section>
 
@@ -74,6 +41,26 @@
         </section>
         @endforeach
     </div>
+
+    <section class="games" aria-label="More games">
+        <fieldset class="games__filter" aria-label="Type of game">
+            @foreach ($others->flatMap(fn ($game) => collect($game->categories))->unique()->prepend('All') as $category)
+            {{-- autocomplete="off" stops a reload from restoring a choice that the cards no longer show. --}}
+            <label>
+                <input type="radio" name="category" value="{{ $loop->first ? '' : $category }}" autocomplete="off" @checked($loop->first) />
+                {{ $category }}
+            </label>
+            @endforeach
+        </fieldset>
+
+        <div class="games__lists">
+            <div class="games__grid">
+                @foreach ($others as $game)
+                @include('partials.game-card', ['wide' => true])
+                @endforeach
+            </div>
+        </div>
+    </section>
 
     <div class="games-tiles games-tiles--bottom"></div>
 

@@ -16,8 +16,8 @@ final class Layout extends Component
 
     public string $image;
 
-    /** Without an image of its own, the page shares the one drawn at build time. */
-    public bool $generated;
+    /** The share image is 1200×630 and worth the large card, as the one drawn at build time is, which a page without its own shares. */
+    public bool $largeImage;
 
     public string $stylesheet;
 
@@ -28,10 +28,11 @@ final class Layout extends Component
         ?string $description = null,
         ?string $image = null,
         public string $style = '',
+        bool $largeImage = false,
     ) {
         $this->title = $title ?? (string) $page->title;
         $this->description = $description ?? (string) $page->description;
-        $this->generated = $image === null;
+        $this->largeImage = $largeImage || $image === null;
         $this->image = url($image ?? 'og-image.webp');
         $this->stylesheet = Asset::vite('resources/css/games.css');
     }

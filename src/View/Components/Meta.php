@@ -11,15 +11,17 @@ final class Meta extends Component
 {
     public string $url;
 
-    /** @param bool $generated The share image is one drawn at build time, so 1200×630 and worth the large card. */
+    public string $imageType;
+
     public function __construct(
         public PageVariable $page,
         public string $title,
         public string $description,
         public string $image,
-        public bool $generated = false,
+        public bool $largeImage = false,
     ) {
         $this->url = rtrim((string) $page->getUrl(), '/');
+        $this->imageType = str_ends_with($image, '.jpg') ? 'image/jpeg' : 'image/webp';
     }
 
     public function render(): string

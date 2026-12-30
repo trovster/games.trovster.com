@@ -4,7 +4,7 @@ The Dog & Duffer's logo, and the drawing that Paper Craft's is cut from, were cr
 
 ## Paper Craft
 
-- Assets: `source/img/paper-craft/logo.webp`, and `lettering.webp` for the button
+- Asset: `source/img/paper-craft/logo.webp`
 - Drawn by `uv run scripts/paper-craft-logo.py`, which takes the letters, the plane, the crane and a paper ball out of `resources/images/paper-craft.webp`, in quieter colours and without its thick outlines, speed lines and scraps, as these are relaxing games. The line of dots is from the games' own logos.
 - The prompt below is for `resources/images/paper-craft.webp`.
 - Reference: `source/img/games/whoosh/artwork-600.webp`
@@ -18,7 +18,7 @@ The Dog & Duffer's logo, and the drawing that Paper Craft's is cut from, were cr
 
 ## The Sewniverse
 
-- Assets: `source/img/sewniverse/logo.webp`, and `lettering.webp` for the button
+- Asset: `source/img/sewniverse/logo.webp`
 - Drawn by `scripts/sewniverse-logo.py` in Blender, with the felt letters, stitches and lamps from Button Fling's logo, so that it matches the games. Button Fling's `docs/artwork.md` says how to make the font file, and its folder is beside this one:
 
 ```sh
@@ -27,5 +27,5 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/sewniverse-logo.py 
 
 ## Tiny Tarmac
 
-- Asset: `source/img/tiny-tarmac/lettering.webp`, which is on the button too
+- Asset: `source/img/tiny-tarmac/lettering.webp`
 - Drawn by `node scripts/tiny-tarmac-lettering.mjs`: the first game's logo, without its truck, lamppost and tagline.

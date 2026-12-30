@@ -1,4 +1,4 @@
-// Draws the Dog & Duffer's sign and the lettering for its button: node scripts/pub-sign.mjs
+// Draws the Dog & Duffer's sign: node scripts/pub-sign.mjs
 // The sign is resources/images/pub-sign.html, in two pictures the same size, so that the board can swing from the bracket. The font comes from ../games/puck-around.
 // Needs Playwright's headless Chromium, ImageMagick, and npm i --no-save playwright-core
 import { chromium } from 'playwright-core'
@@ -18,16 +18,13 @@ mkdirSync(out, { recursive: true })
 await page.goto(pathToFileURL(join(root, 'resources/images/pub-sign.html')).href)
 await page.evaluate(() => document.fonts.ready)
 
-for (const name of ['bracket', 'board', 'lettering']) {
+for (const name of ['bracket', 'board']) {
   // What isn't in this picture is taken out, and not only hidden: hiding everything hides what the painting is clipped to.
   const png = await page.evaluate(name => {
     const [bracket, board] = ['bracket', 'board'].map(id => document.getElementById(id))
     bracket.style.display = name === 'bracket' ? '' : 'none'
     board.style.display = name === 'bracket' ? 'none' : ''
-    for (const part of board.children) {
-      part.style.display = name === 'lettering' && part.id !== 'name' ? 'none' : ''
-    }
   }, name).then(() => page.screenshot({ omitBackground: true }))
-  execFileSync('magick', ['-', ...(name === 'lettering' ? ['-trim', '+repage'] : []), '-quality', '88', '-define', 'webp:alpha-quality=90', join(out, `${name}.webp`)], { input: png })
+  execFileSync('magick', ['-', '-quality', '88', '-define', 'webp:alpha-quality=90', join(out, `${name}.webp`)], { input: png })
 }
 await browser.close()
