@@ -1,5 +1,5 @@
 @php($tarmacGames = $games->filter(fn ($game) => str_starts_with($game->getFilename(), 'tiny-tarmac')))
-<x-layout :$page title="Tiny Tarmac | Games by Trevor Morris" description="A big red truck, tiny tarmac. Driving and puzzle games, playable in the browser." image="/img/games/tiny-tarmac/og-image.jpg" style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
+<x-layout :$page title="Tiny Tarmac | Games by Trevor Morris" description="One wobbly red truck, a town full of lampposts, and small roads. Deliveries, odd jobs, puzzles and racing, all in one little world. Free to play in the browser." image="img/tiny-tarmac/og-image.jpg" large-image style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
 <div class="tiny-landing">
 
 @php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())

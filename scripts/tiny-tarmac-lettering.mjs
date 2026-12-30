@@ -1,4 +1,4 @@
-// Draws the Tiny Tarmac series logo, which is also on its button: node scripts/tiny-tarmac-lettering.mjs
+// Draws the Tiny Tarmac series logo: node scripts/tiny-tarmac-lettering.mjs
 // It is Tiny Tarmac's logo, from ../games/tiny-tarmac/src/ui/logo.ts, without the truck, the lamppost and the tagline.
 // Needs Playwright's headless Chromium, ImageMagick, and npm i --no-save playwright-core
 import { chromium } from 'playwright-core'

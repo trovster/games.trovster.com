@@ -49,7 +49,7 @@ final class GamesTest extends TestCase
             self::assertStringContainsString('href="https://games.trovster.com/" class="game__back"', $game);
             self::assertStringContainsString('Back to all games</a>', $game);
         }
-        self::assertStringContainsString('<strong>Small games.</strong> Playable in the browser.', $html);
+        self::assertStringContainsString('<strong>Small games.</strong> <span>Playable in the browser.</span>', $html);
         self::assertStringNotContainsString('AI-Built', $html);
         self::assertStringContainsString(
             '<a href="https://games.trovster.com/turbo-poly-rally" class="game-card" style="--game-background: #3b2a6b; --game-text: #fbf3e4; --game-accent: #ff9a1f;" data-categories="Driving,Racing,Arcade">',
@@ -96,8 +96,10 @@ final class GamesTest extends TestCase
             'sewniverse' => ['The Sewniverse', ['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling']],
         ];
 
+        // The series come straight after the introduction, before the rest of the games.
+        self::assertMatchesRegularExpression('/games__summary--intro.*class="series-features".*class="games__filter"/s', $home);
+
         foreach ($series as $slug => [$name, $games]) {
-            self::assertStringContainsString('href="#' . $slug . '"', $home);
             self::assertStringContainsString('id="' . $slug . '" class="series-feature', $home);
             self::assertStringContainsString('id="' . $slug . '-title"><a href="https://games.trovster.com/' . $slug . '"><img', $home);
             self::assertStringContainsString('href="https://games.trovster.com/' . $slug . '">Explore ' . $name, $home);
@@ -143,6 +145,31 @@ final class GamesTest extends TestCase
             $html = self::page($path);
             self::assertSame(1, substr_count($html, 'class="games__top" aria-label="Back to top"'), $path);
         }
+    }
+
+    /** Each has a title, a description and a share image of its own, with the large card. */
+    #[Test]
+    public function seriesPagesDescribeThemselves(): void
+    {
+        $descriptions = [];
+
+        foreach (['paper-craft' => 'Paper Craft', 'tiny-tarmac' => 'Tiny Tarmac', 'dog-and-duffer' => 'The Dog &amp; Duffer', 'sewniverse' => 'The Sewniverse'] as $slug => $name) {
+            $head = (string) strstr(self::page('/' . $slug), '</head>', true);
+            $image = 'img/' . $slug . '/og-image.jpg';
+
+            self::assertStringContainsString('<title>' . $name . ' | Games by Trevor Morris</title>', $head);
+            self::assertStringContainsString('<meta property="og:title" content="' . $name . ' | Games by Trevor Morris" />', $head);
+            self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/' . $slug . '" />', $head);
+            self::assertStringContainsString('<meta property="og:image" content="https://games.trovster.com/' . $image . '" />', $head);
+            self::assertStringContainsString('<meta property="og:image:type" content="image/jpeg" />', $head);
+            self::assertStringContainsString('<meta name="twitter:card" content="summary_large_image" />', $head);
+            self::assertSame([1200, 630], array_slice(getimagesize(self::buildPath($image)) ?: [], 0, 2));
+
+            self::assertSame(1, preg_match('/<meta name="description" content="([^"]{70,160})" \/>/', $head, $description), $slug);
+            $descriptions[] = $description[1];
+        }
+
+        self::assertCount(4, array_unique($descriptions));
     }
 
     /** The logos share their lettering, which only stays in the same place from one game to the next if none is trimmed on its own. */

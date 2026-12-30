@@ -1,4 +1,4 @@
-// Earth from Rocket Hop, with its planets hanging in the sky, and someone from every other Sewniverse game: Bobble Up's Bob and Needle, Cosmic Stitch's Scraps, Patch Dash's Patch and Button Fling's Spool. Thimble is on the page itself.
+// Earth from Rocket Hop, with its planets hanging in the sky, and characters from the other Sewniverse games: Bobble Up's Bob, Denim and Needle, Cosmic Stitch's Scraps and Patch Dash's Patch. Thimble is on the page itself.
 import { Box3, DirectionalLight, HemisphereLight, LoadingManager, OrthographicCamera, Scene, WebGLRenderer } from 'three'
 
 const fabrics = async game => {
@@ -29,10 +29,10 @@ const thimble = async burning => {
 export const pieces = { rocket: () => thimble(false), 'rocket-flying': () => thimble(true) }
 
 export default async () => {
-  await Promise.all(['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling'].map(fabrics))
-  const [{ Stage }, { Land }, { LOOKS }, { World, PLANETS, ground }, { Globes }, { Doll }, { saucer }, { Puppy }, { Spool }] = await Promise.all([
+  await Promise.all(['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash'].map(fabrics))
+  const [{ Stage }, { Land }, { LOOKS }, { World, PLANETS, ground }, { Globes }, { Doll }, { saucer }, { Puppy }] = await Promise.all([
     import('/rocket-hop/src/view/Stage.ts'), import('/rocket-hop/src/view/Land.ts'), import('/rocket-hop/src/view/Look.ts'), import('/rocket-hop/src/sim/World.ts'), import('/rocket-hop/src/view/Globes.ts'),
-    import('/bobble-up/src/view/Doll.ts'), import('/cosmic-stitch/src/view/Saucer.ts'), import('/patch-dash/src/view/Puppy.ts'), import('/button-fling/src/view/Spool.ts')
+    import('/bobble-up/src/view/Doll.ts'), import('/cosmic-stitch/src/view/Saucer.ts'), import('/patch-dash/src/view/Puppy.ts')
   ])
   const canvas = document.body.appendChild(document.createElement('canvas'))
   canvas.style.cssText = 'display:block;width:100vw;height:100vh'
@@ -54,15 +54,13 @@ export default async () => {
   }
   const still = { x: 0, y: 0, vx: 0, vy: 0, time: 0, calm: true, dt: 1 / 60 }
   const doll = (id, mood) => { const c = new Doll(id); c.feel(mood); for (let i = 0; i < 120; i++) c.update({ ...still, sway: 0, swinging: 0, bobble: 0 }); c.feel(mood); return c.root }
-  const patch = new Puppy(), spool = new Spool()
+  const patch = new Puppy()
   for (let i = 0; i < 200; i++) patch.update({ ...still, face: 1, grounded: true, dashing: false, patched: true, sit: true, glad: false, mood: 'open' })
-  spool.blink = 9
-  for (let i = 0; i < 120; i++) spool.update({ angle: 24, pull: 0, winding: 0, mood: 'open', look: { x: -1.5, y: 1.5 }, time: 0, dt: 1 / 60, calm: true })
   const scraps = saucer('reel', false)
 
   put(doll('bob', 'happy'), -14.2, ground(-14.2), 0, 5.6, 0.35)
   put(patch.root, -9.9, ground(-9.9), 1, 3.6, -0.3)
-  put(spool.root, 10, ground(10), 0, 4.2, -0.3)
+  put(doll('denim', 'happy'), 10.2, ground(10.2), 0.5, 4.9, -0.25)
   put(doll('needle', 'open'), 14.8, ground(14.8), 0, 4.8, -0.35)
   put(scraps, -10.2, 4.6, -2, 3.4, 0.3, 0.1)
 

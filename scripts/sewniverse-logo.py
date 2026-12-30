@@ -1,5 +1,5 @@
-"""The Sewniverse's logo, and the lettering for its button: the stuffed felt letters from its games, with their yarn, thread and a button.
-blender -b --factory-startup --python-exit-code 1 -P scripts/sewniverse-logo.py -- <Grandstander 700 as a .ttf> 1600 -> source/img/sewniverse/{logo,lettering}.webp
+"""The Sewniverse's logo: the stuffed felt letters from its games, with their yarn, thread and a button.
+blender -b --factory-startup --python-exit-code 1 -P scripts/sewniverse-logo.py -- <Grandstander 700 as a .ttf> 1600 -> source/img/sewniverse/logo.webp
 The felt, the letters, the stitches and the lamps are Button Fling's, from ../games/button-fling/scripts/logo.py. Its docs/artwork.md says how to make the .ttf."""
 import subprocess
 from pathlib import Path
@@ -100,10 +100,8 @@ def render(name, wide):
     subprocess.run(['magick', png, '-trim', '+repage', '-resize', f'{wide}x>', '-quality', '88', '-define', 'webp:alpha-quality=90', SITE / f'source/img/sewniverse/{name}.webp'], check=True)
 
 
-# The button has only the one word. The rest goes above it for the logo, where the white edges of the wool and of THE touch the ones round its letters.
+# The white edges of the wool and of THE touch the ones round its letters.
 row('SEWNIVERSE', 3.4, -1.0, [PINK, GOLD, TEAL, ORANGE, BLUE, GREEN, PINK, TEAL, GOLD, ORANGE], 0.26, 0.0075)
-render('lettering', 800)
-
 row('THE', 2.0, 1.22, [RED, GOLD, TEAL], 0.3, 0.02)
 yarn(-5.35, 2.05, 1.12, GOLD, -0.5)
 yarn(-3.65, 1.95, 0.82, PINK, -0.3)

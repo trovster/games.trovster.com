@@ -1,4 +1,4 @@
-// An afternoon in Tiny Tarmac's town, with all four kinds of game in it: the truck is about to meet a lamppost, the elephant and the giraffe from the circus are out for a walk, trucks from Night Sort are at the market for their parcels, and a car from every Flat Out game is racing down the street.
+// An afternoon in Tiny Tarmac's town, with all four kinds of game in it: the truck is about to meet a lamppost, the elephant and the giraffe from the circus are out for a walk, trucks from Night Sort are at the market for their parcels, and two of the Flat Out cars are racing down the street.
 import { Mesh, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
@@ -44,7 +44,7 @@ export default async () => {
   parcel(0, 102, 74, 0.4); parcel(5, 104, 76.2, 0.9); parcel(10, 101.6, 76.6, 0.1); parcel(15, 101.9, 74.1, 0.7, 1.2)
 
   const cars = [...(await new GLTFLoader().loadAsync(new URL('../../source/models/flat-out.glb', import.meta.url).href)).scene.children[0].children]
-  ;[[128.4, 96.5, 0.12], [131.8, 91.5, -0.04], [128.3, 87.6, 0.05], [131.8, 82, 0], [128.2, 79.5, 0], [131.6, 73.5, 0.03]].forEach(([x, z, yaw], i) => put(cars[i], x, z, yaw))
+  put(cars[0], 128.4, 91, 0.08); put(cars[4], 131.7, 84, -0.03) // Kerb Appeal's is just in front of Open Wheels'
 
   const camera = new PerspectiveCamera(24, innerWidth / innerHeight, 5, 400), focus = new Vector3(95, 0, 87.5), pitch = 0.92, far = 96
   camera.position.set(focus.x, Math.sin(pitch) * far, focus.z + Math.cos(pitch) * far)

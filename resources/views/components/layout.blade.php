@@ -10,7 +10,7 @@
 
         <title>{{ $title }}</title>
 
-        <x-meta :$page :$title :$description :$image :$generated />
+        <x-meta :$page :$title :$description :$image :$largeImage />
 
         <link rel="me" href="{{ $page->mastodon }}" />
 

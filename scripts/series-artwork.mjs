@@ -2,7 +2,7 @@
 // Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, ImageMagick, and
 // npm i --no-save playwright-core
 // Each scene in scripts/series-artwork/ is built from the code of the games in its series, all in one page, so they share one copy of three.js.
-// It's saved as source/img/<series>/artwork.webp, 2400 × 1200, with 1200 and 600 pixel wide copies, like the games' own.
+// It's saved as source/img/<series>/artwork.webp, 2400 × 1200, with 1200 and 600 pixel wide copies, like the games' own, and with the logo on it for sharing, as og-image.jpg.
 // A scene's `pieces` are pictures for the page below, each drawn on its own and see-through: source/img/<series>/<piece>.webp.
 // Add --draft=<file.png> to look at one of them at half the size, without saving it.
 import { chromium } from 'playwright-core'
@@ -59,6 +59,12 @@ try {
     for (const [size, quality, suffix] of [[2400, 72, ''], [1200, 80, '-1200'], [600, 80, '-600']]) {
       execFileSync('magick', [picture, '-resize', `${size}x`, '-quality', String(quality), join(root, `source/img/${name}/artwork${suffix}.webp`)])
     }
+    const logo = ['logo', 'lettering'].map(file => join(root, `source/img/${name}/${file}.webp`)).find(existsSync)
+    execFileSync('magick', [
+      picture, '-resize', 'x630', '-gravity', 'center', '-crop', '1200x630+0+0', '+repage',
+      '(', logo, '-resize', '560x370', '(', '+clone', '-background', 'black', '-shadow', '55x14+0+14', ')', '+swap', '-background', 'none', '-layers', 'merge', '+repage', ')',
+      '-composite', '-quality', '86', '-strip', join(root, `source/img/${name}/og-image.jpg`)
+    ])
     for (const piece of pieces) {
       await draw(name, piece)
       execFileSync('magick', [picture, '-resize', 'x800', '-quality', '82', '-define', 'webp:alpha-quality=85', join(root, `source/img/${name}/${piece}.webp`)])

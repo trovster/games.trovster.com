@@ -1,13 +1,13 @@
-// The paper ball rolls left, the plane flies to the bottom right, the boat floats right, and the lantern rises. A moment later they're back for another go.
+// The paper ball rolls right, the plane flies to the bottom right, the boat floats right, and the lantern rises. A moment later they're back for another go.
 import { listen } from './leave.js'
 
 const roll = (ball, picture) => {
-  const { right, width } = picture.getBoundingClientRect()
-  const far = right + width * 0.25 // its shadow leaves as well
+  const { left, width } = picture.getBoundingClientRect()
+  const far = document.documentElement.clientWidth - left + width * 0.25 // its shadow leaves as well
   const timing = { duration: 600 + far * 1.1, easing: 'cubic-bezier(0.35, 0.1, 0.7, 0.75)' }
 
-  picture.animate({ rotate: ['0rad', `${-far / (width / 2)}rad`] }, timing) // as far round as it has rolled along
-  return ball.animate({ translate: ['0', `${-far}px`] }, timing)
+  picture.animate({ rotate: ['0rad', `${far / (width / 2)}rad`] }, timing) // as far round as it has rolled along
+  return ball.animate({ translate: ['0', `${far}px`] }, timing)
 }
 
 const fly = (plane, picture) => {

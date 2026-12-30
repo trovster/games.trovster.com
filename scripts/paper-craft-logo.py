@@ -1,8 +1,8 @@
 # /// script
 # dependencies = ["numpy", "pillow", "scipy"]
 # ///
-"""Paper Craft's logo, and the lettering for its button: uv run scripts/paper-craft-logo.py
-Both are cut out of resources/images/paper-craft.webp, a louder drawing: its letters, plane, crane and a paper ball, in quieter colours and without the thick outline round them."""
+"""Paper Craft's logo: uv run scripts/paper-craft-logo.py
+It's cut out of resources/images/paper-craft.webp, a louder drawing: its letters, plane, crane and a paper ball, in quieter colours and without the thick outline round them."""
 import math
 from pathlib import Path
 
@@ -93,12 +93,3 @@ trail = Image.new('RGBA', logo.size, (*CREAM, 0))
 trail.putalpha(dots.resize(logo.size, Image.LANCZOS).point(lambda a: a * 0.75))
 logo.alpha_composite(trail)
 save(shadow(logo, 5, 6, 0.45), 'logo')
-
-# The button's lettering: the same letters, in a line, and all as tall as each other.
-line, x = Image.new('RGBA', (1200, 130)), 10
-for letter in PAPER + CRAFT:
-    letter = trim(letter)
-    letter = letter.resize((round(letter.width * 100 / letter.height), 100), Image.LANCZOS)
-    line.alpha_composite(letter, (x, 10))
-    x += letter.width + 6
-save(shadow(line, 3, 3, 0.45), 'lettering')
