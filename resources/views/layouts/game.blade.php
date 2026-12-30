@@ -63,7 +63,7 @@
                         <span class="game__track-picture"><img src="{{ url(\Illuminate\Support\Str::replaceLast('.', '-800.', $track['image'])) }}" alt="" loading="lazy" width="800" height="480" /></span>
                         <span class="game__track-name">{{ $track['name'] }}</span>
                     </button>
-                    @include('partials.lightbox', ['gallery' => 'game-track', 'label' => $track['name'], 'step' => 'track', 'title' => $track['name'], 'image' => $track['image'], 'alt' => "{$track['name']}, seen from above", 'width' => 1600, 'height' => 960])
+                    @include('partials.lightbox', ['gallery' => 'game-track', 'label' => $track['name'], 'step' => $page->tracksTitle === 'Worlds' ? 'world' : 'track', 'title' => $track['name'], 'image' => $track['image'], 'alt' => "{$track['name']}, seen from above", 'width' => 1600, 'height' => 960])
                 </li>
                 @endforeach
             </ul>

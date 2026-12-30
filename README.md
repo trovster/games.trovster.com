@@ -67,7 +67,7 @@ node scripts/flat-out.mjs tracks loose-ends   # without a name, all of them
 
 ### Tiny Tarmac's worlds
 
-The picture under The World on the pages of the originals and the odd jobs, listed under `world` in their Markdown files, is of the game's first mission, built by the game's own code. The script writes its `outline` there too. After changing a world (with the same setup as the tracks above):
+The picture under The World on the pages of the originals and the odd jobs, listed under `world` in their Markdown files, is of the game's first mission, built by the game's own code. The script writes its `outline` there too. Escape has three, so they are listed under `tracks`, with `tracksTitle: Worlds`. After changing a world (with the same setup as the tracks above):
 
 ```sh
 node scripts/worlds.mjs tiny-tarmac-farm   # without a name, all of them

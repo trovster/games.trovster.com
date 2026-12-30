@@ -290,7 +290,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function originalsAndOddJobsShowTheirWorld(): void
     {
-        foreach (['1', '2', '3', 'airport', 'circus', 'construction', 'escape', 'farm', 'garbage', 'harbour', 'moon', 'movie', 'snow'] as $game) {
+        foreach (['1', '2', '3', 'airport', 'circus', 'construction', 'farm', 'garbage', 'harbour', 'moon', 'movie', 'snow'] as $game) {
             $html = self::page('/tiny-tarmac/' . $game);
             $image = '/img/games/tiny-tarmac' . ($game === '1' ? '' : '-' . $game) . '/world.webp';
 
@@ -305,6 +305,26 @@ final class GamesTest extends TestCase
         }
 
         self::assertStringNotContainsString('game__world', self::page('/tiny-tarmac/kerb-appeal'));
+    }
+
+    /** The city, desert and forest, each with its name under it. */
+    #[Test]
+    public function escapeShowsItsThreeWorlds(): void
+    {
+        $html = self::page('/tiny-tarmac/escape');
+
+        self::assertStringContainsString('<h2 id="game-tracks" class="section-title">Worlds</h2>', $html);
+        self::assertStringNotContainsString('id="game-world"', $html);
+        self::assertStringContainsString('aria-label="Next world"', $html);
+
+        foreach (['City', 'Desert', 'Forest'] as $index => $world) {
+            $image = '/img/games/tiny-tarmac-escape/world-' . strtolower($world);
+
+            self::assertStringContainsString('<span class="game__track-name">' . $world . '</span>', $html);
+            self::assertStringContainsString('popovertarget="game-track-' . ($index + 1) . '"', $html);
+            self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image . '.webp');
+            self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image . '-800.webp');
+        }
     }
 
     /** Decodes the code on every game's page, so one that opens the wrong address fails here. */
