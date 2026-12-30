@@ -285,7 +285,7 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('class="game__logo game__logo--left"', $kerbAppeal);
         self::assertStringContainsString('<h2 class="title">Kerb Appeal</h2>', $kerbAppeal);
         self::assertStringContainsString('<p class="tagline">A Closed-Road City Racing Game.</p>', $kerbAppeal);
-        self::assertSame(7, substr_count($html, 'class="series-game"')); // four originals and three that are off the circuit, each with its own words
+        self::assertSame(11, substr_count($html, 'class="series-game"')); // four originals, three that are off the circuit and four that are coming soon, each with its own words
         foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends', '/beyond-the-map', '/escape', '/dinosaur-park', '/silent-running', '/crush-hour'] as $slug) {
             self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac' . $slug . '"', $html);
         }
@@ -303,9 +303,28 @@ final class GamesTest extends TestCase
         // The introduction links to each group, with a divider of its own before the Originals, the Arcade and Flat Out.
         preg_match_all('/<a href="#([a-z-]+)" style="--section|class="(truck[a-z -]*)"|<section id="([a-z-]+)"/', $html, $matches);
         self::assertSame(
-            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit'],
+            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'tiny-tide', 'tiny-turbulence', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit', 'tiny-tide', 'tiny-turbulence'],
             array_map(fn (int $i): string => $matches[1][$i] . $matches[2][$i] . $matches[3][$i], array_keys($matches[0])),
         );
+    }
+
+    /** The boats and the plane say that they're coming soon, on the page and on their cards at the top, and link nowhere. */
+    #[Test]
+    public function tinyTarmacLandingShowsWhatIsComingSoon(): void
+    {
+        $html = self::page('/tiny-tarmac');
+        self::assertSame(2, substr_count($html, '<small>Coming soon</small>'));
+
+        foreach (['tiny-tide' => ['tiny-tide', 'tiny-tide-2', 'tiny-tide-3'], 'tiny-turbulence' => ['tiny-turbulence']] as $slug => $games) {
+            self::assertSame(1, preg_match('/<section id="' . $slug . '".*?<\/section>/s', $html, $section));
+            self::assertSame(count($games), substr_count($section[0], '<p class="race-card__soon">Coming soon</p>'));
+            self::assertStringNotContainsString('href="https://games.trovster.com/tiny-tarmac', $section[0]);
+            self::assertFileExists(self::buildPath("img/games/{$slug}/horizon.svg"));
+            foreach ($games as $game) {
+                self::assertStringContainsString("/img/games/{$game}/logo.webp", $section[0]);
+                self::assertFileExists(self::buildPath("img/games/{$game}/logo.webp"));
+            }
+        }
     }
 
     /** A picture of every track, before the screenshots. */

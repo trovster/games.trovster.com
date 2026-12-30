@@ -14,7 +14,7 @@
                 <p>
                     There was one truck, one small town, and one game about not hitting things. Then the truck found
                     other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
-                    Now there are {{ $tarmacGames->count() }} games, in four sections, and more on the way.
+                    Now there are {{ $tarmacGames->count() }} games, in four sections, with some boats and a plane on the way.
                 </p>
                 <p>
                     They all share the same small roads, so start anywhere.
@@ -35,12 +35,14 @@
             ['odd-jobs', 'Odd Jobs', 'The same truck, with stranger loads: sheep, elephants, dinosaurs, and a delivery to the moon.', $oddJobs, '#4f3f22', '#ffbe3d'],
             ['arcade', 'The Arcade', 'Puzzles from the rest of the job. Pack the truck, sort the parcels, and build the bridge.', $arcade, '#2a2350', '#8f7fe8'],
             ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and over other people’s cars.', $flatOut->concat($offCircuit), '#12382c', '#3fae7a'],
+            ['tiny-tide', 'Tiny Tide', 'The deliveries go to sea: a little red boat, a cluster of islands, and no brakes at all.', collect(), '#0f4254', '#3bb3c4'],
+            ['tiny-turbulence', 'Tiny Turbulence', 'And then they take off: a little red plane, five parcels too many, and wind with ideas of its own.', collect(), '#2b3a78', '#8fa3ee'],
         ] as [$anchor, $name, $about, $items, $colour, $line])
         <li>
             <a href="#{{ $anchor }}" style="--section-background: {{ $colour }}; --section-line: {{ $line }}">
                 <strong>{{ $name }}</strong>
                 <span>{{ $about }}</span>
-                <small>{{ $items->count() }} {{ \Illuminate\Support\Str::plural('game', $items) }}</small>
+                <small>{{ $items->isEmpty() ? 'Coming soon' : $items->count() . ' ' . \Illuminate\Support\Str::plural('game', $items) }}</small>
             </a>
         </li>
         @endforeach
@@ -175,9 +177,42 @@
         </div>
     </article>
     @endforeach
-
-    @include('partials.series-navigation')
 </section>
+
+{{-- These aren't out yet, so their cards have nowhere to link to. Once a game is, give it a page in _games/ like the rest. --}}
+@foreach ([
+    ['tiny-tide', 'Tiny Tide', 'Mind the buoy.', 'The islands need their post, and there isn’t a road between them. Boats don’t have brakes either: you drift, and you have to reverse to stop.', '#0f4254', [
+        ['tiny-tide', 'Tiny Tide', 'An Island Delivery Boat Game.', 'Take parcels from jetty to jetty, through narrow channels and over open water. Every crate makes the boat sit lower and turn more slowly, and the waves rock the pile.'],
+        ['tiny-tide-2', 'Tiny Tide 2', 'A Speedboat Game.', 'A faster boat, a lot of open water, and waves that are all your own fault.'],
+        ['tiny-tide-3', 'Tiny Tide 3', 'A Tug Boat Game.', 'A little red tug, and ships many times its size that need moving.'],
+    ]],
+    ['tiny-turbulence', 'Tiny Turbulence', 'Mind the windsock.', 'Some parcels are in a hurry. The plane is as overloaded as the truck ever was, and this time there’s nowhere to pull over.', '#2b3a78', [
+        ['tiny-turbulence', 'Tiny Turbulence', 'An Overloaded Flying Game.', 'Collect five parcels from little grass airstrips, and watch the windsock before you land. There are birds, drones and the odd tornado up there too.'],
+    ]],
+] as [$slug, $name, $tagline, $about, $colour, $soon])
+<section id="{{ $slug }}" class="games" aria-labelledby="{{ $slug }}-title">
+    <h2 id="{{ $slug }}-title" class="title">{{ $name }}</h2>
+    <p class="tagline">{{ $tagline }}</p>
+    <div class="games__summary">
+        <p>{{ $about }}</p>
+    </div>
+
+    @foreach ($soon as [$game, $title, $summary, $introduction])
+    <article class="series-game">
+        @include('partials.tarmac-race-card', ['race' => ['title' => $title, 'colour' => $colour, 'logo' => "img/games/{$game}/logo.webp", 'horizon' => "img/games/{$slug}/horizon.svg"]])
+        <div class="series-game__introduction">
+            <h3>{{ $title }}</h3>
+            <p class="series-game__summary">{{ $summary }}</p>
+            <p>{{ $introduction }}</p>
+        </div>
+    </article>
+    @endforeach
+
+    @if ($loop->last)
+    @include('partials.series-navigation')
+    @endif
+</section>
+@endforeach
 </div>
 
 @push('scripts')
