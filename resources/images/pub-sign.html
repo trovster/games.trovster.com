@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The Dog & Duffer's sign, 1000 × 1290. scripts/pub-sign.mjs takes its pictures on a transparent background: #bracket and #board apart, so that the board can swing, and #name for the button. -->
+<!-- The Dog & Duffer's sign, 1000 × 1290. scripts/pub-sign.mjs takes its pictures on a transparent background: #bracket and #board apart, so that the board can swing, and #name for the button. The dog, the duffer and the name are cut out of the logo by scripts/pub-sign-pieces.py. -->
 <meta charset="utf-8" />
 <style>
   @font-face { font-family: Fraunces; src: url(../../../games/puck-around/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-soft-normal.woff2); font-weight: 100 900; }
@@ -10,21 +10,12 @@
 <svg viewBox="0 0 1000 1290" width="1000" height="1290" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b606c"/><stop offset="0.35" stop-color="#2b2e37"/><stop offset="1" stop-color="#14161b"/></linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset="0.45" stop-color="#e0ab3c"/><stop offset="1" stop-color="#a8701c"/></linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#1d6047"/><stop offset="1" stop-color="#0c3527"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#ffd873"/><stop offset="0.45" stop-color="#f7b83c"/><stop offset="1" stop-color="#e4991d"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#07502e"/><stop offset="1" stop-color="#033a22"/></linearGradient>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4c9"/><stop offset="0.7" stop-color="#f4dfae"/><stop offset="1" stop-color="#f8cf8e"/></linearGradient>
     <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fae52"/><stop offset="1" stop-color="#4c7a37"/></linearGradient>
     <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d9a45"/><stop offset="1" stop-color="#2f5d2b"/></linearGradient>
-    <radialGradient id="skin" cx="0.4" cy="0.3" r="0.85"><stop offset="0" stop-color="#ffd9b8"/><stop offset="0.7" stop-color="#efa987"/><stop offset="1" stop-color="#cf7f62"/></radialGradient>
-    <radialGradient id="nose" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffb39a"/><stop offset="0.6" stop-color="#e06a56"/><stop offset="1" stop-color="#b8463b"/></radialGradient>
-    <radialGradient id="eye" cx="0.4" cy="0.32" r="0.75"><stop offset="0.5" stop-color="#fff"/><stop offset="1" stop-color="#cfd3dc"/></radialGradient>
-    <radialGradient id="black" cx="0.36" cy="0.28" r="0.85"><stop offset="0" stop-color="#666b7a"/><stop offset="0.35" stop-color="#23252d"/><stop offset="1" stop-color="#08090c"/></radialGradient>
-    <radialGradient id="fur" cx="0.42" cy="0.25" r="0.9"><stop offset="0" stop-color="#fffaf0"/><stop offset="0.7" stop-color="#f0e0c4"/><stop offset="1" stop-color="#cbb08a"/></radialGradient>
-    <linearGradient id="brown" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#a7602e"/><stop offset="1" stop-color="#6c3617"/></linearGradient>
-    <pattern id="tweed" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><rect width="26" height="26" fill="#7a6a45"/><path d="M0 0h13v13H0zM13 13h13v13H13z" fill="#6b5c3a"/><path d="M0 6h26M6 0v26" stroke="#b5542f" stroke-width="1.600" opacity="0.6"/><path d="M0 19h26M19 0v26" stroke="#d9c88f" stroke-width="1.200" opacity="0.55"/></pattern>
-    <pattern id="tweed2" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><rect width="20" height="20" fill="#5f6b52"/><path d="M0 0h10v10H0zM10 10h10v10H10z" fill="#525d47"/><path d="M0 5h20M5 0v20" stroke="#d9c88f" stroke-width="1.200" opacity="0.5"/></pattern>
     <filter id="paint" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 0.2  0 0 0 0 0.12  0 0 0 0 0.05  0 0 0 1.500 -0.620"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <filter id="soft" x="-0.2" y="-0.2" width="1.400" height="1.400"><feGaussianBlur stdDeviation="9"/></filter>
     <clipPath id="view"><path d="M184 880V352Q184 314 222 314H336Q352 192 500 192Q648 192 664 314H778Q816 314 816 352V880Z"/></clipPath>
     <path id="shape" d="M120 1200V340Q120 250 210 250H282Q318 122 500 122Q682 122 718 250H790Q880 250 880 340V1200Q880 1262 818 1262H182Q120 1262 120 1200Z"/>
   </defs>
@@ -44,83 +35,34 @@
     <g fill="none" stroke-linecap="round"><g stroke="#14161b" stroke-width="13"><path d="M250 75v69M750 75v69" stroke-linecap="butt"/><ellipse cx="250" cy="180" rx="15" ry="30"/><ellipse cx="750" cy="180" rx="15" ry="30"/><path d="M250 214v44M750 214v44"/></g><g stroke="#6b7180" stroke-width="3.500" transform="translate(-3 -2)"><path d="M250 75v69M750 75v69" stroke-linecap="butt"/><ellipse cx="250" cy="180" rx="15" ry="30"/><ellipse cx="750" cy="180" rx="15" ry="30"/></g></g>
 
     <!-- The board: its thickness, then green with gold mouldings. -->
-    <use href="#shape" fill="#05170f" transform="translate(7 11)"/>
-    <use href="#shape" fill="url(#green)" stroke="#07231a" stroke-width="5"/>
-    <use href="#shape" fill="none" stroke="url(#gold)" stroke-width="13" transform="translate(500 694) scale(0.955 0.971) translate(-500 -694)"/>
+    <use href="#shape" fill="#160b05" transform="translate(6 12)"/>
+    <use href="#shape" fill="url(#green)" stroke="#160b05" stroke-width="12"/>
+    <g fill="none" transform="translate(500 694) scale(0.93 0.954) translate(-500 -694)"><use href="#shape" stroke="#160b05" stroke-width="26"/><use href="#shape" stroke="url(#gold)" stroke-width="15"/><use href="#shape" stroke="#ffe9a6" stroke-width="3" transform="translate(-2 -4)" opacity="0.8"/></g>
 
     <g clip-path="url(#view)">
       <rect x="180" y="180" width="640" height="710" fill="url(#sky)"/>
       <g fill="#fff6dc" opacity="0.75"><ellipse cx="268" cy="396" rx="58" ry="15"/><ellipse cx="296" cy="382" rx="38" ry="17"/><ellipse cx="690" cy="372" rx="52" ry="12"/></g>
-      <path d="M180 640Q300 540 460 606T820 570V890H180Z" fill="url(#hill)"/>
-      <path d="M180 730Q340 640 520 704T820 660V890H180Z" fill="url(#hill2)"/>
+      <path d="M180 640Q300 540 460 606T820 570V890H180Z" fill="url(#hill)" stroke="#160b05" stroke-width="6"/>
+      <path d="M180 730Q340 640 520 704T820 660V890H180Z" fill="url(#hill2)" stroke="#160b05" stroke-width="6"/>
 
       <!-- The duck got away. -->
-      <g transform="translate(468 318) rotate(-8)" stroke="#2f2716" stroke-width="4" stroke-linejoin="round">
-        <path d="M-74 6l-34-12 8 18-12 10 40 2z" fill="#6b4a2a"/><path d="M-82 10C-50-18 10-20 44 0 30 30-40 38-82 10Z" fill="#b08a5a"/><path d="M34 2C50-22 66-24 78-26L82-6C66 0 60 14 40 18Z" fill="#fff6e2"/>
-        <circle cx="92" cy="-24" r="21" fill="#1f6b4c"/><path d="M110-30l32 6-2 9-32 2z" fill="#eaa42c"/><circle cx="98" cy="-29" r="7" fill="#fff" stroke-width="2"/><circle cx="100" cy="-28" r="3" fill="#101218" stroke="none"/>
-        <path d="M-34 0C-60-40-52-66-40-78-10-66 18-40 14 2Z" fill="#7d5a34"/><path d="M-40-52Q-14-38-6-6M-46-28Q-28-20-22-4" fill="none"/>
+      <g transform="translate(462 370) rotate(-8) scale(1.12)" stroke="#160b05" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-74 6l-34-12 8 18-12 10 40 2z" fill="#8a4513"/><path d="M-82 10C-50-18 10-20 44 0 30 30-40 38-82 10Z" fill="#c98a4b"/><path d="M34 2C50-22 66-24 78-26L82-6C66 0 60 14 40 18Z" fill="#fdeccb"/>
+        <path d="M110-32l34 7-3 9-33 2z" fill="#f5a81c"/><circle cx="92" cy="-24" r="22" fill="#0b6b3f"/><circle cx="98" cy="-29" r="9" fill="#fff" stroke-width="3"/><circle cx="100" cy="-28" r="4.5" fill="#160b05" stroke="none"/>
+        <path d="M-34 0C-60-40-52-66-40-78-10-66 18-40 14 2Z" fill="#a5541a"/><path d="M-38-50Q-14-36-6-8" fill="none" stroke-width="4"/>
       </g>
 
-      <!-- The duffer: his cue has seen better shots. -->
-      <g transform="translate(-16 0)">
-        <path d="M452 900C446 770 500 706 616 700S810 760 826 900Z" fill="url(#tweed)" stroke="#2f2716" stroke-width="6"/>
-        <path d="M560 712L616 900 676 710Z" fill="#fff6e2"/><path d="M566 716L604 900H520C520 830 534 760 566 716ZM670 714L628 900H716C716 830 702 760 670 714Z" fill="#d39a2c" stroke="#7b5411" stroke-width="4"/>
-        <path d="M550 706L512 760 566 790 590 740ZM686 706L724 758 672 790 644 740Z" fill="url(#tweed)" stroke="#2f2716" stroke-width="5"/>
-        <path d="M618 734L568 706V764ZM618 734L668 706V764Z" fill="#b3202c" stroke="#5f0f17" stroke-width="4"/><circle cx="618" cy="735" r="13" fill="#d8333f"/>
-        <!-- Head -->
-        <ellipse cx="506" cy="578" rx="25" ry="34" fill="url(#skin)" stroke="#8d4a35" stroke-width="5"/><ellipse cx="730" cy="578" rx="25" ry="34" fill="url(#skin)" stroke="#8d4a35" stroke-width="5"/>
-        <path d="M512 530C508 640 540 716 618 716S728 640 724 530Z" fill="url(#skin)" stroke="#8d4a35" stroke-width="5"/>
-        <path d="M506 540q-14 30 4 54M730 540q14 30-4 54" fill="none" stroke="#f3efe6" stroke-width="16" stroke-linecap="round"/>
-        <circle cx="574" cy="562" r="37" fill="url(#eye)" stroke="#5c3324" stroke-width="4"/><circle cx="662" cy="556" r="41" fill="url(#eye)" stroke="#5c3324" stroke-width="4"/>
-        <circle cx="556" cy="578" r="17" fill="#101218"/><circle cx="640" cy="576" r="18" fill="#101218"/><circle cx="550" cy="571" r="5.500" fill="#fff"/><circle cx="634" cy="568" r="6" fill="#fff"/>
-        <path d="M534 520q34-24 66-4" fill="none" stroke="#f3efe6" stroke-width="16" stroke-linecap="round"/><path d="M630 496q38-24 70 8" fill="none" stroke="#f3efe6" stroke-width="16" stroke-linecap="round"/>
-        <path d="M590 676q28-20 58 2" fill="none" stroke="#7b2f24" stroke-width="9" stroke-linecap="round"/>
-        <path d="M618 636c-24-14-62-4-92 34 34 14 74 8 92-14 18 22 58 28 92 14-30-38-68-48-92-34z" fill="#f7f2e8" stroke="#a89c86" stroke-width="4" stroke-linejoin="round"/><path d="M560 654q22-8 44-4M676 654q-22-8-44-4" fill="none" stroke="#cfc4ae" stroke-width="4" stroke-linecap="round"/>
-        <ellipse cx="618" cy="610" rx="33" ry="29" fill="url(#nose)" stroke="#8d3a2e" stroke-width="4"/>
-        <!-- Cap -->
-        <path d="M494 520C482 430 560 394 640 400S754 456 740 520C690 492 560 490 494 520Z" fill="url(#tweed2)" stroke="#2c3324" stroke-width="6"/>
-        <path d="M486 522C540 478 690 478 748 520 700 536 670 512 616 512S530 538 486 522Z" fill="#475139" stroke="#2c3324" stroke-width="6" stroke-linejoin="round"/><circle cx="626" cy="400" r="11" fill="#475139" stroke="#2c3324" stroke-width="4"/>
-        <!-- Cue, with a knot in it -->
-        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path id="cue" d="M768 900L772 690C774 640 806 630 802 596S756 566 754 600 800 640 796 580L790 380" stroke="#4d2c10" stroke-width="25"/>
-          <path d="M768 900L772 690C774 640 806 630 802 596S756 566 754 600 800 640 796 580L790 380" stroke="#e3b46a" stroke-width="16"/>
-          <path d="M768 900L770 790" stroke="#4a1a1a" stroke-width="17"/><path d="M790 392L789.500 378" stroke="#fff6e2" stroke-width="17" stroke-linecap="butt"/><path d="M789.500 378l-.3-9" stroke="#3a7fb8" stroke-width="17" stroke-linecap="butt"/>
-        </g>
-        <path d="M730 742c-6-26 16-40 40-38s46 10 44 32-10 40-40 40-38-10-44-34z" fill="url(#skin)" stroke="#8d4a35" stroke-width="5"/><path d="M746 726h52M748 744h50" stroke="#8d4a35" stroke-width="4" stroke-linecap="round"/>
-      </g>
-
-      <!-- The dog, who is better at this. -->
-      <g transform="translate(-6 0)">
-        <ellipse cx="352" cy="884" rx="190" ry="26" fill="#17330f" opacity="0.5" filter="url(#soft)"/>
-        <path d="M226 900C214 800 236 700 346 696S488 800 482 900Z" fill="url(#fur)" stroke="#6b4a2a" stroke-width="6"/>
-        <path d="M228 900C218 806 236 744 280 716 300 780 280 840 292 900Z" fill="url(#brown)"/>
-        <path d="M330 842v58M396 842v58" stroke="#b59468" stroke-width="5" stroke-linecap="round"/>
-        <!-- Ears behind -->
-        <path d="M262 500C202 506 186 600 208 690 216 722 256 716 268 680 280 640 282 560 262 500Z" fill="url(#brown)" stroke="#3f1f0c" stroke-width="6"/>
-        <path d="M446 500C506 506 522 600 500 690 492 722 452 716 440 680 428 640 426 560 446 500Z" fill="url(#brown)" stroke="#3f1f0c" stroke-width="6"/>
-        <path d="M250 560C250 466 296 436 354 436S458 466 458 560C458 660 430 726 354 726S250 660 250 560Z" fill="url(#fur)" stroke="#6b4a2a" stroke-width="6"/>
-        <path d="M253 560C253 480 290 440 340 439 330 500 340 590 300 630 270 640 254 600 253 560ZM455 560C455 480 418 440 368 439 378 500 368 590 408 630 438 640 454 600 455 560Z" fill="url(#brown)"/>
-        <circle cx="306" cy="556" r="36" fill="url(#eye)" stroke="#3f1f0c" stroke-width="4"/><circle cx="402" cy="556" r="36" fill="url(#eye)" stroke="#3f1f0c" stroke-width="4"/>
-        <circle cx="321" cy="556" r="17" fill="#101218"/><circle cx="417" cy="556" r="17" fill="#101218"/><circle cx="315" cy="549" r="5.500" fill="#fff"/><circle cx="411" cy="549" r="5.500" fill="#fff"/>
-        <path d="M268 548a38 38 0 0 1 76 0q-38-14-76 0zM364 548a38 38 0 0 1 76 0q-38-14-76 0z" fill="#8a4a20" stroke="#3f1f0c" stroke-width="4"/>
-        <!-- The black, in his mouth -->
-        <path d="M282 660q72 60 144 0" fill="none" stroke="#6b4a2a" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="354" cy="700" r="47" fill="url(#black)" stroke="#05060a" stroke-width="4"/><circle cx="354" cy="706" r="23" fill="#fff8e8"/><text x="354" y="720" font-size="38" fill="#101218">8</text>
-        <path d="M354 634C330 630 290 640 284 666 300 684 340 680 354 664 368 680 408 684 424 666 418 640 378 630 354 634Z" fill="#fffaf0" stroke="#6b4a2a" stroke-width="5" stroke-linejoin="round"/>
-        <g fill="#b59468"><circle cx="312" cy="661" r="3.500"/><circle cx="325" cy="667" r="3.500"/><circle cx="396" cy="661" r="3.500"/><circle cx="383" cy="667" r="3.500"/></g>
-        <path d="M322 616q32-20 64 0 2 28-32 36-34-8-32-36z" fill="#1c1a20"/><ellipse cx="342" cy="616" rx="11" ry="5" fill="#fff" opacity="0.5"/>
-      </g>
-      <rect x="180" y="180" width="640" height="710" filter="url(#paint)" opacity="0.17"/>
+      <!-- The dog, who is better at this, and the duffer, whose cue has seen better shots. -->
+      <image href="pub-sign-characters.webp" x="194" y="497" width="648" height="416"/>
     </g>
-    <path d="M184 880V352Q184 314 222 314H336Q352 192 500 192Q648 192 664 314H778Q816 314 816 352V880Z" fill="none" stroke="#07231a" stroke-width="16"/>
-    <path d="M184 880V352Q184 314 222 314H336Q352 192 500 192Q648 192 664 314H778Q816 314 816 352V880Z" fill="none" stroke="url(#gold)" stroke-width="8"/>
+    <path d="M184 880V352Q184 314 222 314H336Q352 192 500 192Q648 192 664 314H778Q816 314 816 352V880Z" fill="none" stroke="#160b05" stroke-width="24"/>
+    <path d="M184 880V352Q184 314 222 314H336Q352 192 500 192Q648 192 664 314H778Q816 314 816 352V880Z" fill="none" stroke="url(#gold)" stroke-width="12"/>
 
-    <!-- The name, in gold leaf with a shade. -->
-    <text x="500" y="950" font-size="46" fill="url(#gold)" letter-spacing="5">The</text>
-    <path d="M240 933h160v6H240zM600 933h160v6H600zM408 936l11-10 11 10-11 10zM570 936l11-10 11 10-11 10z" fill="#dba63a"/>
-    <g id="name" font-size="116" text-anchor="middle"><text x="506" y="1072" fill="#04150e" textLength="648" lengthAdjust="spacingAndGlyphs">Dog &amp; Duffer</text><text x="500" y="1066" fill="url(#gold)" stroke="#7d4f0f" stroke-width="2.500" paint-order="stroke" textLength="648" lengthAdjust="spacingAndGlyphs">Dog &amp; Duffer</text></g>
-    <path d="M240 1106h520v4H240z" fill="#dba63a"/>
-    <text x="500" y="1181" font-size="50" fill="#fff3dc">Nobody’s any good.</text>
-    <use href="#shape" filter="url(#paint)" opacity="0.14"/>
+    <!-- The name, in the logo's lettering, and the tagline in small capitals to go with it. -->
+    <g fill="#f7b83c" stroke="#160b05" stroke-width="6" paint-order="stroke"><path d="M232 932h170v8H232zM598 932h170v8H598zM232 1106h222v8H232zM546 1106h222v8H546zM500 1094l17 16-17 16-17-16z"/></g>
+    <image href="pub-sign-the.webp" x="448" y="908" width="104" height="55"/>
+    <g id="name"><image href="pub-sign-name.webp" x="181" y="977" width="638" height="103"/></g>
+    <text x="500" y="1188" font-size="40" fill="#fdeccb" stroke="#160b05" stroke-width="9" stroke-linejoin="round" paint-order="stroke" letter-spacing="1.5"><tspan font-size="54">N</tspan>OBODY’S <tspan font-size="54">A</tspan>NY <tspan font-size="54">G</tspan>OOD.</text>
+    <use href="#shape" filter="url(#paint)" opacity="0.07"/>
   </g>
 </svg>

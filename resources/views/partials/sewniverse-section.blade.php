@@ -1,5 +1,6 @@
 <section id="sewniverse" class="games__universe" aria-labelledby="sewniverse-title">
-    <h2 id="sewniverse-title">The Sewniverse <span class="series-list__tagline">Where Every Thread Leads Somewhere</span></h2>
+    <h2 id="sewniverse-title" class="title">The Sewniverse</h2>
+    <p class="tagline">Where Every Thread Leads Somewhere</p>
     @include('partials.game-icons', ['items' => $sewniverse, 'label' => 'Sewniverse games'])
     <div class="games__summary">
         <p>

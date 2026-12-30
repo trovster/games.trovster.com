@@ -1,5 +1,5 @@
-// Draws the lettering for the Tiny Tarmac button: node scripts/tiny-tarmac-lettering.mjs
-// It is Tiny Tarmac's logo, from ../games/tiny-tarmac/src/ui/logo.ts, without the truck, its boxes and the tagline.
+// Draws the Tiny Tarmac series logo, which is also on its button: node scripts/tiny-tarmac-lettering.mjs
+// It is Tiny Tarmac's logo, from ../games/tiny-tarmac/src/ui/logo.ts, without the truck, the lamppost and the tagline.
 // Needs Playwright's headless Chromium, ImageMagick, and npm i --no-save playwright-core
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
@@ -11,9 +11,8 @@ const root = resolve(import.meta.dirname, '..')
 const game = resolve(root, '../games/tiny-tarmac')
 const { LOGO } = await import(join(game, 'src/ui/logo.ts'))
 const lettering = LOGO
-  .replace(/<g transform="translate\(560 27\)">.*?<\/g>/s, '') // the white edge round the truck
-  .replace(/<g transform="translate\(562 26\)">.*?<\/g>\s*(?=<g transform="translate\(872)/s, '') // the truck
-  .replace(/<text x="500" y="488".*?<\/text>/s, '') // the tagline
+  .replace(/<g transform="translate\(560 27\)">.*?<\/g><path d="M868 196.*?\/>/s, '') // the white edges round the truck and the lamppost
+  .replace(/<g transform="translate\(562 26\)">.*(?=<\/g><\/svg>)/s, '') // the truck, the lamppost and the tagline
 const font = readFileSync(join(game, 'node_modules/@fontsource/barlow/files/barlow-latin-900-italic.woff2')).toString('base64')
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
 const shell = readdirSync(cache).filter(d => d.startsWith('chromium_headless_shell-')).sort().at(-1)

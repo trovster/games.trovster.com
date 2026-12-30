@@ -1,5 +1,6 @@
 <section id="paper-craft" class="games__universe" aria-labelledby="paper-craft-title">
-    <h2 id="paper-craft-title">Paper Craft <span class="series-list__tagline">Make sure you don’t get detention.</span></h2>
+    <h2 id="paper-craft-title" class="title">Paper Craft</h2>
+    <p class="tagline">Make sure you don’t get detention.</p>
     @include('partials.game-icons', ['items' => $paperCraft, 'label' => 'Paper Craft games'])
     <div class="games__summary">
         <p>

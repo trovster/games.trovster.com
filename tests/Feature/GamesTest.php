@@ -110,7 +110,7 @@ final class GamesTest extends TestCase
             self::assertStringContainsString('<a href="https://games.trovster.com/" class="game__back">', $landing);
             self::assertStringContainsString('Back to all games</a>', $landing);
             if ($slug !== 'tiny-tarmac') {
-                self::assertStringContainsString('id="' . $slug . '-title">' . $name . ' <span class="series-list__tagline">', $landing);
+                self::assertStringContainsString('id="' . $slug . '-title" class="title">' . $name . '</h2>', $landing);
                 self::assertSame(count($games), substr_count($landing, '<article class="series-game">'));
                 self::assertSame(count($games), substr_count($landing, 'class="series-game__summary"'));
                 self::assertStringContainsString('width="128" height="128"', $landing);
@@ -233,8 +233,8 @@ final class GamesTest extends TestCase
             'srcset="https://games.trovster.com/img/games/backcountry-run/artwork-600.webp 600w, https://games.trovster.com/img/games/backcountry-run/artwork-1200.webp 1200w, https://games.trovster.com/img/games/backcountry-run/artwork.webp 2400w" sizes="max(100vw, 48rem)" alt="" class="game__artwork" />',
             $html
         );
-        self::assertStringContainsString('<h2 class="game__title">Backcountry Run</h2>', $html);
-        self::assertStringContainsString('<p class="game__summary">An Open-World Driving Experience.</p>', $html);
+        self::assertStringContainsString('<h2 class="title">Backcountry Run</h2>', $html);
+        self::assertStringContainsString('<p class="tagline">An Open-World Driving Experience.</p>', $html);
         self::assertStringContainsString('<meta name="description" content="An open-world buggy game:', $html);
         self::assertStringContainsString('<a href="https://backcountry-run.games.trovster.com" rel="external" class="game__button">', $html);
         self::assertMatchesRegularExpression('/class="game__button">\s*<svg\b[^>]*>.*?<\/svg>\s*Play the Game/s', $html);
@@ -251,8 +251,8 @@ final class GamesTest extends TestCase
         $html = self::page('/tiny-tarmac');
         $kerbAppeal = self::page('/tiny-tarmac/kerb-appeal');
         self::assertStringContainsString('class="game__logo game__logo--left"', $kerbAppeal);
-        self::assertStringContainsString('<h2 class="game__title">Kerb Appeal</h2>', $kerbAppeal);
-        self::assertStringContainsString('<p class="game__summary">A Closed-Road City Racing Game.</p>', $kerbAppeal);
+        self::assertStringContainsString('<h2 class="title">Kerb Appeal</h2>', $kerbAppeal);
+        self::assertStringContainsString('<p class="tagline">A Closed-Road City Racing Game.</p>', $kerbAppeal);
         self::assertStringContainsString('series-hero--page series-hero--tiny-tarmac', $html);
         self::assertSame(3, substr_count($html, 'class="series-game"'));
         foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends'] as $slug) {
@@ -297,8 +297,8 @@ final class GamesTest extends TestCase
         foreach ($pages as $page) {
             $html = (string) file_get_contents($page);
 
-            self::assertMatchesRegularExpression('/<h2 class="game__title">[^<]+<\/h2>/', $html, $page);
-            self::assertMatchesRegularExpression('/<p class="game__summary">[^<]+<\/p>/', $html, $page);
+            self::assertMatchesRegularExpression('/<h2 class="title">[^<]+<\/h2>/', $html, $page);
+            self::assertMatchesRegularExpression('/<p class="tagline">[^<]+<\/p>/', $html, $page);
             self::assertSame(1, preg_match('/<a href="([^"]+)" rel="external" class="game__button">/', $html, $button), $page);
             self::assertSame(1, preg_match('/<img src="data:image\/png;base64,([^"]+)" alt="QR code for /', $html, $code), $page);
             self::assertSame($button[1], (string) new QRCode()->readFromBlob((string) base64_decode($code[1], true)), $page);

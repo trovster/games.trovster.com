@@ -19,18 +19,16 @@
     // 'stitch' => ['The Runaway Stitch', 'You will never catch it', 'a loop of thick red thread with two eyes and a smile'],
 ])
 <section class="characters" aria-labelledby="sewniverse-characters">
-    <h3 id="sewniverse-characters">Meet the characters</h3>
-    <div class="games__disclosure-content">
-        <ul data-models="{{ url('models') }}" data-fabrics="{{ url('img/fabrics') }}">
-            @foreach ($characters as $id => [$name, $line, $alt])
-            <li>
-                <div class="characters__stage" data-character="{{ $id }}" data-name="{{ $name }}" @if (in_array($id, ['scraps', 'earth', 'mars', 'jupiter', 'venus'], true)) data-hangs @endif>
-                    <img src="{{ url("img/characters/{$id}.webp") }}" alt="{{ $name }}, {{ $alt }}." width="560" height="560" loading="lazy" draggable="false" />
-                </div>
-                <h4>{{ $name }}</h4>
-                <p>{{ $line }}</p>
-            </li>
-            @endforeach
-        </ul>
-    </div>
+    <h2 id="sewniverse-characters" class="section-title">Meet the characters</h2>
+    <ul data-models="{{ url('models') }}" data-fabrics="{{ url('img/fabrics') }}">
+        @foreach ($characters as $id => [$name, $line, $alt])
+        <li>
+            <div class="characters__stage" data-character="{{ $id }}" data-name="{{ $name }}" @if (in_array($id, ['scraps', 'earth', 'mars', 'jupiter', 'venus'], true)) data-hangs @endif>
+                <img src="{{ url("img/characters/{$id}.webp") }}" alt="{{ $name }}, {{ $alt }}." width="560" height="560" loading="lazy" draggable="false" />
+            </div>
+            <h3>{{ $name }}</h3>
+            <p>{{ $line }}</p>
+        </li>
+        @endforeach
+    </ul>
 </section>

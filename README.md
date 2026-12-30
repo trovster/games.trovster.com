@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and `pub-sign.mjs`, which draws the Dog & Duffer's sign. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, and `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -39,17 +39,17 @@ The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for t
 
 The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php`. It shows no particular game, so new ones don't date it. Its tiles, `resources/images/tiles.svg`, are also the pattern at the top and bottom of the home page, where they repeat every eight across and two down. After editing them, export `og-tiles.svg`, which tilts and crops them, over `og-tiles.webp` at 700 × 630 on a transparent background, from a browser: ImageMagick tilts them the wrong way.
 
-The Paper Craft, Dog & Duffer and Sewniverse series logos were generated for the large introductions; their source prompts and references are in `docs/series-logos.md`.
+`docs/series-logos.md` says where each series logo comes from, and how to draw it again.
 
 ### Paper Craft's paper toys
 
-The ball, the plane, the lantern and the boat above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, a red Dart from Whoosh's `PlaneView`, an orange Barrel, lit, from Lantern's `LanternView` (its glow is CSS), and a blue Classic from Drift's `BoatView`, without its reflection. Each leaves the page its own way (`resources/js/paper-craft.js`). The ball is lit from where you look, so that turning the picture looks the same as rolling the ball. `lettering.svg`, on the button, uses the letters from Crumple Zone's `brand/make.mjs`, with an A, an F and a T to match.
+The ball, the plane, the lantern and the boat above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, a red Dart from Whoosh's `PlaneView`, an orange Barrel, lit, from Lantern's `LanternView` (its glow is CSS), and a blue Classic from Drift's `BoatView`, without its reflection. Each leaves the page its own way (`resources/js/paper-craft.js`). The ball is lit from where you look, so that turning the picture looks the same as rolling the ball. `lettering.webp`, on the button, has the letters from the logo, in a line.
 
 The newspapers are always visible below the Paper Craft games. Each game's newspaper has a 1050 × 1485 `newspaper.webp` for reading and a 600-pixel-wide `newspaper-600.webp` for the responsive thumbnails. Create the smaller copy from the original with `cwebp -q 75 -m 6 -resize 600 0 newspaper.webp -o newspaper-600.webp`.
 
 ### Tiny Tarmac's truck
 
-The trucks between the Tiny Tarmac game groups come from `source/models/truck.glb`. `resources/js/truck.js` draws them once they are nearly in view, and animates them when clicked. The button's lettering, `source/img/tiny-tarmac/lettering.webp`, is the game's logo without its truck and tagline. Both come from the game, so after changing its truck or logo (`playwright-core` is installed without saving, and the game's folder is beside this one):
+The trucks between the Tiny Tarmac game groups come from `source/models/truck.glb`. `resources/js/truck.js` draws them once they are nearly in view, and animates them when clicked. The series logo, `source/img/tiny-tarmac/lettering.webp`, which is on the button too, is the game's logo without its truck, lamppost and tagline. Both come from the game, so after changing its truck or logo (`playwright-core` is installed without saving, and the game's folder is beside this one):
 
 ```sh
 node scripts/truck.mjs
@@ -67,9 +67,10 @@ node scripts/flat-out.mjs tracks loose-ends   # without a name, all of them
 
 ### The Dog & Duffer's sign
 
-The pub's sign, and the lettering on its button, are drawn in `resources/images/pub-sign.html`. The board and the bracket are separate pictures in `source/img/dog-and-duffer/`, so that the board swings when it's clicked (`resources/js/dog-and-duffer.js`). After editing the drawing (`playwright-core` is installed without saving, and Puck Around's folder, which has the font, is beside this one):
+The pub's sign, and the lettering on its button, are drawn in `resources/images/pub-sign.html`. The dog, the duffer and the name on it are cut out of the series logo by `pub-sign-pieces.py`, so run that first if the logo changes. The board and the bracket are separate pictures in `source/img/dog-and-duffer/`, so that the board swings when it's clicked (`resources/js/dog-and-duffer.js`). After editing the drawing (`playwright-core` is installed without saving, and Puck Around's folder, which has the font, is beside this one):
 
 ```sh
+uv run scripts/pub-sign-pieces.py
 node scripts/pub-sign.mjs
 ```
 

@@ -23,16 +23,18 @@
         </div>
 
         <nav class="games__universes" aria-label="Universes">
-            <a href="#paper-craft" class="mat-button">
-                <img src="{{ url('img/paper-craft/lettering.svg') }}" alt="Paper Craft" width="940" height="128" />
+            <a href="#paper-craft" class="paper-button">
+                <img src="{{ url('img/paper-craft/lettering.webp') }}" alt="Paper Craft" width="934" height="108" />
             </a>
             <a href="#tiny-tarmac" class="tarmac-button">
-                <img src="{{ url('img/tiny-tarmac/lettering.webp') }}" alt="Tiny Tarmac" width="1100" height="481" />
+                <img src="{{ url('img/tiny-tarmac/lettering.webp') }}" alt="Tiny Tarmac" width="1100" height="470" />
             </a>
             <a href="#dog-and-duffer" class="pub-button">
-                <img src="{{ url('img/dog-and-duffer/lettering.webp') }}" alt="Dog &amp; Duffer" width="652" height="121" />
+                <img src="{{ url('img/dog-and-duffer/lettering.webp') }}" alt="Dog &amp; Duffer" width="638" height="103" />
             </a>
-            <a href="#sewniverse" class="felt-button">Sewniverse</a>
+            <a href="#sewniverse" class="felt-button">
+                <img src="{{ url('img/sewniverse/lettering.webp') }}" alt="Sewniverse" width="800" height="142" />
+            </a>
         </nav>
 
         <fieldset class="games__filter" aria-label="Type of game">
@@ -56,7 +58,7 @@
 
     @php($features = [
         ['slug' => 'paper-craft', 'name' => 'Paper Craft', 'logo' => 'img/paper-craft/logo.webp', 'intro' => 'Scrap paper: fold it, crumple it, flick it, float it. Quiet little games set in the same school, with no timers and nothing to unlock.', 'tagline' => 'Make sure you don’t get detention.'],
-        ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/games/tiny-tarmac/logo.webp', 'intro' => 'A big wobbly red truck on small roads. Pick up parcels, make deliveries, take on odd jobs and try your hand at the arcade and racing games.', 'tagline' => 'Mind the lamppost.'],
+        ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/tiny-tarmac/lettering.webp', 'intro' => 'A big wobbly red truck on small roads. Pick up parcels, make deliveries, take on odd jobs and try your hand at the arcade and racing games.', 'tagline' => 'Mind the lamppost.'],
         ['slug' => 'dog-and-duffer', 'name' => 'The Dog & Duffer', 'logo' => 'img/dog-and-duffer/logo.webp', 'intro' => 'A proper English pub, with a patterned carpet, a dog who’s better than you, and a game in every corner. Have a go, blame the cue, and have another.', 'tagline' => 'Nobody’s any good.'],
         ['slug' => 'sewniverse', 'name' => 'The Sewniverse', 'logo' => 'img/sewniverse/logo.webp', 'intro' => 'A universe made by hand from felt, wool, buttons and a lot of thread. Meet its curious characters and explore a new corner in every game.', 'tagline' => 'Where every thread leads somewhere.'],
     ])

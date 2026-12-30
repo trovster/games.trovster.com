@@ -16,9 +16,9 @@
 
         <div class="game__information">
             <div class="game__content">
-                <h2 class="game__title">{{ $page->name() }}</h2>
+                <h2 class="title">{{ $page->name() }}</h2>
                 @if (trim((string) $page->summary) !== '')
-                <p class="game__summary">{{ trim($page->summary) }}</p>
+                <p class="tagline">{{ trim($page->summary) }}</p>
                 @endif
 
                 @yield('content')
@@ -48,7 +48,7 @@
 
         @if ($page->tracks)
         <section class="game__tracks" aria-labelledby="game-tracks">
-            <h2 id="game-tracks">{{ $page->tracksTitle ?? 'Tracks' }}</h2>
+            <h2 id="game-tracks" class="section-title">{{ $page->tracksTitle ?? 'Tracks' }}</h2>
 
             <ul>
                 @foreach ($page->tracks as $track)
@@ -73,7 +73,7 @@
         @if ($screenshots !== [])
         {{-- The project__screenshot-* classes and data-project-screenshot are the hooks for screenshots.js. --}}
         <section class="game__screenshots" aria-labelledby="game-screenshots">
-            <h2 id="game-screenshots">Screenshots</h2>
+            <h2 id="game-screenshots" class="section-title">Screenshots</h2>
 
             <div class="game__gallery">
                 @foreach ($screenshots as $screenshot)

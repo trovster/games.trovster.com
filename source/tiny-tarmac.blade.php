@@ -3,11 +3,11 @@
 <div class="tiny-landing">
 
 @php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
-@include('partials.series-hero', ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/games/tiny-tarmac/logo.webp', 'heading' => 'h1'])
+@include('partials.series-hero', ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/tiny-tarmac/lettering.webp', 'heading' => 'h1'])
 
 <section class="games" aria-labelledby="originals-title">
-    <h2 id="originals-title">The Originals</h2>
-    <p class="lead">A big red truck, tiny tarmac.</p>
+    <h2 id="originals-title" class="title">The Originals</h2>
+    <p class="tagline">A big red truck, tiny tarmac.</p>
     @include('partials.game-icons', ['items' => $originals, 'label' => 'The original games'])
     <div class="games__summary">
         <p>
@@ -31,8 +31,8 @@
 </section>
 
 <section id="odd-jobs" class="games" aria-labelledby="odd-jobs-title">
-    <h2 id="odd-jobs-title">Odd Jobs</h2>
-    <p class="lead">Same truck. Stranger loads.</p>
+    <h2 id="odd-jobs-title" class="title">Odd Jobs</h2>
+    <p class="tagline">Same truck. Stranger loads.</p>
     @include('partials.game-icons', ['items' => $oddJobs, 'label' => 'Odd Jobs games'])
     <div class="games__summary">
         <p>
@@ -55,8 +55,8 @@
 </button>
 
 <section id="arcade" class="games" aria-labelledby="arcade-title">
-    <h2 id="arcade-title">The Arcade</h2>
-    <p class="lead">There’s more than just driving.</p>
+    <h2 id="arcade-title" class="title">The Arcade</h2>
+    <p class="tagline">There’s more than just driving.</p>
     @include('partials.game-icons', ['items' => $arcade, 'label' => 'Arcade games'])
     <div class="games__summary">
         <p>
@@ -85,8 +85,8 @@
 </button>
 
 <section id="flat-out" class="games" aria-labelledby="flat-out-title">
-    <h2 id="flat-out-title">Flat Out</h2>
-    <p class="lead">Same small roads. Far less caution.</p>
+    <h2 id="flat-out-title" class="title">Flat Out</h2>
+    <p class="tagline">Same small roads. Far less caution.</p>
     @include('partials.game-icons', ['items' => $flatOut, 'label' => 'Flat Out games'])
     <div class="games__summary">
         <p>
