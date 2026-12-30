@@ -3,7 +3,7 @@ title: "Tiny Tarmac: Quick Off the Mark"
 tagline: "Blink and you’ve lost."
 categories: [Driving, Racing]
 summary: "A Straight-Line Drag Racing Game."
-tinyTarmacFlatOut: true
+tinyTarmacOffCircuit: true
 url: https://tiny-tarmac-quick-off-the-mark.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac-quick-off-the-mark
 logo: /img/games/tiny-tarmac-quick-off-the-mark/logo.webp
@@ -54,7 +54,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-quick-off-the-mark/screenshot-9.webp
       alt: "The results: Fastest in town, with a time slip comparing reactions, runs and speeds, two stars out of three, and a button for the next strip, Pier Pressure."
 enabled: true
-order: 64
+order: 67
 ---
 Two cars, one straight line, and about eight seconds to be embarrassed in. Hold the
 revs in the green, go when the light does, and change up four times without ending up

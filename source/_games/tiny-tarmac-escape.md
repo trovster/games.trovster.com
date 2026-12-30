@@ -4,6 +4,7 @@ tagline: "Don't get caught!"
 categories: [Driving, Arcade]
 summary: "A Bank Getaway Driving Game."
 tinyTarmac: true
+tinyTarmacOriginal: true
 url: https://tiny-tarmac-escape.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac-escape
 logo: /img/games/tiny-tarmac-escape/logo.webp

@@ -3,7 +3,7 @@ title: "Tiny Tarmac: Beyond the Map"
 tagline: "The road ends. Keep going."
 categories: [Driving, Racing]
 summary: "An Open-World Rally Racing Game."
-tinyTarmacBeyond: true
+tinyTarmacOffCircuit: true
 url: https://tiny-tarmac-beyond-the-map.games.trovster.com
 repository: https://github.com/trovster/tiny-tarmac-beyond-the-map
 logo: /img/games/tiny-tarmac-beyond-the-map/logo.webp

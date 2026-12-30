@@ -1,4 +1,4 @@
-// Takes the cars and the tracks out of Tiny Tarmac's Flat Out games, and the stages out of Beyond the Map:
+// Takes the cars and the tracks out of Tiny Tarmac's Flat Out games, and the strips, stages and arenas out of the ones that are Off the Circuit:
 //   node scripts/flat-out.mjs cars                  one car from each game, as source/models/flat-out.glb, for resources/js/truck.js
 //   node scripts/flat-out.mjs tracks [game] [id]    a picture of every track, as source/img/games/tiny-tarmac-<game>/track-<id>.webp, with a smaller copy, and its outline in the game's Markdown file
 // Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
@@ -13,12 +13,15 @@ const root = resolve(import.meta.dirname, '..')
 // In the order of the games on the page. `world` is the module and the class that builds a track's surroundings.
 const GAMES = {
   'kerb-appeal': { car: 'cheddar', world: ['city/City', 'City'] },
+  'open-wheels': { car: 'monty', world: ['world/World', 'World'] },
+  'silent-running': { car: 'voltaire', world: ['city/City', 'City'] },
   'heavy-traffic': { car: 'ingrid', world: ['city/City', 'City'] },
   'mud-scramble': { car: 'ferret', world: ['venue/Venue', 'Venue'] },
-  'quick-off-the-mark': { car: 'rod', world: ['world/World', 'World'] },
-  'open-wheels': { car: 'monty', world: ['world/World', 'World'] },
   'loose-ends': { car: 'crumpet', world: ['world/World', 'World'] },
-  'beyond-the-map': { world: ['world/World', 'World'] }, // not a Flat Out game, so its car isn't on the race track
+  // Off the Circuit, so their cars aren't on the race track.
+  'beyond-the-map': { world: ['world/World', 'World'] },
+  'quick-off-the-mark': { world: ['world/World', 'World'] },
+  'crush-hour': { world: ['world/World', 'World'] },
 }
 const FLAT_OUT = Object.fromEntries(Object.entries(GAMES).filter(([, { car }]) => car))
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
@@ -43,7 +46,7 @@ const open = async game => {
 
 // Runs in the page. Returns the car's parts as plain numbers: the parts of all six are put in one file afterwards.
 const takeCar = async ({ id, truck }) => {
-  const { Color, Matrix4 } = window.three
+  const { AdditiveBlending, Color, Matrix4 } = window.three // a light under a car would be a black square here
   const { mergeVertices } = await import('/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js')
   const { GLTFExporter } = await import('/node_modules/three/examples/jsm/exporters/GLTFExporter.js')
   const { BufferAttribute, BufferGeometry, Group, Mesh, MeshStandardMaterial } = window.three
@@ -76,7 +79,7 @@ const takeCar = async ({ id, truck }) => {
   const tyre = new Map() // one shape for each pair, or all four
   const add = (to, o, matrix, g = tidy(o.geometry, matrix)) => { const m = new Mesh(g, look(o.material)); m.scale.setScalar(g.userData.step); to.add(m); return m }
   const seen = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true }
-  from.root.traverse(o => { if (o.isMesh && seen(o) && !tyres.has(o) && ![...tyres].some(t => t.getObjectById(o.id)) && o.geometry.attributes.position.count) add(body, o, o.matrixWorld) })
+  from.root.traverse(o => { if (o.isMesh && seen(o) && o.material.blending !== AdditiveBlending && !tyres.has(o) && ![...tyres].some(t => t.getObjectById(o.id)) && o.geometry.attributes.position.count) add(body, o, o.matrixWorld) })
   wheels.forEach((w, i) => {
     const pivot = new Group(), m = w.matrixWorld.elements
     pivot.position.set(m[12], m[13], m[14]); pivot.name = `${id}-wheel-${i}`
@@ -89,7 +92,7 @@ const takeCar = async ({ id, truck }) => {
 }
 
 // Runs in the page. Builds a track with the game's own code, cuts a piece of the land out round it, and takes a picture from above.
-const takeTrack = async ({ world: [file, name], index, strip, open }) => {
+const takeTrack = async ({ world: [file, name], index, strip, open, arena }) => {
   const THREE = window.three
   const [{ Grid }, { Light }, module] = await Promise.all([import('/src/Shapes.ts'), import('/src/game/Mood.ts'), import(`/src/${file}.ts`), import('/src/style.css')])
   await document.fonts.load('italic 900 100px Barlow')
@@ -102,6 +105,9 @@ const takeTrack = async ({ world: [file, name], index, strip, open }) => {
   } else if (open) { // all of the map, up to where the edge of it curls up
     const [{ Stage, EDGE }, { STAGES }] = await Promise.all([import('/src/game/Stage.ts'), import('/src/game/Stages.ts')]), r = EDGE - 1
     def = STAGES[index]; track = new Stage(def); points = [[-r, -r], [r, r]]
+  } else if (arena) { // the wall, and the seats round it
+    const [{ Arena }, { ARENAS }] = await Promise.all([import('/src/game/Arena.ts'), import('/src/game/Arenas.ts')]), [a, b] = ARENAS[index].half
+    def = ARENAS[index]; track = new Arena(def); points = [[-a - 26, -b - 26], [a + 26, b + 26]]
   } else {
     const [{ Track }, { TRACKS }] = await Promise.all([import('/src/game/Track.ts'), import('/src/game/Tracks.ts')])
     def = TRACKS[index]; track = new Track(def)
@@ -109,14 +115,14 @@ const takeTrack = async ({ world: [file, name], index, strip, open }) => {
   }
 
   // The piece of land: a rectangle with round corners.
-  const room = strip || open ? 0 : 27, xs = points.map(p => p[0]), zs = points.map(p => p[1])
+  const room = strip || open || arena ? 0 : 27, xs = points.map(p => p[0]), zs = points.map(p => p[1])
   const x0 = Math.min(...xs) - room, x1 = Math.max(...xs) + room, z0 = Math.min(...zs) - room, z1 = Math.max(...zs) + room
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2, R = strip ? 16 : open ? hx : 42
   const inside = (x, z, by = 0) => { const a = Math.max(0, Math.abs(x - cx) - hx + R), b = Math.max(0, Math.abs(z - cz) - hz + R); return Math.abs(x - cx) < hx - by && Math.abs(z - cz) < hz - by && Math.hypot(a, b) < R - by }
 
   // Whatever stands across the edge is left out whole, not cut in half. Each world makes its meshes from the ground up, so the first set is the ground.
   const { at, meshes } = Grid.prototype
-  let ground = true
+  let ground = !arena // its ground isn't in a grid
   Grid.prototype.at = function (x, z, ...rest) {
     if (inside(x, z, INSET)) return at.call(this, x, z, ...rest)
     this.outside ??= new Grid(this.size)
@@ -136,10 +142,11 @@ const takeTrack = async ({ world: [file, name], index, strip, open }) => {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), scene = new THREE.Scene(), light = new Light(scene, renderer), mood = light.set(def.light)
   renderer.setSize(WIDTH * 2, HEIGHT * 2, false)
   scene.background = null
+  if (arena) { scene.fog = null; built.update(0, 0); floor.push(...built.root.children.slice(0, 2)) }
   if (open) { scene.fog = null; built.update(0, def.flags.map(() => false), new THREE.Vector3(0, 1e4, 0), true) }
   // World.mood in Open Wheels takes only the light, and Pine End has greener trees.
   if (built.mood.length === 1) built.mood(mood.glow); else built.mood(def.place === 'forest' ? 0x86a05c : mood.leaves, mood.glow)
-  if (built.pools) { built.pools.material.transparent = true; built.pools.material.opacity = 0.6 } // from this far up, the light under the lamps would hide the road
+  for (const pool of [built.pools ?? []].flat()) { pool.material.transparent = true; pool.material.opacity = 0.6 } // from this far up, the light under the lamps would hide the road
   scene.add(built.root)
   const matrix = new THREE.Matrix4(), spot = new THREE.Vector3(), none = new THREE.Matrix4().makeScale(0, 0, 0)
   built.root.traverse(o => { if (o.isInstancedMesh && o !== built.pools) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, matrix); spot.setFromMatrixPosition(matrix).applyMatrix4(o.matrixWorld); if (!inside(spot.x, spot.z, 1)) o.setMatrixAt(i, none) } })
@@ -161,6 +168,7 @@ const takeTrack = async ({ world: [file, name], index, strip, open }) => {
     if (open) return { y: Math.max(0, track.land(x, z)), colour: soilOf(x, z) }
     ray.set(new THREE.Vector3(cx + (x - cx) * 0.999, 80, cz + (z - cz) * 0.999), down)
     const hit = ray.intersectObjects(floor, false)[0], c = hit && hit.object.geometry.attributes.color
+    if (hit && !c) return { y: hit.point.y, colour: hit.object.material.color.clone() }
     return hit ? { y: hit.point.y, colour: new THREE.Color(c.getX(hit.face.a), c.getY(hit.face.a), c.getZ(hit.face.a)) } : { y: null, colour: back.clone() }
   })
   // Some places have no ground of their own, only a colour behind them. It goes under any water.
@@ -228,11 +236,11 @@ try {
     console.log(`cars: ${files.map(f => Math.round(f.length / 1024)).join(' + ')}, together ${Math.round(bytes.length / 1024)} KB`)
   } else if (what === 'tracks') {
     await Promise.all(Object.entries(GAMES).filter(([game]) => !only || game === only).map(async ([game, { world }]) => {
-      const page = await open(game), strip = game === 'quick-off-the-mark', whole = game === 'beyond-the-map'
-      const ids = await page.evaluate(async ([strip, whole]) => (strip ? (await import('/src/game/Strips.ts')).STRIPS : whole ? (await import('/src/game/Stages.ts')).STAGES : (await import('/src/game/Tracks.ts')).TRACKS).map(t => t.id), [strip, whole])
+      const page = await open(game), strip = game === 'quick-off-the-mark', whole = game === 'beyond-the-map', arena = game === 'crush-hour'
+      const ids = await page.evaluate(async ([strip, whole, arena]) => (arena ? (await import('/src/game/Arenas.ts')).ARENAS : strip ? (await import('/src/game/Strips.ts')).STRIPS : whole ? (await import('/src/game/Stages.ts')).STAGES : (await import('/src/game/Tracks.ts')).TRACKS).map(t => t.id), [strip, whole, arena])
       for (const [index, each] of ids.entries()) {
         if (id && each !== id) continue
-        const { name, image, small, outline } = await page.evaluate(takeTrack, { world, index, strip, open: whole })
+        const { name, image, small, outline } = await page.evaluate(takeTrack, { world, index, strip, open: whole, arena })
         const file = Buffer.from(image, 'base64'), path = join(root, `source/img/games/tiny-tarmac-${game}/track-${each}`), about = join(root, `source/_games/tiny-tarmac-${game}.md`)
         writeFileSync(`${path}.webp`, file)
         writeFileSync(`${path}-800.webp`, Buffer.from(small, 'base64'))

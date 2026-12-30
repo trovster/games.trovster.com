@@ -11,7 +11,7 @@ const pitch = 55 * Math.PI / 180 // how high the camera looks down from; the roa
 const edge = lane + 4.6 // from the end of the road to the middle of the truck, when it stops there: room to turn round
 const wheel = 0.52 // radius of a tyre
 const steer = 0.6 // how far the front wheels turn, going round
-const steps = [5.7, 5.6, 4.7, 4.9, 4.8] // on the race track, from the middle of one car to the next: Cheddar, Ingrid, Ferret, Rod, Monty and Crumpet
+const steps = [4.8, 4.8, 5.6, 5.6, 4.7] // on the race track, from the middle of one car to the next: Cheddar, Monty, Voltaire, Ingrid, Ferret and Crumpet
 const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
 
 /** An empty stage, lit and seen from above, as wide as the page: `fit` makes it so again, and returns how far the edge is from the middle. */

@@ -18,6 +18,7 @@ const GAMES = {
   'tiny-tarmac-airport': { land: [-15, -15, 285, 185] },
   'tiny-tarmac-circus': { land: [-15, -15, 265, 185] },
   'tiny-tarmac-construction': { land: [-15, -15, 265, 205] },
+  'tiny-tarmac-dinosaur-park': { land: [-15, -15, 285, 190] },
   'tiny-tarmac-escape': { worlds: [
     { name: 'city', level: 0, land: [-20, -20, 200, 160] },
     { name: 'desert', level: 2, land: [-20, -20, 280, 180], low: true },

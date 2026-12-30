@@ -54,8 +54,8 @@ return [
             'anchor' => static fn (PageVariable $game): string => match (true) {
                 $game->tinyTarmacArcade === true => '#arcade',
                 $game->tinyTarmacFlatOut === true => '#flat-out',
-                $game->tinyTarmacBeyond === true => '#beyond-the-map',
-                $game->name() !== $game->title => '#odd-jobs',
+                $game->tinyTarmacOffCircuit === true => '#off-the-circuit',
+                $game->name() !== $game->title && $game->tinyTarmacOriginal !== true => '#odd-jobs',
                 default => '',
             },
             'introduction' => static fn (PageVariable $game): string => Str::before($game->getContent(), '<ul>')

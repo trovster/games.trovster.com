@@ -2,7 +2,7 @@
 @php([$paperCraft, $others] = $others->partition(fn ($game) => $game->paperCraft === true))
 @php([$tinyTarmac, $others] = $others->partition(fn ($game) => $game->tinyTarmac === true))
 @php([$tinyTarmacFlatOut, $others] = $others->partition(fn ($game) => $game->tinyTarmacFlatOut === true))
-@php([$tinyTarmacBeyond, $others] = $others->partition(fn ($game) => $game->tinyTarmacBeyond === true))
+@php([$tinyTarmacOffCircuit, $others] = $others->partition(fn ($game) => $game->tinyTarmacOffCircuit === true))
 @php([$tinyTarmacArcade, $others] = $others->partition(fn ($game) => $game->tinyTarmacArcade === true))
 @php([$dogAndDuffer, $others] = $others->partition(fn ($game) => $game->dogAndDuffer === true))
 <x-layout :$page>

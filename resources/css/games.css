@@ -1764,7 +1764,6 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 .tiny-landing {
     --arcade-background: #2a2350;
     --flat-out-background: #12382c;
-    --beyond-background: #4a2c1a;
     overflow: clip;
     @media (min-width: 87.5rem) { .games > :not(.games__lists) { margin-inline: 0; } }
     /* Home page: a list of games, with their icons first. */
@@ -1779,19 +1778,16 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         --game-background: var(--arcade-background);
     }
 
-    #flat-out {
+    #flat-out,
+    #off-the-circuit {
         --game-background: var(--flat-out-background);
     }
 
-    #beyond-the-map {
-        --game-background: var(--beyond-background);
-
-        .games__icons { margin-block-end: 2rem; } /* the other sections have some words in between */
-    }
+    #off-the-circuit .games__icons { margin-block-end: 2rem; } /* the other sections have some words in between */
 
     #arcade,
     #flat-out,
-    #beyond-the-map {
+    #off-the-circuit {
         max-inline-size: none;
         padding-inline: max(1.5rem, 50% - 34.5rem); /* half of 72rem, without its padding: in line with the section above */
         background-color: var(--game-background);

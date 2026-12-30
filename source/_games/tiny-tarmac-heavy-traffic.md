@@ -53,7 +53,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-heavy-traffic/screenshot-9.webp
       alt: "The results: first place, two stars out of three, the finishing order, the worst wobble, and a button for the next track, Loose Fillings."
 enabled: true
-order: 62
+order: 63
 ---
 The big red truck has finally put its boxes down, and gone racing. Six trucks, closed
 roads, and somebody has left the water running. Go into a corner too fast and two of

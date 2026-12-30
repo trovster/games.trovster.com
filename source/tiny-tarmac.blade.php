@@ -2,7 +2,7 @@
 <x-layout :$page title="Tiny Tarmac | Games by Trevor Morris" description="One wobbly red truck, a town full of lampposts, and small roads. Deliveries, odd jobs, puzzles and racing, all in one little world. Free to play in the browser." image="img/tiny-tarmac/og-image.jpg" large-image style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
 <div class="tiny-landing">
 
-@php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut, '#beyond-the-map' => $beyond] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
+@php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut, '#off-the-circuit' => $offCircuit] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
 @include('partials.series-hero', ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/tiny-tarmac/lettering.webp', 'heading' => 'h1'])
 
 <section class="games" aria-labelledby="tiny-tarmac-title">
@@ -14,7 +14,7 @@
                 <p>
                     There was one truck, one small town, and one game about not hitting things. Then the truck found
                     other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
-                    Now there are {{ $tarmacGames->count() }} games, in five sections, and more on the way.
+                    Now there are {{ $tarmacGames->count() }} games, in four sections, and more on the way.
                 </p>
                 <p>
                     They all share the same small roads, so start anywhere.
@@ -32,10 +32,9 @@
     <ul class="tiny-sections">
         @foreach ([
             ['originals', 'The Originals', 'One wobbly red truck, too many boxes, and a town full of lampposts. This is where it all began.', $originals, '#6f231d', '#df3b30'],
-            ['odd-jobs', 'Odd Jobs', 'The same truck, with stranger loads: sheep, elephants, snow, and a delivery to the moon.', $oddJobs, '#4f3f22', '#ffbe3d'],
+            ['odd-jobs', 'Odd Jobs', 'The same truck, with stranger loads: sheep, elephants, dinosaurs, and a delivery to the moon.', $oddJobs, '#4f3f22', '#ffbe3d'],
             ['arcade', 'The Arcade', 'Puzzles from the rest of the job. Pack the truck, sort the parcels, and build the bridge.', $arcade, '#2a2350', '#8f7fe8'],
-            ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and round the houses.', $flatOut, '#12382c', '#3fae7a'],
-            ['beyond-the-map', 'Beyond the Map', 'Where the road ends. Six wild stages, one compass, and no arrow to follow.', $beyond, '#4a2c1a', '#ff9447'],
+            ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and over other people’s cars.', $flatOut->concat($offCircuit), '#12382c', '#3fae7a'],
         ] as [$anchor, $name, $about, $items, $colour, $line])
         <li>
             <a href="#{{ $anchor }}" style="--section-background: {{ $colour }}; --section-line: {{ $line }}">
@@ -85,8 +84,8 @@
     <div class="games__summary">
         <p>
             There’s work at an airport, a movie studio, a circus, a harbour and a farm, snow to clear, bins to
-            empty, and the odd bank job. There’s even a round on the moon. It’s the same truck, and
-            it’s just as hard to steer.
+            empty, and dinosaurs to feed without waking the big one. There’s even a round on the moon. It’s the
+            same truck, and it’s just as hard to steer.
         </p>
     </div>
 
@@ -142,7 +141,11 @@
         </p>
         <p>
             Kerb Appeal is first off the line: six sports cars, and a city that’s shut for the afternoon. Put two
-            wheels on the kerbs to fill your boost. <strong>Ready when you are…</strong>
+            wheels on the kerbs to fill your boost.
+        </p>
+        <p>
+            Choose your rivals before you start. Polite ones wait for you, pushy ones use a gap, and rude ones make
+            a gap. There’s a star for beating each. <strong>Ready when you are…</strong>
         </p>
     </div>
 
@@ -156,18 +159,19 @@
     </div>
 </section>
 
-<section id="beyond-the-map" class="games" aria-labelledby="beyond-the-map-title">
-    <h2 id="beyond-the-map-title" class="title">Beyond the Map</h2>
-    <p class="tagline">The road ends. Keep going.</p>
-    @include('partials.game-icons', ['items' => $beyond, 'label' => 'Beyond the Map'])
+{{-- Flat Out's other games, in its colour and counted with it, until there are enough of them for a section each. --}}
+<section id="off-the-circuit" class="games" aria-labelledby="off-the-circuit-title">
+    <h2 id="off-the-circuit-title" class="title">Off the Circuit</h2>
+    <p class="tagline">Not a lap between them.</p>
+    @include('partials.game-icons', ['items' => $offCircuit, 'label' => 'Off the Circuit games'])
 
-    @foreach ($beyond as $game)
+    @foreach ($offCircuit as $game)
     <article class="series-game">
         @include('partials.tarmac-game-card')
         <div class="series-game__introduction">
             <h3>{{ $game->name() }}</h3>
             <p class="series-game__summary">{{ $game->subtitle() }}</p>
-            {!! $game->introduction() !!}
+            {!! $game->shortIntroduction() !!}
         </div>
     </article>
     @endforeach
