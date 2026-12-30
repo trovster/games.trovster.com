@@ -905,6 +905,11 @@ main:has(.paper-toys, .felt-rocket) {
     aspect-ratio: 3 / 2; /* it's longer than it's tall, so the empty top of its square picture is cut off */
     overflow: hidden;
 
+    /* Below the words, with as much space above it as below: they have a margin already. */
+    @media (width < 45rem) {
+        margin-block: -2.5rem 2rem;
+    }
+
     img,
     canvas {
         inset-block-start: auto;

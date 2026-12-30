@@ -24,7 +24,7 @@
         </div>
 
         {{-- js/characters.js swaps the picture for the truck itself, which you can turn, like the Sewniverse's characters. --}}
-        <div class="characters__stage big-red" data-character="truck" data-name="Big Red" data-front="0.7">
+        <div class="characters__stage big-red" data-character="truck" data-name="Big Red" data-front="-0.7">
             <img src="{{ url('img/characters/truck.webp') }}" alt="Big Red, a big red truck with five parcels piled on the back." width="560" height="560" draggable="false" />
         </div>
     </div>
