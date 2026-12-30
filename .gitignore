@@ -13,3 +13,9 @@ npm-debug.log
 hot
 .env
 IDEA.md
+
+# skills/brag
+.agents/skills
+.claude/skills
+skills-lock.json
+/brag-output/

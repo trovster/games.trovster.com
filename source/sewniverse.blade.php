@@ -1,0 +1,10 @@
+@php($sewniverse = $games->filter(fn ($game) => $game->sewniverse === true))
+<x-layout :$page title="The Sewniverse | Games by Trevor Morris" style="--game-background: #243e4a; --game-text: #fff8e9; --game-accent: #ffd493;">
+    @include('partials.series-hero', ['slug' => 'sewniverse', 'name' => 'The Sewniverse', 'logo' => 'img/sewniverse/logo.webp', 'heading' => 'h1'])
+    <section class="games series-list"><div class="games__lists">
+        @include('partials.sewniverse-section')
+    </div></section>
+    @push('scripts')
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
+    @endpush
+</x-layout>

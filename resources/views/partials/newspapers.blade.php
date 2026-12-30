@@ -1,8 +1,5 @@
-<details class="newspapers">
-    <summary>
-        <h3 id="paper-craft-newspapers">Read the newspapers</h3>
-        <span class="newspapers__toggle"><x-icon name="arrow-down-01" /></span>
-    </summary>
+<section class="newspapers" aria-labelledby="paper-craft-newspapers">
+    <h3 id="paper-craft-newspapers">Read the newspapers</h3>
     <div class="games__disclosure-content">
         <ul>
             @php($slugs = $paperCraft->map(fn ($game) => \Illuminate\Support\Str::slug($game->title))->values())
@@ -39,4 +36,4 @@
             @endforeach
         </ul>
     </div>
-</details>
+</section>

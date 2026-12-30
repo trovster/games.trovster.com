@@ -1,4 +1,9 @@
-@import "@fontsource-variable/grandstander/index.css";
+@font-face { font-family: Barlow; font-style: normal; font-weight: 300; font-display: swap; src: url('../fonts/barlow-latin-300-normal.woff2') format('woff2'); }
+@font-face { font-family: Barlow; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/barlow-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Barlow; font-style: normal; font-weight: 600; font-display: swap; src: url('../fonts/barlow-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: Barlow; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/barlow-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: Barlow; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/barlow-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: Barlow; font-style: italic; font-weight: 900; font-display: swap; src: url('../fonts/barlow-latin-900-italic.woff2') format('woff2'); }
 
 *,
 *::before,
@@ -27,8 +32,15 @@ body {
     margin: 0;
     background-color: var(--game-background);
     color: var(--game-text);
-    font-family: system-ui, sans-serif;
+    font-family: Barlow, system-ui, sans-serif;
     line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }
 
 img {
@@ -38,6 +50,10 @@ img {
 
 a {
     color: var(--game-accent);
+
+    &:is(:hover, :focus-visible) {
+        text-decoration: none;
+    }
 }
 
 h1,
@@ -82,19 +98,17 @@ svg {
         }
     }
 
-    body:has(.game__hero) & {
+    body:has(.game__hero, .series-hero--page) & {
         position: absolute;
         inset-block-start: 0;
         inset-inline: 0;
-        z-index: 1;
+        z-index: 3;
         text-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
     }
 }
 
 .games-header__logo > span:first-child,
 .games__top,
-.characters__toggle,
-.newspapers__toggle,
 .popover__button {
     display: grid;
     inline-size: 2.75rem;
@@ -108,8 +122,7 @@ svg {
 /* A tile from the share image, in a new colour each time: js/tiles.js picks it, and says when. */
 .games-header__logo[data-tile] > span:first-child,
 .games__top[data-tile],
-.popover__button[data-tile],
-[data-tile] > :is(.characters__toggle, .newspapers__toggle) {
+.popover__button[data-tile] {
     border-color: var(--game-text);
     background-color: var(--tile-background);
     color: var(--tile-text);
@@ -236,7 +249,7 @@ body:has(.games-tiles) {
     gap: 0.75rem;
     list-style: none;
     margin: 1.5rem 0 0;
-    max-width: 65ch;
+    max-width: 37.25rem; /* eight 4rem icons and seven 0.75rem gaps */
     padding: 0;
 
     img {
@@ -276,6 +289,12 @@ body:has(.games-tiles) {
     strong {
         text-wrap: nowrap;
     }
+}
+
+.games__summary--intro,
+.series-list .games__summary,
+.tiny-landing .games__summary {
+    font-size: clamp(1.125rem, 2vw, 1.25rem);
 }
 
 /* A button for each universe, which scrolls to its section. */
@@ -402,7 +421,7 @@ body:has(.games-tiles) {
     background-blend-mode: soft-light;
     box-shadow: inset 0 2px 2px rgb(255 255 255 / 0.6), inset 0 -4px 6px rgb(0 0 0 / 0.14), 0 3px 0 rgb(0 0 0 / 0.22), 0 7px 16px rgb(0 0 0 / 0.34);
     color: #4a1a26;
-    font: 800 calc(1.5625 * var(--unit))/1.35 "Grandstander Variable", system-ui, sans-serif;
+    font: 800 calc(1.5625 * var(--unit))/1.35 Barlow, system-ui, sans-serif;
 
     &::after {
         content: "";
@@ -478,7 +497,7 @@ body:has(.games-tiles) {
 
 /* Back to the top of the page. */
 .games__top {
-    margin: 2rem auto 0;
+    margin: 2rem 0 0 auto;
 
     &:focus-visible {
         outline: 2px solid var(--game-text);
@@ -512,7 +531,7 @@ body:has(.games-tiles) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    :root:has(.games__top) {
+    :root:has(.games__top, .games__universes) {
         scroll-behavior: smooth;
     }
 }
@@ -714,7 +733,8 @@ main:has(.paper-toys) {
         inline-size: clamp(14rem, 30vw, 21rem);
         margin: 0 0 2rem 2.5rem;
 
-        ~ .games__grid {
+        ~ .games__grid,
+        ~ .series-games {
             clear: both;
         }
     }
@@ -745,55 +765,10 @@ main:has(.paper-toys) {
     84% { transform: rotateX(-3deg); }
 }
 
-/* The Paper Craft newspapers and Sewniverse characters start folded away. */
+/* The newspapers and characters are always visible on their series pages. */
 .characters,
 .newspapers {
     margin-block-start: 3rem;
-
-    summary {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-        inline-size: fit-content;
-        margin-inline: auto;
-        list-style: none;
-        cursor: pointer;
-
-        @media (min-width: 45rem) {
-            flex-direction: row;
-            margin-inline: 0;
-        }
-
-        @media (min-width: 87.5rem) {
-            :is(.characters__toggle, .newspapers__toggle) {
-                position: absolute;
-                inset-inline-start: -3.75rem;
-            }
-        }
-
-        &::-webkit-details-marker {
-            display: none;
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--game-text);
-            outline-offset: 0.5rem;
-        }
-
-        svg {
-            transition: rotate 0.2s var(--game-ease);
-        }
-    }
-
-    &[open]:not([data-animating="closing"]) summary svg {
-        rotate: 180deg;
-    }
-
-    &[data-animating] > .games__disclosure-content {
-        overflow: clip;
-    }
 
     h3 {
         margin: 0;
@@ -802,10 +777,6 @@ main:has(.paper-toys) {
         line-height: 1.1;
         scroll-margin-block-start: 2rem;
     }
-}
-
-.games__disclosure-content {
-    display: flow-root;
 }
 
 .newspapers ul {
@@ -1008,7 +979,7 @@ main:has(.paper-toys) {
         transition: background-color 0.3s var(--game-ease);
     }
 
-    &:is(:hover, :focus-visible) {
+    &:any-link:is(:hover, :focus-visible) {
         z-index: 1;
         scale: var(--game-card-zoom);
 
@@ -1200,7 +1171,7 @@ main:has(.paper-toys) {
     font-size: 1.125rem;
 
     @media (min-width: 48rem) {
-        grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
+        grid-template-columns: minmax(0, 1fr) max-content;
     }
 }
 
@@ -1208,12 +1179,19 @@ main:has(.paper-toys) {
     margin-block-start: 0;
 }
 
+.game__title,
+.game__summary,
+.game__screenshots h2,
+.series-list .games__universe > h2,
+.tiny-landing .games > h2,
+.tiny-landing .lead {
+    margin: 0;
+    font: italic 900 clamp(1.75rem, 5vw, 2.75rem)/1.1 Barlow, system-ui, sans-serif;
+    text-wrap: balance;
+}
+
 .game__summary {
     color: var(--game-accent);
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-    font-weight: 300;
-    line-height: 1.1;
-    text-wrap: balance;
 }
 
 /* As wide as the button, which the QR code then fills. */
@@ -1239,13 +1217,21 @@ main:has(.paper-toys) {
 }
 
 .game__button {
-    padding: 1rem clamp(1rem, 5vw, 1.75rem);
-    border-radius: 0.25rem;
+    padding: 0.75rem 1.25rem;
+    border: 0.25rem solid var(--game-accent);
     background-color: var(--game-accent);
     color: var(--game-background);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font: italic 900 1.5rem/1.2 Barlow, system-ui, sans-serif;
     transition: scale 0.2s var(--game-ease);
+
+    svg {
+        inline-size: 1.5rem;
+        block-size: 1.5rem;
+    }
+
+    svg path {
+        stroke-width: 2.5;
+    }
 
     &:is(:hover, :focus-visible) {
         scale: 1.05;
@@ -1276,16 +1262,14 @@ main:has(.paper-toys) {
 
 .game__code {
     margin-block-start: 1rem;
-
-    &:is(:hover, :focus-visible) {
-        text-decoration: underline;
-    }
+    text-decoration: underline;
 }
 
 .game__screenshots {
     padding-block-start: 0;
 
     h2 {
+        margin-block-end: 1rem;
         font-size: 1.75rem;
     }
 }
@@ -1467,5 +1451,425 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
     *::before,
     *::after {
         transition: none !important;
+    }
+}
+
+
+body:has(.series-hero--page) .games-header { color: #fff; }
+body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem; }
+
+/* The collection introductions use the series mark and colours. */
+.series-features {
+    padding-block-end: calc(var(--games-tile) * 1.5 + 1rem);
+}
+
+.series-feature {
+    --series-background: #47382d;
+    --series-text: #fff8e9;
+    --series-accent: #ffdb94;
+    --series-inset: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    background: var(--series-background);
+    color: var(--series-text);
+}
+
+.series-feature--tiny-tarmac { --series-background: #26272d; --series-accent: #ffbe3d; }
+.series-feature--dog-and-duffer { --series-background: #5c2030; --series-accent: #f5ce74; }
+
+.series-feature--sewniverse { --series-background: #243e4a; --series-accent: #ffd493; }
+
+.series-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-block-size: clamp(12rem, 20vw, 23rem);
+    padding: 0 max(1.5rem, calc((100% - 69rem) / 2));
+    background: var(--series-background, var(--game-background));
+}
+
+.series-hero--page { --series-background: var(--game-background); min-block-size: 0; padding-block: 6.5rem 0; }
+.series-hero__logo { position: relative; z-index: 2; inline-size: min(40%, 25rem); margin: 0; }
+.series-hero__logo img { inline-size: 100%; block-size: auto; }
+.series-hero__logo a {
+    display: block;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 0.25rem; }
+}
+.series-hero--dog-and-duffer .series-hero__logo { inline-size: min(36%, 22rem); }
+.series-hero--sewniverse .series-hero__logo { inline-size: min(45%, 28rem); }
+
+@keyframes series-logo { from { opacity: 0; scale: 0.9; translate: 0 1.5rem; } }
+
+/* A series lists each game with the same alternating layout as Tiny Tarmac's originals. */
+.series-list {
+    padding-block: 0 4rem;
+
+    .games__universe { margin-block-start: 1.25rem; }
+}
+
+.series-list .games__icons,
+.tiny-landing .games__icons {
+    display: grid;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    grid-template-columns: repeat(5, minmax(0, 5.5rem));
+    max-width: none;
+
+    img { width: 100%; height: auto; box-shadow: 0 0 0 1px rgb(255 246 228 / 0.2); }
+}
+
+.series-list .games__icons--six {
+    grid-template-columns: repeat(6, minmax(0, 5.5rem));
+
+    @media (max-width: 25rem) {
+        gap: 0.25rem;
+        margin-inline: -0.5rem;
+    }
+}
+
+.series-list__tagline {
+    display: block;
+    color: var(--game-accent);
+}
+
+.series-game {
+    display: grid;
+    gap: 1rem 2rem;
+    align-items: center;
+
+    & + .series-game { margin-block-start: 2.5rem; }
+
+    @media (min-width: 45rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        &:nth-of-type(even) .game-card { order: 1; }
+    }
+}
+
+.series-game__introduction {
+    h3, .series-game__summary { margin: 0; font: italic 900 1.5rem/1.2 Barlow, system-ui, sans-serif; text-wrap: balance; }
+    .series-game__summary { color: var(--game-accent); }
+    .series-game__summary ~ p { margin-block: 0.5rem 0; }
+}
+
+.game__navigation {
+    display: flex;
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding: 0 1.5rem;
+    align-items: center;
+    gap: 1rem;
+
+    .games__top { margin: 0 0 0 auto; }
+}
+
+.series__navigation {
+    margin-block-start: 2rem;
+    padding-inline: 0;
+}
+
+.game__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0;
+    color: var(--game-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+
+    &:is(:hover, :focus-visible) { text-decoration: none; }
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 0.25rem; }
+}
+
+.series-feature__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 100%;
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding: 0 var(--series-inset) 3rem;
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+
+    p { max-inline-size: 65ch; margin: 0 0 1.25rem; }
+}
+
+.series-feature__tagline { margin: 0; color: var(--series-accent); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; line-height: 1.2; }
+.series-feature__button {
+    --button-background: #ffbe3d;
+    --button-text: #26272d;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-start: auto;
+    padding: 0.7rem 1.25rem;
+    border: 2px solid var(--button-background);
+    background: var(--button-background);
+    color: var(--button-text);
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+
+    span { display: flex; align-items: center; }
+    svg { inline-size: 1.5rem; block-size: 1.5rem; }
+    svg path { stroke-width: 2.5; }
+
+    &:is(:hover, :focus-visible) { background: var(--button-text); color: var(--button-background); }
+    &:focus-visible { outline: 2px solid var(--series-text); outline-offset: 0.25rem; }
+}
+
+.series-feature .series-hero {
+    inline-size: 100%;
+    max-inline-size: 72rem;
+    min-block-size: 0;
+    margin-inline: auto;
+    padding: 3.5rem var(--series-inset) 1.25rem;
+}
+
+.series-feature .series-hero__logo a {
+    img { transition: scale 0.25s var(--game-ease), translate 0.25s var(--game-ease); }
+
+    &:is(:hover, :focus-visible) img {
+        scale: 1.12;
+        translate: 0 -0.5rem;
+    }
+}
+
+@media (max-width: 51.99rem) {
+    .series-feature .series-hero { justify-items: center; padding-block-start: 4.5rem; }
+    .series-feature .series-hero__logo { inline-size: min(60%, 20rem); }
+    .series-feature__body { align-items: center; text-align: center; }
+}
+
+@media (min-width: 52rem) {
+    .series-features {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .series-feature { --series-inset: clamp(2rem, 4vw, 5rem); }
+    .series-feature .series-hero { container-type: inline-size; }
+    .series-feature .series-hero__logo { inline-size: 100%; }
+    .series-feature .series-hero__logo img { inline-size: auto; block-size: min(9.5rem, 32cqi); }
+}
+
+@media (max-width: 40rem) {
+    .series-hero__logo, .series-hero--dog-and-duffer .series-hero__logo, .series-hero--sewniverse .series-hero__logo { inline-size: min(60%, 20rem); }
+}
+
+.series-hero--page .series-hero__logo {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+}
+
+.series-hero--page .series-hero__logo img {
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: 250px;
+}
+
+/* Tiny Tarmac landing page. Shared lists, cards and typography use the styles above. */
+.tiny-landing {
+    --arcade-background: #2a2350;
+    --flat-out-background: #12382c;
+    overflow: clip;
+    @media (min-width: 87.5rem) { .games > :not(.games__lists) { margin-inline: 0; } }
+    .lead { color: var(--game-accent); }
+    /* Home page: a list of games, with their icons first. */
+    .games {
+        max-inline-size: 72rem;
+        margin-inline: auto;
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    /* Their colours run to both sides of the page, from the middle of the road or the track above. */
+    #arcade {
+        --game-background: var(--arcade-background);
+    }
+
+    #flat-out {
+        --game-background: var(--flat-out-background);
+    }
+
+    #arcade,
+    #flat-out {
+        max-inline-size: none;
+        padding-inline: max(1.5rem, 50% - 34.5rem); /* half of 72rem, without its padding: in line with the section above */
+        background-color: var(--game-background);
+    }
+
+    /* Between the driving games and the Arcade ones: a road from one side of the page to the other, with the truck on it. It drives to the other end when it's clicked, turns round, and comes back on the next click (js/truck.js). */
+    .truck {
+        position: relative;
+        display: block;
+        inline-size: 100%;
+        block-size: clamp(8rem, 22vw, 13.5rem);
+        padding: 0;
+        border: 0;
+        background: linear-gradient(var(--truck-above, transparent) 50%, var(--truck-below, var(--arcade-background)) 50%);
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+
+        /* The road, two lanes wide: the camera in js/truck.js is set so that it lines up with where the truck drives. */
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 22% 0;
+            background:
+                repeating-linear-gradient(90deg, #f3ead6 0 2rem, transparent 0 4rem) 0 50% / 100% 0.25rem no-repeat,
+                linear-gradient(#f3ead6, #f3ead6) 0 0.4rem / 100% 2px no-repeat,
+                linear-gradient(#f3ead6, #f3ead6) 0 calc(100% - 0.4rem) / 100% 2px no-repeat,
+                #34353d;
+            box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.2), 0 3px 0 #1b1c20, 0 7px 16px rgb(0 0 0 / 0.34);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--game-text);
+            outline-offset: -0.75rem; /* inside, as its ends are at the edges of the screen */
+        }
+
+        /* It needs JavaScript and WebGL, so it only shows with them. */
+        @media (scripting: none) {
+            display: none;
+        }
+
+        canvas {
+            position: relative;
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            opacity: 0; /* until the truck has loaded */
+            transition: opacity 0.3s;
+        }
+
+        &.truck--ready canvas {
+            opacity: 1;
+        }
+    }
+
+    /* The same, between the Arcade games and Flat Out, as a race track: kerbs along both sides, and the finish line where the cards end. The truck goes off the right of the screen, and comes back on from the left. */
+    .truck--race {
+        --truck-above: var(--arcade-background);
+        --truck-below: var(--flat-out-background);
+
+        &::before {
+            --kerb: repeating-linear-gradient(90deg, #d8352c 0 1.5rem, #f3ead6 0 3rem);
+
+            background:
+                var(--kerb) 0 0 / 100% 0.6rem no-repeat,
+                var(--kerb) 0 100% / 100% 0.6rem no-repeat,
+                #34353d;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset-block: calc(22% + 0.6rem);
+            inset-inline-end: max(1.5rem, 50% - 34.5rem);
+            inline-size: 1.5rem;
+            background: conic-gradient(#f3ead6 25%, #1d1e23 0 50%, #f3ead6 0 75%, #1d1e23 0) 0 0 / 1rem 1rem;
+        }
+
+        canvas {
+            z-index: 1; /* over the line */
+        }
+    }
+
+    /* Tiny Tarmac cards use a darker border and align their logos to the left. */
+    .game-card {
+        --game-card-border: color-mix(in srgb, var(--game-background), #000 45%);
+        place-items: center start;
+
+        &::before { background-color: var(--game-card-border); }
+        &:any-link:is(:hover, :focus-visible)::before { background-color: var(--game-accent); }
+    }
+
+    .game-card__logo { inline-size: 60%; }
+
+    .game-card__name,
+    .race-card__soon {
+        position: absolute;
+        margin: 0;
+        inset-block-end: 0;
+        inset-inline-start: 0;
+        padding: 0.35rem 0.9rem 0.5rem 0.75rem;
+        background-color: var(--game-card-border);
+        color: var(--game-text);
+        font: italic 900 1.125rem/1.2 Barlow, system-ui, sans-serif;
+        transition: background-color 0.3s var(--game-ease), color 0.3s var(--game-ease);
+
+    }
+
+    .game-card:any-link:is(:hover, :focus-visible) .game-card__name {
+        background-color: var(--game-accent);
+        color: var(--game-background);
+    }
+
+    /* A game that isn't out yet: no link, and its logo is drawn here, like the Arcade ones, until it has its own. */
+    .race-card {
+        container-type: inline-size;
+
+        .game-card__artwork {
+            background-color: var(--race-colour);
+        }
+    }
+
+    .race-card__soon {
+        inset-block: 0.5rem auto; /* inside the border */
+        inset-inline: auto 0.5rem;
+        padding: 0.35rem 0.75rem 0.5rem;
+        background-color: var(--game-accent);
+        color: var(--game-background);
+    }
+
+    @container (inline-size < 30rem) {
+        .race-card__soon {
+            font-size: 0.875rem;
+        }
+    }
+
+    .race-card__logo {
+        position: relative;
+        inline-size: 60%;
+        font: italic 900 4.75cqi/1 Barlow, system-ui, sans-serif;
+        text-align: center;
+        filter: drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 0.5));
+
+        h3 {
+            margin: 0;
+            font: inherit;
+        }
+
+        img {
+            inline-size: 100%;
+            block-size: auto;
+        }
+
+        span {
+            position: relative;
+            display: inline-block;
+            margin-block-start: -0.45em;
+            padding: 0.2em 0.5em 0.15em;
+            border: 0.16em solid #26272d;
+            outline: 0.2em solid #fff;
+            background-color: var(--race-colour);
+            color: #26272d;
+            text-transform: uppercase;
+            transform: rotate(-3deg) skewX(-6deg);
+            white-space: nowrap;
+        }
+
+        p {
+            margin: 0.9em 0 0;
+            font-size: max(0.8rem, 2.9cqi);
+            -webkit-text-stroke: 0.3em #26272d;
+            paint-order: stroke fill;
+            rotate: -3deg;
+            white-space: nowrap;
+        }
     }
 }

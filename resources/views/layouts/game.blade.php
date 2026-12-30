@@ -16,6 +16,7 @@
 
         <div class="game__information">
             <div class="game__content">
+                <h2 class="game__title">{{ $page->name() }}</h2>
                 @if (trim((string) $page->summary) !== '')
                 <p class="game__summary">{{ trim($page->summary) }}</p>
                 @endif
@@ -108,6 +109,20 @@
         @endpush
         @endif
 
-        <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
+        @php($series = match (true) {
+            $page->paperCraft === true => ['paper-craft', 'Paper Craft'],
+            $page->dogAndDuffer === true => ['dog-and-duffer', 'The Dog & Duffer'],
+            $page->sewniverse === true => ['sewniverse', 'The Sewniverse'],
+            str_starts_with($page->getFilename(), 'tiny-tarmac') => ['tiny-tarmac', 'Tiny Tarmac'],
+            default => null,
+        })
+        <nav class="game__navigation" aria-label="Game navigation">
+            @if ($series)
+                <a href="{{ url($series[0]) }}" class="game__back"><x-icon name="arrow-left-02" /> More from {{ $series[1] }}</a>
+            @else
+                <a href="{{ url('/') }}" class="game__back"><x-icon name="arrow-left-02" /> Back to all games</a>
+            @endif
+            <a href="#" class="games__top" aria-label="Back to top"><x-icon name="arrow-up-01" /></a>
+        </nav>
     </article>
 </x-layout>

@@ -1,6 +1,5 @@
 // The Sewniverse's characters, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
-const details = document.querySelector('.characters')
-const list = details.querySelector('ul')
+const list = document.querySelector('.characters ul')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const circle = Math.PI * 2
 const sway = 0.07 // how far a push swings what hangs on a thread
@@ -209,68 +208,3 @@ list.querySelectorAll('[data-character]').forEach(element => {
   views.observe(element)
 })
 
-// Resize the wrapper so the grid and its spacing stay fixed as it is revealed.
-const animateDropdown = dropdown => {
-  const summary = dropdown.querySelector('summary')
-  const content = dropdown.querySelector('.games__disclosure-content')
-  let animation
-  let opening
-
-  const finish = open => {
-    dropdown.open = open
-    delete dropdown.dataset.animating
-    animation = null
-  }
-
-  const setOpen = open => {
-    if (calm.matches) {
-      animation?.cancel()
-      finish(open)
-      return
-    }
-
-    if (animation) {
-      if (opening !== open) {
-        opening = open
-        dropdown.dataset.animating = open ? 'opening' : 'closing'
-        animation.reverse()
-      }
-      return
-    }
-
-    if (dropdown.open === open) {
-      return
-    }
-
-    opening = open
-    dropdown.open = true
-    dropdown.dataset.animating = open ? 'opening' : 'closing'
-    animation = content.animate(
-      { height: [`${content.offsetHeight}px`, '0px'] },
-      { duration: 500, easing: 'ease-in-out', direction: open ? 'reverse' : 'normal' }
-    )
-    animation.onfinish = () => finish(opening)
-  }
-
-  summary.addEventListener('click', event => {
-    event.preventDefault()
-    setOpen(!(animation ? opening : dropdown.open))
-  })
-
-  return setOpen
-}
-
-// "Meet the characters" and "read the newspapers" open them too, as does arriving at either address. Before the browser scrolls, so that there's room to.
-;[details, document.querySelector('.newspapers')].forEach(dropdown => {
-  const setOpen = animateDropdown(dropdown)
-  const hash = `#${dropdown.querySelector('h3').id}`
-
-  document.querySelector(`a[href="${hash}"]`).addEventListener('click', () => {
-    setOpen(true)
-  })
-
-  if (location.hash === hash) {
-    dropdown.open = true
-    dropdown.scrollIntoView()
-  }
-})

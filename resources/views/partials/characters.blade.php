@@ -18,11 +18,8 @@
     // 'spool' => ['Spool', 'Happy to roll along', 'a robot made from a cotton reel, with one big eye and a tin cannon'],
     // 'stitch' => ['The Runaway Stitch', 'You will never catch it', 'a loop of thick red thread with two eyes and a smile'],
 ])
-<details class="characters">
-    <summary>
-        <h3 id="sewniverse-characters">Meet the characters</h3>
-        <span class="characters__toggle"><x-icon name="arrow-down-01" /></span>
-    </summary>
+<section class="characters" aria-labelledby="sewniverse-characters">
+    <h3 id="sewniverse-characters">Meet the characters</h3>
     <div class="games__disclosure-content">
         <ul data-models="{{ url('models') }}" data-fabrics="{{ url('img/fabrics') }}">
             @foreach ($characters as $id => [$name, $line, $alt])
@@ -36,4 +33,4 @@
             @endforeach
         </ul>
     </div>
-</details>
+</section>

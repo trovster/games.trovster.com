@@ -25,6 +25,7 @@ export default defineConfig(({ command, mode }) => {
     plugins: [jigsaw({
       input: [
         'resources/css/games.css',
+        'resources/js/truck.js',
         'resources/js/characters.js',
         'resources/js/dog-and-duffer.js',
         'resources/js/favicon.js',
@@ -32,6 +33,7 @@ export default defineConfig(({ command, mode }) => {
         'resources/js/newspapers.js',
         'resources/js/paper-craft.js',
         'resources/js/screenshots.js',
+        'resources/js/series-hero.js',
         'resources/js/tiny-tarmac.js',
         'resources/js/tiles.js'
       ]

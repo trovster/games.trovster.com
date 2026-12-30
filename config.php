@@ -27,17 +27,45 @@ return [
     'mastodon' => 'https://mastodon.social/@trovster',
     'mainUrl' => 'https://www.trovster.com',
 
+    'flatOut' => [
+        ['title' => 'Loose Ends', 'tagline' => 'Sideways is a direction.', 'colour' => '#f0b46c'],
+        ['title' => 'Quick Off the Mark', 'tagline' => 'Blink and you’ve lost.', 'colour' => '#c5a8ff'],
+        ['title' => 'Open Wheels', 'tagline' => 'Brake late, not never.', 'colour' => '#7fd8f5'],
+        ['title' => 'Heavy Traffic', 'tagline' => 'The boxes are gone. The wobble isn’t.', 'colour' => '#ffe066'],
+    ],
+
     'build' => [
         'views' => 'resources/views',
     ],
 
     'collections' => [
         'games' => [
-            'path' => '{-filename}',
+            'path' => static function (PageVariable $game): string {
+                $slug = $game->getFilename();
+
+                return match (true) {
+                    $game->sewniverse === true => 'sewniverse/' . $slug,
+                    $game->paperCraft === true => 'paper-craft/' . $slug,
+                    $game->dogAndDuffer === true => 'dog-and-duffer/' . $slug,
+                    str_starts_with($slug, 'tiny-tarmac') => 'tiny-tarmac/' . ($slug === 'tiny-tarmac' ? '1' : Str::after($slug, 'tiny-tarmac-')),
+                    default => $slug,
+                };
+            },
             'extends' => 'layouts.game',
             'sort' => 'order',
             'filter' => static fn (PageVariable $game): bool => $game->enabled === true,
 
+            'name' => static fn (PageVariable $game): string => Str::after($game->title, 'Tiny Tarmac: '),
+            'anchor' => static fn (PageVariable $game): string => match (true) {
+                $game->tinyTarmacArcade === true => '#arcade',
+                $game->tinyTarmacFlatOut === true => '#flat-out',
+                $game->name() !== $game->title => '#odd-jobs',
+                default => '',
+            },
+            'introduction' => static fn (PageVariable $game): string => Str::before($game->getContent(), '<ul>')
+                . '<p>' . Str::before(Str::afterLast($game->getContent(), '<li>'), '</li>') . '</p>',
+            'subtitle' => static fn (PageVariable $game): string => $game->summary,
+            'shortIntroduction' => static fn (PageVariable $game): string => Str::before($game->getContent(), '</p>') . '</p>',
             'style' => static fn (PageVariable $game): string => trim(GameStyle::fromColours($game->colours) . ' ' . GameStyle::logoScale($game->logoScale)),
             /* The cards' artwork: the 600 and 1200 pixel copies beside the 2400 pixel `artwork.webp`, e.g. `artwork-600.webp`. */
             'artworkSrcset' => static fn (PageVariable $game): string => collect([600, 1200])

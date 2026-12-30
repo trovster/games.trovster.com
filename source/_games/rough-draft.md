@@ -40,6 +40,7 @@ A rally against the clock, drawn in pen on paper. Six cars, eight stages, and a
 time to beat.
 
 - **Read the arrows:** the sign for each corner changes colour with your speed. Green is flat out, yellow lift, orange brake, and red brake hard.
+- **Co-driver:** hear calls for bends, crests, jumps and landmarks ahead. Numbered bends run from one (tightest) to six (fastest); square turns and hairpins have their own calls. Use the headset on the title or pause screen, or press V, to turn the co-driver on or off.
 - **Eight stages:** pine forest, the streets of Monte Carlo, a snowy mountain, a moor, a muddy autumn wood and the desert. Two are special stages: two laps of a figure of eight, which crosses itself on a bridge.
 - **Day or night:** after dark you have your headlights, the street lamps, and whatever road signs shine back. Night has its own best times.
 - **Feel the car:** it squats when you accelerate, dives when you brake, leans in the corners and flies off the crests. The handbrake swings it round a hairpin.
