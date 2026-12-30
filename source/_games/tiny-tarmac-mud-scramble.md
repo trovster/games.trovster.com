@@ -43,7 +43,7 @@ your boost, so the clean way round is not the quick one.
 - **Six tracks:** from a farm in the morning to a stadium at night, by way of a quarry, a forest at sunset, an old airfield and a marsh in the rain. Finish in the top three to open the next one.
 - **The joker lap:** once a race, everyone has to take the long way round. You choose when. Forget, and you're last.
 - **Four cars:** Nettle, Truffle, Badger and Ferret, each good at something different, in your own colour and with your own number.
-- **Mud:** it fills your boost and sticks to the car. Water washes it off.
+- **Mud:** it fills your boost, sticks to the car, and leaves tracks behind you. Water washes it off.
 - **Dirt:** it's slippery, so turn in early and let the tail come round.
 - **Rivals:** polite ones wait for you, pushy ones use a gap, and rude ones make a gap. There's a star for beating each.
 
