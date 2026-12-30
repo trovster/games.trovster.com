@@ -1945,25 +1945,6 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 
     .game-card__logo { inline-size: 60%; }
 
-    .game-card__name,
-    .race-card__soon {
-        position: absolute;
-        margin: 0;
-        inset-block-end: 0;
-        inset-inline-start: 0;
-        padding: 0.35rem 0.9rem 0.5rem 0.75rem;
-        background-color: var(--game-card-border);
-        color: var(--game-text);
-        font: italic 900 1.125rem/1.2 Barlow, system-ui, sans-serif;
-        transition: background-color 0.3s var(--game-ease), color 0.3s var(--game-ease);
-
-    }
-
-    .game-card:any-link:is(:hover, :focus-visible) .game-card__name {
-        background-color: var(--game-accent);
-        color: var(--game-background);
-    }
-
     /* A game that isn't out yet: no link, and its logo is drawn here, like the Arcade ones, until it has its own. */
     .race-card {
         container-type: inline-size;
@@ -1974,11 +1955,14 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
     }
 
     .race-card__soon {
+        position: absolute;
+        margin: 0;
         inset-block: 0.5rem auto; /* inside the border */
         inset-inline: auto 0.5rem;
         padding: 0.35rem 0.75rem 0.5rem;
         background-color: var(--game-accent);
         color: var(--game-background);
+        font: italic 900 1.125rem/1.2 Barlow, system-ui, sans-serif;
     }
 
     @container (inline-size < 30rem) {

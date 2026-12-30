@@ -53,7 +53,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-mud-scramble/screenshot-9.webp
       alt: "The results: first place, three stars out of three, the finishing order, the joker taken on lap 2, and how muddy the car is: 42%."
 enabled: true
-order: 62
+order: 63
 ---
 Six cars line up side by side, and the first corner has room for about two. These are
 short rallycross races, half on tarmac and half on dirt. Mud slows you down but fills

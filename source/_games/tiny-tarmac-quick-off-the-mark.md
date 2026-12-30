@@ -54,7 +54,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-quick-off-the-mark/screenshot-9.webp
       alt: "The results: Fastest in town, with a time slip comparing reactions, runs and speeds, two stars out of three, and a button for the next strip, Pier Pressure."
 enabled: true
-order: 63
+order: 64
 ---
 Two cars, one straight line, and about eight seconds to be embarrassed in. Hold the
 revs in the green, go when the light does, and change up four times without ending up

@@ -91,7 +91,7 @@ final class GamesTest extends TestCase
         $home = self::page('/');
         $series = [
             'paper-craft' => ['Paper Craft', ['whoosh', 'crumple-zone', 'flick', 'drift', 'lantern', 'paper-zoo']],
-            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'airport', 'movie', 'escape', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends', 'beyond-the-map']],
+            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'airport', 'movie', 'escape', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'open-wheels', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'loose-ends', 'beyond-the-map']],
             'dog-and-duffer' => ['The Dog &amp; Duffer', ['puck-around', 'pot-luck', 'shove-it', 'table-manners', 'nine-lives', 'board-stupid']],
             'sewniverse' => ['The Sewniverse', ['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling']],
         ];
@@ -177,7 +177,7 @@ final class GamesTest extends TestCase
     public function flatOutLogosAreAllTheSameSize(): void
     {
         foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends', 'beyond-the-map'] as $game) {
-            self::assertSame([1200, 687], array_slice((array) getimagesize(dirname(__DIR__, 2) . "/source/img/games/tiny-tarmac-{$game}/logo.webp"), 0, 2), $game);
+            self::assertSame([1200, 706], array_slice((array) getimagesize(dirname(__DIR__, 2) . "/source/img/games/tiny-tarmac-{$game}/logo.webp"), 0, 2), $game);
         }
     }
 
@@ -449,12 +449,13 @@ final class GamesTest extends TestCase
     /**
      * Cut from the games' own 1500 × 810 logos with the same crop, never trimmed to their own edges, or the logo moves when you go
      * from page to page: 1476x793+16+0, which holds the widest (the first) and the tallest (the second and the third). The Arcade games'
-     * are taller, for their taglines, and are only the same size as each other: 1476x945+12+4 of 1500 × 960.
+     * and the Odd Jobs' are taller, for their taglines and names, and are only the same size as each other: 1476x945+12+4 of 1500 × 960,
+     * and 1466x928+12+0 of 1500 × 930.
      */
     #[Test]
     public function theTinyTarmacLogosAreTheSameSizeSoTheyStayPutBetweenPages(): void
     {
-        $games = ['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3', 'tiny-tarmac-airport', 'tiny-tarmac-movie', 'tiny-tarmac-escape', 'tiny-tarmac-circus', 'tiny-tarmac-harbour', 'tiny-tarmac-farm', 'tiny-tarmac-snow', 'tiny-tarmac-construction', 'tiny-tarmac-garbage', 'tiny-tarmac-moon'];
+        $games = ['tiny-tarmac', 'tiny-tarmac-2', 'tiny-tarmac-3'];
         $sizes = array_map(static fn (string $game): array|false => getimagesize(self::buildPath("img/games/{$game}/logo.webp")), $games);
 
         self::assertIsArray($sizes[0]);
@@ -465,6 +466,10 @@ final class GamesTest extends TestCase
 
         foreach (['tiny-tarmac-stack-and-send', 'tiny-tarmac-night-sort', 'tiny-tarmac-weak-bridge', 'tiny-tarmac-return-to-sender'] as $game) {
             self::assertSame([1200, 768], array_slice(getimagesize(self::buildPath("img/games/{$game}/logo.webp")) ?: [], 0, 2), $game);
+        }
+
+        foreach (['tiny-tarmac-airport', 'tiny-tarmac-movie', 'tiny-tarmac-escape', 'tiny-tarmac-circus', 'tiny-tarmac-harbour', 'tiny-tarmac-farm', 'tiny-tarmac-snow', 'tiny-tarmac-construction', 'tiny-tarmac-garbage', 'tiny-tarmac-moon'] as $game) {
+            self::assertSame([1200, 760], array_slice(getimagesize(self::buildPath("img/games/{$game}/logo.webp")) ?: [], 0, 2), $game);
         }
     }
 

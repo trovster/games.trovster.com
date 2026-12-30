@@ -53,7 +53,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-open-wheels/screenshot-9.webp
       alt: "The results: first place, three stars out of three, the finishing order, the best lap, and how many corners were braked for late: 82%."
 enabled: true
-order: 64
+order: 61
 ---
 Six single-seaters, six circuits, and a battery that fills when you leave the braking
 late or ride the kerbs. Boards and yellow stripes count down to each big corner: three,
