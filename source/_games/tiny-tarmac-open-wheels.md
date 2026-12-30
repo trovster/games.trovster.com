@@ -36,13 +36,13 @@ screenshots:
 enabled: true
 order: 64
 ---
-Six single-seaters, six circuits, and a battery that only fills when you leave the
-braking late. Boards and yellow stripes count down to each big corner: three, two, one,
-now. Brake early and you get nothing. Don't brake at all and you get the tyres.
+Six single-seaters, six circuits, and a battery that fills when you leave the braking
+late or ride the kerbs. Boards and yellow stripes count down to each big corner: three,
+two, one, now. Brake early and you get nothing. Don't brake at all and you get the tyres.
 
 - **Six tracks:** round a lake in the morning, up and down the hills past a very large flag, through a forest, across an old airfield in the rain, over and under a bridge at sunset, and through a castle at night. Finish in the top three to open the next one.
 - **Four cars:** Angel, Monty, Disco and Maggie, each good at something different, in your own colour and with your own number.
-- **The battery:** late braking fills it, and holding Boost empties it.
+- **The battery:** late braking fills it fastest, two wheels on a kerb fill it too, and holding Boost empties it.
 - **The tow:** tuck in right behind another car and it pulls you along. Then pull out and pass.
 - **Rivals:** polite ones wait for you, pushy ones use a gap, and rude ones make a gap. There's a star for beating each.
 
