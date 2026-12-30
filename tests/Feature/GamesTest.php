@@ -91,7 +91,7 @@ final class GamesTest extends TestCase
         $home = self::page('/');
         $series = [
             'paper-craft' => ['Paper Craft', ['whoosh', 'crumple-zone', 'flick', 'drift', 'lantern', 'paper-zoo']],
-            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'airport', 'movie', 'escape', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends']],
+            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'airport', 'movie', 'escape', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends', 'beyond-the-map']],
             'dog-and-duffer' => ['The Dog &amp; Duffer', ['puck-around', 'pot-luck', 'shove-it', 'table-manners', 'nine-lives', 'board-stupid']],
             'sewniverse' => ['The Sewniverse', ['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling']],
         ];
@@ -146,7 +146,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function flatOutLogosAreAllTheSameSize(): void
     {
-        foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends'] as $game) {
+        foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends', 'beyond-the-map'] as $game) {
             self::assertSame([1200, 687], array_slice((array) getimagesize(dirname(__DIR__, 2) . "/source/img/games/tiny-tarmac-{$game}/logo.webp"), 0, 2), $game);
         }
     }
@@ -254,11 +254,11 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('<h2 class="title">Kerb Appeal</h2>', $kerbAppeal);
         self::assertStringContainsString('<p class="tagline">A Closed-Road City Racing Game.</p>', $kerbAppeal);
         self::assertStringContainsString('series-hero--page series-hero--tiny-tarmac', $html);
-        self::assertSame(3, substr_count($html, 'class="series-game"'));
-        foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends'] as $slug) {
+        self::assertSame(4, substr_count($html, 'class="series-game"'));
+        foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends', '/beyond-the-map'] as $slug) {
             self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac' . $slug . '"', $html);
         }
-        foreach (['Odd Jobs', 'The Arcade', 'Flat Out', 'Loose Ends'] as $heading) {
+        foreach (['Odd Jobs', 'The Arcade', 'Flat Out', 'Loose Ends', 'Beyond the Map'] as $heading) {
             self::assertStringContainsString($heading, $html);
         }
         self::assertSame(2, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
@@ -269,13 +269,13 @@ final class GamesTest extends TestCase
     #[Test]
     public function flatOutGamesShowTheirTracks(): void
     {
-        foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends'] as $game) {
+        foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends', 'beyond-the-map'] as $game) {
             $html = self::page('/tiny-tarmac/' . $game);
             preg_match_all('/<img src="https:\/\/games\.trovster\.com(\/img\/games\/tiny-tarmac-' . $game . '\/track-[a-z-]+\.webp)" alt="[^"]+, seen from above"/', $html, $matches);
 
             self::assertCount(6, array_unique($matches[1]));
             self::assertSame(6, substr_count($html, 'class="game__track project__screenshot-trigger"'));
-            self::assertSame(6, substr_count($html, 'aria-label="Next track"'));
+            self::assertSame(6, substr_count($html, 'aria-label="Next ' . ($game === 'beyond-the-map' ? 'stage' : 'track') . '"'));
             foreach ($matches[1] as $image) {
                 self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image);
                 self::assertFileExists(dirname(__DIR__, 2) . '/source' . str_replace('.webp', '-800.webp', $image));
@@ -390,7 +390,7 @@ final class GamesTest extends TestCase
             $matches[1] = [...$matches[1], ...$pageMatches[1]];
         }
 
-        self::assertCount(64, $matches[1]);
+        self::assertCount(65, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -428,7 +428,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function onlyTheGamesAreBuiltAsPages(): void
     {
-        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble', 'tiny-tarmac/quick-off-the-mark', 'tiny-tarmac/open-wheels', 'tiny-tarmac/loose-ends'] as $path) {
+        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble', 'tiny-tarmac/quick-off-the-mark', 'tiny-tarmac/open-wheels', 'tiny-tarmac/loose-ends', 'tiny-tarmac/beyond-the-map'] as $path) {
             $html = self::page($path);
             self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/' . $path . '" />', $html);
             self::assertStringContainsString('class="game__button"', $html);

@@ -1,4 +1,4 @@
-// Takes the cars and the tracks out of Tiny Tarmac's Flat Out games:
+// Takes the cars and the tracks out of Tiny Tarmac's Flat Out games, and the stages out of Beyond the Map:
 //   node scripts/flat-out.mjs cars                  one car from each game, as source/models/flat-out.glb, for resources/js/truck.js
 //   node scripts/flat-out.mjs tracks [game] [id]    a picture of every track, as source/img/games/tiny-tarmac-<game>/track-<id>.webp, with a smaller copy, and its outline in the game's Markdown file
 // Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
@@ -18,7 +18,9 @@ const GAMES = {
   'quick-off-the-mark': { car: 'rod', world: ['world/World', 'World'] },
   'open-wheels': { car: 'monty', world: ['world/World', 'World'] },
   'loose-ends': { car: 'crumpet', world: ['world/World', 'World'] },
+  'beyond-the-map': { world: ['world/World', 'World'] }, // not a Flat Out game, so its car isn't on the race track
 }
+const FLAT_OUT = Object.fromEntries(Object.entries(GAMES).filter(([, { car }]) => car))
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
 const shell = readdirSync(cache).filter(d => d.startsWith('chromium_headless_shell-')).sort().at(-1)
 const browser = await chromium.launch({ executablePath: join(cache, shell, 'chrome-headless-shell-mac-arm64/chrome-headless-shell'), args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] })
@@ -87,7 +89,7 @@ const takeCar = async ({ id, truck }) => {
 }
 
 // Runs in the page. Builds a track with the game's own code, cuts a piece of the land out round it, and takes a picture from above.
-const takeTrack = async ({ world: [file, name], index, strip }) => {
+const takeTrack = async ({ world: [file, name], index, strip, open }) => {
   const THREE = window.three
   const [{ Grid }, { Light }, module] = await Promise.all([import('/src/Shapes.ts'), import('/src/game/Mood.ts'), import(`/src/${file}.ts`), import('/src/style.css')])
   await document.fonts.load('italic 900 100px Barlow')
@@ -97,6 +99,9 @@ const takeTrack = async ({ world: [file, name], index, strip }) => {
     const { STRIPS } = await import('/src/game/Strips.ts')
     track = def = STRIPS[index]
     points = [[-34, -48], [34, def.length + 62]]
+  } else if (open) { // all of the map, up to where the edge of it curls up
+    const [{ Stage, EDGE }, { STAGES }] = await Promise.all([import('/src/game/Stage.ts'), import('/src/game/Stages.ts')]), r = EDGE - 1
+    def = STAGES[index]; track = new Stage(def); points = [[-r, -r], [r, r]]
   } else {
     const [{ Track }, { TRACKS }] = await Promise.all([import('/src/game/Track.ts'), import('/src/game/Tracks.ts')])
     def = TRACKS[index]; track = new Track(def)
@@ -104,9 +109,9 @@ const takeTrack = async ({ world: [file, name], index, strip }) => {
   }
 
   // The piece of land: a rectangle with round corners.
-  const room = strip ? 0 : 27, xs = points.map(p => p[0]), zs = points.map(p => p[1])
+  const room = strip || open ? 0 : 27, xs = points.map(p => p[0]), zs = points.map(p => p[1])
   const x0 = Math.min(...xs) - room, x1 = Math.max(...xs) + room, z0 = Math.min(...zs) - room, z1 = Math.max(...zs) + room
-  const R = strip ? 16 : 42, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2, R = strip ? 16 : open ? hx : 42
   const inside = (x, z, by = 0) => { const a = Math.max(0, Math.abs(x - cx) - hx + R), b = Math.max(0, Math.abs(z - cz) - hz + R); return Math.abs(x - cx) < hx - by && Math.abs(z - cz) < hz - by && Math.hypot(a, b) < R - by }
 
   // Whatever stands across the edge is left out whole, not cut in half. Each world makes its meshes from the ground up, so the first set is the ground.
@@ -131,6 +136,7 @@ const takeTrack = async ({ world: [file, name], index, strip }) => {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }), scene = new THREE.Scene(), light = new Light(scene, renderer), mood = light.set(def.light)
   renderer.setSize(WIDTH * 2, HEIGHT * 2, false)
   scene.background = null
+  if (open) { scene.fog = null; built.update(0, def.flags.map(() => false), new THREE.Vector3(0, 1e4, 0), true) }
   // World.mood in Open Wheels takes only the light, and Pine End has greener trees.
   if (built.mood.length === 1) built.mood(mood.glow); else built.mood(def.place === 'forest' ? 0x86a05c : mood.leaves, mood.glow)
   if (built.pools) { built.pools.material.transparent = true; built.pools.material.opacity = 0.6 } // from this far up, the light under the lamps would hide the road
@@ -142,16 +148,17 @@ const takeTrack = async ({ world: [file, name], index, strip }) => {
   if (mood.glow > 0.4) { light.sky.intensity *= 1.5; light.sun.intensity *= 1.5 }
 
   // The edge: straight cuts, eight to a corner, and the sides of the land hanging from wherever the ground is.
-  const corners = [], SIDES = 5
+  const corners = [], SIDES = open ? 12 : 5
   for (const [sx, sz, from] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let k = 0; k <= SIDES; k++) { const a = (from + k / SIDES) * Math.PI / 2; corners.push([cx + sx * (hx - R) + Math.cos(a) * R, cz + sz * (hz - R) + Math.sin(a) * R]) }
   renderer.clippingPlanes = corners.map(([x, z], i) => { const [u, w] = corners[(i + 1) % corners.length], l = Math.hypot(u - x, w - z); return new THREE.Plane(new THREE.Vector3((z - w) / l, 0, (u - x) / l), -((z - w) * x + (u - x) * z) / l + 0.02) })
-  const back = new THREE.Color(mood.back)
+  const back = new THREE.Color(mood.back ?? mood.fog), look = open && (await import('/src/world/Props.ts')).LAND[def.look], soilOf = (x, z) => new THREE.Color(track.land(x, z) < 0 ? { water: 0x4f9fae, ice: 0xa9d3e8, lava: 0xff8a2a }[def.liquid] : look.ground[0])
   const base = new THREE.Mesh(new THREE.PlaneGeometry(hx * 2, hz * 2).rotateX(-Math.PI / 2).translate(cx, 0, cz), new THREE.MeshLambertMaterial({ color: back }))
   base.receiveShadow = true
   scene.updateMatrixWorld(true)
   const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), rim = []
   corners.forEach(([x, z], i) => { const [u, w] = corners[(i + 1) % corners.length], n = Math.max(1, Math.ceil(Math.hypot(u - x, w - z) / 4)); for (let k = 0; k < n; k++) rim.push([x + (u - x) * k / n, z + (w - z) * k / n]) })
   const tops = rim.map(([x, z]) => {
+    if (open) return { y: Math.max(0, track.land(x, z)), colour: soilOf(x, z) }
     ray.set(new THREE.Vector3(cx + (x - cx) * 0.999, 80, cz + (z - cz) * 0.999), down)
     const hit = ray.intersectObjects(floor, false)[0], c = hit && hit.object.geometry.attributes.color
     return hit ? { y: hit.point.y, colour: new THREE.Color(c.getX(hit.face.a), c.getY(hit.face.a), c.getZ(hit.face.a)) } : { y: null, colour: back.clone() }
@@ -214,18 +221,18 @@ const merge = async (page, files) => page.evaluate(async files => {
 try {
   const [what, only, id] = process.argv.slice(2)
   if (what === 'cars') {
-    const pages = await Promise.all(Object.keys(GAMES).map(open))
-    const files = await Promise.all(Object.entries(GAMES).map(([game, { car }], i) => pages[i].evaluate(takeCar, { id: car, truck: game === 'heavy-traffic' })))
+    const pages = await Promise.all(Object.keys(FLAT_OUT).map(open))
+    const files = await Promise.all(Object.entries(FLAT_OUT).map(([game, { car }], i) => pages[i].evaluate(takeCar, { id: car, truck: game === 'heavy-traffic' })))
     const bytes = await merge(pages[0], files)
     writeFileSync(join(root, 'source/models/flat-out.glb'), Buffer.from(bytes))
     console.log(`cars: ${files.map(f => Math.round(f.length / 1024)).join(' + ')}, together ${Math.round(bytes.length / 1024)} KB`)
   } else if (what === 'tracks') {
     await Promise.all(Object.entries(GAMES).filter(([game]) => !only || game === only).map(async ([game, { world }]) => {
-      const page = await open(game), strip = game === 'quick-off-the-mark'
-      const ids = await page.evaluate(async strip => strip ? (await import('/src/game/Strips.ts')).STRIPS.map(s => s.id) : (await import('/src/game/Tracks.ts')).TRACKS.map(t => t.id), strip)
+      const page = await open(game), strip = game === 'quick-off-the-mark', whole = game === 'beyond-the-map'
+      const ids = await page.evaluate(async ([strip, whole]) => (strip ? (await import('/src/game/Strips.ts')).STRIPS : whole ? (await import('/src/game/Stages.ts')).STAGES : (await import('/src/game/Tracks.ts')).TRACKS).map(t => t.id), [strip, whole])
       for (const [index, each] of ids.entries()) {
         if (id && each !== id) continue
-        const { name, image, small, outline } = await page.evaluate(takeTrack, { world, index, strip })
+        const { name, image, small, outline } = await page.evaluate(takeTrack, { world, index, strip, open: whole })
         const file = Buffer.from(image, 'base64'), path = join(root, `source/img/games/tiny-tarmac-${game}/track-${each}`), about = join(root, `source/_games/tiny-tarmac-${game}.md`)
         writeFileSync(`${path}.webp`, file)
         writeFileSync(`${path}-800.webp`, Buffer.from(small, 'base64'))

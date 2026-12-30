@@ -2,7 +2,7 @@
 <x-layout :$page title="Tiny Tarmac | Games by Trevor Morris" description="A big red truck, tiny tarmac. Driving and puzzle games, playable in the browser." image="/img/games/tiny-tarmac/og-image.jpg" style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
 <div class="tiny-landing">
 
-@php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
+@php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut, '#beyond-the-map' => $beyond] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
 @include('partials.series-hero', ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/tiny-tarmac/lettering.webp', 'heading' => 'h1'])
 
 <section class="games" aria-labelledby="originals-title">
@@ -107,6 +107,23 @@
         @include('partials.tarmac-race-card')
         @endforeach
     </div>
+</section>
+
+<section id="beyond-the-map" class="games" aria-labelledby="beyond-the-map-title">
+    <h2 id="beyond-the-map-title" class="title">Beyond the Map</h2>
+    <p class="tagline">The road ends. Keep going.</p>
+    @include('partials.game-icons', ['items' => $beyond, 'label' => 'Beyond the Map'])
+
+    @foreach ($beyond as $game)
+    <article class="series-game">
+        @include('partials.tarmac-game-card')
+        <div class="series-game__introduction">
+            <h3>{{ $game->name() }}</h3>
+            <p class="series-game__summary">{{ $game->subtitle() }}</p>
+            {!! $game->introduction() !!}
+        </div>
+    </article>
+    @endforeach
 
     @include('partials.series-navigation')
 </section>
