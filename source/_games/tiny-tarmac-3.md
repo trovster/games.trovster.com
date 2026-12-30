@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-3/world.webp
+    outline: "1% 63%, 7% 39%, 14% 12%, 15% 10%, 18% 7%, 20% 6%, 27% 6%, 81% 14%, 87% 15%, 92% 16%, 96% 20%, 97% 22%, 98% 35%, 99% 69%, 99% 83%, 98% 89%, 97% 91%, 93% 95%, 87% 95%, 60% 90%, 23% 83%, 8% 80%, 4% 78%, 3% 76%, 2% 73%, 1% 68%"
+    alt: "Meadow Lane from above: one road looping through green country from the town, over a river and a railway, past fields of crops and a lake."
 screenshots:
     - image: /img/games/tiny-tarmac-3/screenshot-1.webp
       alt: "The Tiny Tarmac 3 opening screen over Meadow Lane, with the five levels, four of them still locked, and the red truck leaving a dirt track past a signpost to the farm."

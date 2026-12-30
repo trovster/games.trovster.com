@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-moon/world.webp
+    outline: "2% 68%, 4% 56%, 6% 47%, 16% 9%, 17% 7%, 20% 4%, 22% 3%, 23% 3%, 45% 5%, 84% 11%, 91% 14%, 93% 15%, 95% 17%, 96% 19%, 97% 31%, 98% 59%, 98% 86%, 97% 92%, 96% 95%, 92% 99%, 86% 99%, 75% 97%, 18% 86%, 8% 84%, 5% 82%, 4% 80%, 3% 76%, 2% 71%"
+    alt: "The whole crater from above: the white domes of the base, the garage, the gold lander on its pad, and small craters and tents scattered across grey dust."
 screenshots:
     - image: /img/games/tiny-tarmac-moon/screenshot-1.webp
       alt: "The Tiny Tarmac: Moon Base opening screen in the lunar night, with the five shifts, one of them still locked, and the red truck being loaded with crates beside the gold lander."

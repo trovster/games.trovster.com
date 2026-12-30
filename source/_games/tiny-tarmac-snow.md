@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-snow/world.webp
+    outline: "5% 67%, 6% 62%, 15% 21%, 18% 10%, 19% 7%, 23% 3%, 28% 3%, 36% 4%, 77% 10%, 89% 12%, 91% 13%, 92% 14%, 94% 17%, 95% 21%, 95% 90%, 94% 94%, 93% 96%, 91% 98%, 89% 99%, 85% 99%, 74% 97%, 58% 94%, 21% 87%, 11% 85%, 9% 84%, 6% 81%, 5% 76%"
+    alt: "The whole village from above, under snow: cottages and pine trees between white roads, a Christmas tree at the crossroads, and a frozen pond."
 screenshots:
     - image: /img/games/tiny-tarmac-snow/screenshot-1.webp
       alt: "The Tiny Tarmac: Snow Drift opening screen on a snowy night, with the five shifts, one of them still locked, and the red truck and its yellow plough leaving the grit barn with the headlights on."

@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-airport/world.webp
+    outline: "1% 65%, 4% 52%, 14% 13%, 15% 11%, 19% 7%, 27% 7%, 41% 9%, 81% 15%, 87% 16%, 92% 17%, 96% 21%, 97% 23%, 98% 42%, 99% 77%, 99% 81%, 98% 87%, 97% 91%, 96% 93%, 93% 95%, 85% 95%, 69% 92%, 27% 84%, 7% 80%, 3% 76%, 2% 72%, 1% 67%"
+    alt: "The whole airport from above: the runway, two big planes on the apron round the third terminal, and the other terminals, hangars and car parks along the service roads."
 screenshots:
     - image: /img/games/tiny-tarmac-airport/screenshot-1.webp
       alt: "The Tiny Tarmac: At the Airport opening screen over the apron at sunset, with the five shifts, two of them still locked, and the red truck towing a small orange plane out past the hangars."

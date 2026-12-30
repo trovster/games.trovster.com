@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-construction/world.webp
+    outline: "3% 69%, 4% 64%, 8% 47%, 17% 11%, 18% 8%, 19% 6%, 21% 4%, 24% 3%, 28% 3%, 56% 7%, 83% 11%, 88% 12%, 91% 13%, 94% 16%, 95% 18%, 96% 28%, 97% 70%, 97% 88%, 96% 93%, 94% 97%, 93% 98%, 90% 99%, 86% 99%, 64% 95%, 17% 86%, 12% 85%, 9% 84%, 7% 83%, 6% 82%, 4% 79%, 3% 72%"
+    alt: "The whole building site from above: nine plots between the roads, with deep pits, half-built blocks, a tower crane in the middle and heaps of gravel."
 screenshots:
     - image: /img/games/tiny-tarmac-construction/screenshot-1.webp
       alt: "The Tiny Tarmac: Construction Site opening screen, with the five shifts, two of them open, and gravel pouring into the red truck from a yellow hopper."

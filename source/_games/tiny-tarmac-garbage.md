@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-garbage/world.webp
+    outline: "1% 66%, 2% 61%, 10% 29%, 14% 14%, 15% 11%, 17% 8%, 19% 6%, 22% 5%, 24% 5%, 52% 9%, 72% 12%, 85% 14%, 90% 15%, 92% 16%, 95% 19%, 97% 23%, 98% 45%, 99% 80%, 98% 86%, 97% 90%, 96% 93%, 94% 96%, 91% 97%, 86% 97%, 80% 96%, 16% 84%, 8% 82%, 6% 81%, 4% 79%, 2% 73%"
+    alt: "The whole round from above: rows of terraced houses, a park with a duck pond, and the depot with its blue, green and yellow recycling bays."
 screenshots:
     - image: /img/games/tiny-tarmac-garbage/screenshot-1.webp
       alt: "The Tiny Tarmac: Garbage Collection opening screen on a snowy night, with all five shifts open and the red truck carrying crates of recycling past a snowy terrace."

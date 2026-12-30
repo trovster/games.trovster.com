@@ -70,6 +70,26 @@
         </section>
         @endif
 
+        @if ($page->world)
+        <section class="game__world" aria-labelledby="game-world">
+            <h2 id="game-world" class="section-title">The World</h2>
+
+            {{-- A gallery of one, for the lightbox. --}}
+            @foreach ([$page->world] as $world)
+            <button
+                type="button"
+                class="game__track project__screenshot-trigger"
+                style="--track-outline: polygon({{ $world['outline'] }})"
+                aria-haspopup="dialog"
+                aria-controls="game-world-1"
+                popovertarget="game-world-1">
+                <span class="game__track-picture"><img src="{{ url($world['image']) }}" srcset="{{ url(\Illuminate\Support\Str::replaceLast('.', '-1200.', $world['image'])) }} 1200w, {{ url($world['image']) }} 2400w" sizes="min(100vw - 3rem, 69rem)" alt="{{ $world['alt'] }}" loading="lazy" width="2400" height="1440" /></span>
+            </button>
+            @include('partials.lightbox', ['gallery' => 'game-world', 'label' => 'The World', 'step' => 'world', 'image' => $world['image'], 'alt' => $world['alt'], 'width' => 2400, 'height' => 1440])
+            @endforeach
+        </section>
+        @endif
+
         @if ($screenshots !== [])
         {{-- The project__screenshot-* classes and data-project-screenshot are the hooks for screenshots.js. --}}
         <section class="game__screenshots" aria-labelledby="game-screenshots">
@@ -99,7 +119,7 @@
         </section>
         @endif
 
-        @if ($screenshots !== [] || $page->tracks)
+        @if ($screenshots !== [] || $page->tracks || $page->world)
         @push('scripts')
             <script type="module" src="{{ \App\Support\Asset::vite('resources/js/screenshots.js') }}"></script>
         @endpush

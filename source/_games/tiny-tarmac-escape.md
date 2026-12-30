@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-escape/world.webp
+    outline: "5% 69%, 6% 63%, 18% 13%, 20% 8%, 24% 4%, 34% 4%, 55% 7%, 82% 11%, 86% 12%, 89% 13%, 92% 16%, 93% 19%, 94% 23%, 95% 81%, 93% 92%, 92% 95%, 89% 98%, 87% 99%, 82% 99%, 60% 95%, 18% 87%, 13% 86%, 8% 82%, 7% 79%, 6% 75%"
+    alt: "Downtown from above: twelve blocks of flat-roofed buildings in a grid of streets, with the bank in one corner and the safe house in the opposite one."
 screenshots:
     - image: /img/games/tiny-tarmac-escape/screenshot-1.webp
       alt: "The Tiny Tarmac: Escape! opening screen over the desert, with the five levels, two of them still locked, and the red truck turning in to the safe house with a police car behind it."

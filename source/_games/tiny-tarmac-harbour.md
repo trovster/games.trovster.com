@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-harbour/world.webp
+    outline: "3% 65%, 10% 36%, 16% 12%, 17% 9%, 18% 7%, 21% 4%, 23% 3%, 27% 3%, 48% 6%, 89% 12%, 93% 14%, 94% 15%, 95% 17%, 96% 20%, 97% 51%, 97% 87%, 96% 93%, 95% 96%, 93% 98%, 91% 99%, 87% 99%, 75% 97%, 22% 87%, 12% 85%, 8% 84%, 5% 81%, 4% 79%, 3% 73%"
+    alt: "The whole harbour from above: boats in a square basin, the swing bridge over its mouth, the fish market on the quay, and a red and white lighthouse by the sea."
 screenshots:
     - image: /img/games/tiny-tarmac-harbour/screenshot-1.webp
       alt: "The Tiny Tarmac: The Harbour opening screen at sunset, with the five shifts, two of them still locked, and the red truck full of fish crates driving along the wet quay past a yellow crane."

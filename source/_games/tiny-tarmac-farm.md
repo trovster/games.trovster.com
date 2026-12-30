@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-farm/world.webp
+    outline: "1% 65%, 4% 52%, 14% 13%, 15% 11%, 19% 7%, 27% 7%, 41% 9%, 81% 15%, 87% 16%, 92% 17%, 96% 21%, 97% 23%, 98% 42%, 99% 77%, 99% 81%, 98% 87%, 97% 91%, 96% 93%, 93% 95%, 85% 95%, 69% 92%, 27% 84%, 7% 80%, 3% 76%, 2% 72%, 1% 67%"
+    alt: "The whole farm from above: a red barn and a workshop round the yard, with an orchard, a duck pond, a windmill, and fields of wheat, cabbages and pumpkins."
 screenshots:
     - image: /img/games/tiny-tarmac-farm/screenshot-1.webp
       alt: "The Tiny Tarmac: On the Farm opening screen at sunset, with the five shifts, two of them still locked, and the red truck towing a blue tractor past the barn while sheep graze in the fields."

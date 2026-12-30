@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, and `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, and `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -63,6 +63,14 @@ On the race track before the Flat Out games, the truck waits behind a car from e
 ```sh
 node scripts/flat-out.mjs cars
 node scripts/flat-out.mjs tracks loose-ends   # without a name, all of them
+```
+
+### Tiny Tarmac's worlds
+
+The picture under The World on the pages of the originals and the odd jobs, listed under `world` in their Markdown files, is of the game's first mission, built by the game's own code. The script writes its `outline` there too. After changing a world (with the same setup as the tracks above):
+
+```sh
+node scripts/worlds.mjs tiny-tarmac-farm   # without a name, all of them
 ```
 
 ### The Dog & Duffer's sign

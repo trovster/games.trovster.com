@@ -286,6 +286,27 @@ final class GamesTest extends TestCase
         self::assertStringNotContainsString('game__tracks', self::page('/tiny-tarmac/1'));
     }
 
+    /** One picture of the whole world, before the screenshots, with nothing written under it. */
+    #[Test]
+    public function originalsAndOddJobsShowTheirWorld(): void
+    {
+        foreach (['1', '2', '3', 'airport', 'circus', 'construction', 'escape', 'farm', 'garbage', 'harbour', 'moon', 'movie', 'snow'] as $game) {
+            $html = self::page('/tiny-tarmac/' . $game);
+            $image = '/img/games/tiny-tarmac' . ($game === '1' ? '' : '-' . $game) . '/world.webp';
+
+            self::assertSame(1, substr_count($html, '<h2 id="game-world" class="section-title">The World</h2>'));
+            self::assertSame(1, substr_count($html, 'popovertarget="game-world-1"'));
+            self::assertSame(2, substr_count($html, '<img src="https://games.trovster.com' . $image . '"'));
+            self::assertStringContainsString('--track-outline: polygon(', $html);
+            self::assertStringNotContainsString('game__lightbox-title', $html);
+            self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image);
+            self::assertFileExists(dirname(__DIR__, 2) . '/source' . str_replace('.webp', '-1200.webp', $image));
+            self::assertLessThan(strpos($html, 'id="game-screenshots"'), strpos($html, 'id="game-world"'));
+        }
+
+        self::assertStringNotContainsString('game__world', self::page('/tiny-tarmac/kerb-appeal'));
+    }
+
     /** Decodes the code on every game's page, so one that opens the wrong address fails here. */
     #[Test]
     public function qrCodeOpensTheGame(): void

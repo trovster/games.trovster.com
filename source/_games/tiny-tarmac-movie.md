@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-movie/world.webp
+    outline: "1% 68%, 3% 58%, 5% 50%, 13% 19%, 15% 12%, 16% 9%, 19% 6%, 21% 5%, 28% 5%, 42% 7%, 90% 14%, 94% 16%, 95% 17%, 97% 22%, 98% 45%, 99% 80%, 99% 82%, 98% 88%, 97% 93%, 93% 97%, 85% 97%, 79% 96%, 31% 87%, 11% 83%, 7% 82%, 3% 78%"
+    alt: "The whole studio from above: a western street, a flying saucer on a lawn, a haunted house, two red carpets, and rows of sound stages."
 screenshots:
     - image: /img/games/tiny-tarmac-movie/screenshot-1.webp
       alt: "The Tiny Tarmac: Movie Studio opening screen over the trailer park at sunset, with the five shifts, two of them still locked, and the red truck towing a star's purple trailer."

@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac-circus/world.webp
+    outline: "1% 68%, 3% 58%, 5% 50%, 13% 19%, 15% 12%, 16% 9%, 19% 6%, 21% 5%, 28% 5%, 42% 7%, 90% 14%, 94% 16%, 95% 17%, 97% 22%, 98% 45%, 99% 80%, 99% 82%, 98% 88%, 97% 93%, 93% 97%, 85% 97%, 79% 96%, 31% 87%, 11% 83%, 7% 82%, 3% 78%"
+    alt: "The whole circus from above: the big top in the middle, a clown’s face among small tents, the cannon’s field, a carousel and a helter-skelter, and stalls along the road."
 screenshots:
     - image: /img/games/tiny-tarmac-circus/screenshot-1.webp
       alt: "The Tiny Tarmac: At the Circus opening screen at sunset, with the five shows, two of them still locked, and the red truck bringing an elephant home to its cage."

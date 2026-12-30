@@ -2,7 +2,7 @@
 <dialog
     id="{{ $gallery }}-{{ $loop->iteration }}"
     popover="auto"
-    @class(['game__lightbox project__screenshot-popover', 'game__lightbox--track' => isset($title)])
+    @class(['game__lightbox project__screenshot-popover', 'game__lightbox--track' => $gallery !== 'game-screenshot'])
     aria-modal="true"
     aria-label="{{ $label }}">
     <img src="{{ url($image) }}" alt="{{ $alt }}" loading="lazy" width="{{ $width }}" height="{{ $height }}" tabindex="-1" autofocus />

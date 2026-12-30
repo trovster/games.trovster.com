@@ -1128,6 +1128,7 @@ main:has(.paper-toys) {
 
 .game__information,
 .game__tracks,
+.game__world,
 .game__screenshots {
     max-inline-size: 72rem;
     margin-inline: auto;
@@ -1247,9 +1248,12 @@ main:has(.paper-toys) {
 }
 
 /* A model of each track, seen from above. Made by scripts/flat-out.mjs. */
-.game__tracks {
+.game__tracks,
+.game__world {
     padding-block-start: 0;
+}
 
+.game__tracks {
     ul {
         display: grid;
         gap: 2rem 1.5rem;
@@ -1258,6 +1262,18 @@ main:has(.paper-toys) {
         padding: 0;
         list-style: none;
     }
+}
+
+/* The world has no name under it to show the focus, so its heading does. */
+.game__world:has(.game__track:focus-visible) .section-title {
+    text-decoration: underline 0.12em;
+    text-underline-offset: 0.2em;
+}
+
+/* It fills the page's width, so the same growth as a track's would be too much. */
+.game__world .game__track-picture:hover img {
+    scale: 1.03;
+    rotate: -1deg;
 }
 
 /* The track and its name both open it, but not the empty corners round the track: they are outside its outline, which the script works out. */
@@ -1456,6 +1472,11 @@ main:has(.paper-toys) {
         border: 0;
         box-shadow: none;
     }
+}
+
+/* A world has no arrows beside it or name under it, so it can be larger. */
+.game__lightbox--track:not(:has(> .game__lightbox-title)) {
+    inline-size: min(calc(100% - 2rem), calc((100vh - 2rem) * 5 / 3));
 }
 
 .game__lightbox-title {

@@ -14,6 +14,10 @@ colours:
     background: "#26272d"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tarmac/world.webp
+    outline: "2% 66%, 4% 57%, 15% 13%, 16% 10%, 17% 8%, 21% 4%, 31% 4%, 59% 8%, 79% 11%, 85% 12%, 90% 13%, 92% 14%, 95% 17%, 96% 20%, 97% 30%, 98% 67%, 98% 85%, 97% 90%, 96% 93%, 95% 95%, 93% 98%, 90% 99%, 85% 99%, 69% 96%, 16% 86%, 11% 85%, 7% 83%, 5% 81%, 4% 79%, 3% 76%, 2% 70%"
+    alt: "The whole town from above: terraces and shops round a chequered market square, a church, a park, and the depot in the corner, with fields all the way round."
 screenshots:
     - image: /img/games/tiny-tarmac/screenshot-1.webp
       alt: "The Tiny Tarmac opening screen over the snowy town, with the Morning, Rush Hour, Night and Christmas shifts, and the red truck passing the Christmas tree with its first present aboard."
