@@ -433,6 +433,27 @@ body:has(.games-tiles) {
     }
 }
 
+/* The last row never has one card on its own, however many the filter leaves: the last three share a row where it's two across, and the last four go two by two where it's three. */
+.games__lists > .games__grid {
+    @media (45rem <= width < 87.5rem) {
+        &:has(> :nth-child(2n + 3 of :not([hidden])):nth-last-child(1 of :not([hidden]))) {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+
+            > * { grid-column: span 3; }
+            > :nth-last-child(-n + 3 of :not([hidden])) { grid-column: span 2; }
+        }
+    }
+
+    @media (width >= 87.5rem) {
+        &:has(> :nth-child(3n + 4 of :not([hidden])):nth-last-child(1 of :not([hidden]))) {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+
+            > * { grid-column: span 2; }
+            > :nth-last-child(-n + 4 of :not([hidden])) { grid-column: span 3; }
+        }
+    }
+}
+
 /* The words at the top of a series page. What's there to play with goes to the right of them when there's room, and below them when there isn't. */
 .series-introduction {
     @media (min-width: 64rem) {

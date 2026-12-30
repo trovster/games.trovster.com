@@ -41,6 +41,7 @@ final class GamesTest extends TestCase
             'tailhook',
             'one-step-beyond',
             'flicker',
+            'kickflip-gridlock',
         ], $matches[1]);
         foreach ($matches[1] as $path) {
             $game = self::page($path);
@@ -433,7 +434,7 @@ final class GamesTest extends TestCase
             $matches[1] = [...$matches[1], ...$pageMatches[1]];
         }
 
-        self::assertCount(68, $matches[1]);
+        self::assertCount(69, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
