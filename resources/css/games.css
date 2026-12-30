@@ -214,7 +214,7 @@ body:has(.games-tiles) {
 
         &::before {
             inset-block-end: 0;
-            inset-inline: max(50% + 13.5rem, 49rem) -10%; /* clear of the title */
+            inset-inline: max(50% + 12rem, 47rem) -10%;
         }
     }
 }
@@ -234,7 +234,7 @@ body:has(.games-tiles) {
 
     h1 {
         margin: 0;
-        font-size: min(8vw, 2.75rem); /* "Playable in the browser." fills a phone */
+        font-size: min(8vw, 2.475rem); /* "Playable in the browser." fills a phone */
         text-wrap: balance;
 
         /* A line of its own, until there's room for them both on one. */
@@ -1003,11 +1003,6 @@ main:has(.paper-toys, .felt-rocket) {
     transition: scale 0.25s var(--game-ease), translate 0.25s var(--game-ease);
 }
 
-/* The paper games' logos are thin and quiet, so on a large screen they're only as big as they are on a phone. */
-#paper-craft .game-card__logo {
-    max-inline-size: calc(11rem * var(--game-logo-scale, 1));
-}
-
 .game-card__logo--top-left {
     place-self: start;
 }
@@ -1515,7 +1510,7 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 
 /* The home page: what it's about, a box for each series in its own colours, from one side to the other, then the rest of the games. */
 .games:has(+ .series-features) { padding-block-end: 0; }
-.series-features + .games { padding-block-start: 3rem; }
+.series-features + .games { padding-block-start: 2rem; } /* the same as below the filters */
 
 .series-feature {
     --series-background: #47382d;
@@ -1550,8 +1545,6 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
     display: block;
     inline-size: fit-content;
     max-inline-size: 100%;
-
-    &:focus-visible { outline: 2px solid currentColor; outline-offset: 0.25rem; }
 }
 .series-hero--dog-and-duffer .series-hero__logo { inline-size: min(36%, 22rem); }
 .series-hero--sewniverse .series-hero__logo { inline-size: min(45%, 28rem); }
@@ -1582,6 +1575,11 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         gap: 0.25rem;
         margin-inline: -0.5rem;
     }
+}
+
+/* Paper Craft's are line drawings, so they stay as small as they are on a phone. */
+#paper-craft .games__icons {
+    grid-template-columns: repeat(6, minmax(0, 3.5rem));
 }
 
 /* Flat Out: three by two, then one row. The icons are as wide as those in the five columns above, at every width. */
@@ -1693,7 +1691,7 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 .series-feature .series-hero__logo a {
     img { transition: scale 0.25s var(--game-ease), translate 0.25s var(--game-ease); }
 
-    &:is(:hover, :focus-visible) img {
+    &:hover img {
         scale: 1.12;
         translate: 0 -0.5rem;
     }

@@ -5,7 +5,8 @@
     <h1 class="game__logo game__logo--series"><img src="{{ url($logo) }}" alt="{{ $name }}" /></h1>
 </header>
 @else
+{{-- The button below goes to the same place, so the keyboard skips the logo. --}}
 <header class="series-hero series-hero--{{ $slug }}">
-    <h2 class="series-hero__logo" id="{{ $slug }}-title"><a href="{{ url($slug) }}"><img src="{{ url($logo) }}" alt="{{ $name }}" loading="lazy" /></a></h2>
+    <h2 class="series-hero__logo" id="{{ $slug }}-title"><a href="{{ url($slug) }}" tabindex="-1"><img src="{{ url($logo) }}" alt="{{ $name }}" loading="lazy" /></a></h2>
 </header>
 @endif

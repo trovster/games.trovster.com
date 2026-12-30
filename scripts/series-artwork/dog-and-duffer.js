@@ -34,8 +34,8 @@ export default async () => {
     <rect y="0" width="2400" height="1200" fill="url(#light)"/>
     ${[880, 1200, 1520].map(shade).join('')}
     ${cover(`<rect y="${SHELF}" width="2400" height="46"/>`, '#7a3f1c', 'wood')}<rect y="${SHELF}" width="2400" height="7" fill="#d58b4c" opacity="0.7"/><rect y="${SHELF + 46}" width="2400" height="26" fill="#000" opacity="0.35"/>
-    ${ball(364, SHELF - 66, 66, '#f2b51f')}${puck(510, SHELF - 74, 74, RED, { look: [0.7, -0.7] })}${at(214, SHELF - 78, 1, `<ellipse cx="14" cy="80" rx="80" ry="16" fill="#000" opacity="0.5" filter="url(#blur)"/>${black(0, 0, 78, { look: [0.8, -0.5] })}`)}
-    ${puck(1740, SHELF - 70, 70, BLUE, { look: [0.7, 0.5] })}${stand(1872, 1.25, 80, pin({ look: [-0.8, 0.2] }))}${stand(2008, 1.4, 90, pin({ look: [-0.5, -0.8] }))}
+    ${ball(294, SHELF - 66, 66, '#f2b51f')}${at(148, SHELF - 78, 1, `<ellipse cx="14" cy="80" rx="80" ry="16" fill="#000" opacity="0.5" filter="url(#blur)"/>${black(0, 0, 78, { look: [0.8, -0.5] })}`)}
+    ${puck(434, SHELF - 74, 74, RED, { look: [0.8, -0.2] })}${puck(552, SHELF - 70, 70, BLUE, { look: [-0.8, -0.2] })}${stand(1872, 1.25, 80, pin({ look: [-0.8, 0.2] }))}${stand(2008, 1.4, 90, pin({ look: [-0.5, -0.8] }))}
     ${stand(2148, 1.1, 60, front(BLUE, { look: [0.9, 0] }))}${stand(2278, 1.1, 60, front(RED, { look: [-0.9, 0] }))}
   </svg>`
   await document.fonts.ready

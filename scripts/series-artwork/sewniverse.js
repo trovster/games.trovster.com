@@ -58,9 +58,9 @@ export default async () => {
   for (let i = 0; i < 200; i++) patch.update({ ...still, face: 1, grounded: true, dashing: false, patched: true, sit: true, glad: false, mood: 'open' })
   const scraps = saucer('reel', false)
 
-  put(doll('bob', 'happy'), -14.2, ground(-14.2), 0, 5.6, 0.35)
+  put(doll('bob', 'open'), -14.2, ground(-14.2), 0, 5.6, 0.35)
   put(patch.root, -9.9, ground(-9.9), 1, 3.6, -0.3)
-  put(doll('denim', 'happy'), 10.2, ground(10.2), 0.5, 4.9, -0.25)
+  put(doll('denim', 'open'), 10.2, ground(10.2), 0.5, 4.9, -0.25)
   put(doll('needle', 'open'), 14.8, ground(14.8), 0, 4.8, -0.35)
   put(scraps, -10.2, 4.6, -2, 3.4, 0.3, 0.1)
 

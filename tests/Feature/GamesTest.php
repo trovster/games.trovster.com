@@ -101,7 +101,7 @@ final class GamesTest extends TestCase
 
         foreach ($series as $slug => [$name, $games]) {
             self::assertStringContainsString('id="' . $slug . '" class="series-feature', $home);
-            self::assertStringContainsString('id="' . $slug . '-title"><a href="https://games.trovster.com/' . $slug . '"><img', $home);
+            self::assertStringContainsString('id="' . $slug . '-title"><a href="https://games.trovster.com/' . $slug . '" tabindex="-1"><img', $home);
             self::assertStringContainsString('href="https://games.trovster.com/' . $slug . '">Explore ' . $name, $home);
             self::assertStringContainsString('alt="' . $name . '"', $home);
             $landing = self::page('/' . $slug);
