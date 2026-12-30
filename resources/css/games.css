@@ -98,7 +98,7 @@ svg {
         }
     }
 
-    body:has(.game__hero, .series-hero--page) & {
+    body:has(.game__hero) & {
         position: absolute;
         inset-block-start: 0;
         inset-inline: 0;
@@ -511,7 +511,7 @@ body:has(.games-tiles) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    :root:has(.games__top, .games__universes) {
+    :root:has(.games__top, .games__universes, .tiny-sections) {
         scroll-behavior: smooth;
     }
 }
@@ -546,6 +546,26 @@ body:has(.games-tiles) {
     }
 }
 
+/* The words at the top of a series page. What's there to play with goes to the right of them when there's room, and below them when there isn't. */
+.series-introduction {
+    @media (min-width: 64rem) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    /* The rocket is narrow enough to fit beside them sooner. */
+    &:has(.felt-rocket) {
+        @media (min-width: 45rem) {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 2.5rem;
+        }
+    }
+}
+
 /* Above the paper games: a ball, a plane, a lantern and a boat, which each leave the page when they're clicked (js/paper-craft.js). */
 .paper-toys {
     display: flex;
@@ -553,8 +573,8 @@ body:has(.games-tiles) {
     gap: clamp(1.5rem, 6vw, 3rem);
     margin-block-end: 3rem;
 
-    /* Two by two until all four fit on one row; the plane and boat stay together. */
-    @media (width < 48rem) {
+    /* Two by two until all four fit on one row, and again beside the words; the plane and boat stay together. */
+    @media (width < 48rem), (width >= 64rem) {
         display: grid;
         grid-template-columns: repeat(2, auto);
         justify-content: start;
@@ -613,9 +633,76 @@ body:has(.games-tiles) {
     }
 }
 
-/* As wide as the page, so the plane flies off the side, and the road runs off both, without making it wider. */
-main:has(.paper-toys) {
+/* As wide as the page, so the plane and the rocket fly off the side without making it wider. */
+main:has(.paper-toys, .felt-rocket) {
     overflow-x: clip;
+}
+
+/* Beside the words, the four have about as much room as the pub's sign. */
+@media (width >= 64rem) {
+    .paper-toys {
+        gap: 2.5rem 1.5rem;
+        justify-items: center;
+
+        .paper-toys__ball { inline-size: 7rem; }
+        .paper-toys__plane { inline-size: 11.5rem; }
+        .paper-toys__lantern { inline-size: 5.5rem; }
+        .paper-toys__boat { inline-size: 9rem; }
+    }
+}
+
+/* Thimble, beside what there is to say about the Sewniverse. He's off to the top right of the screen when he's clicked, with his engine lit (js/sewniverse.js). */
+.felt-rocket {
+    position: relative;
+    z-index: 3; /* over everything on his way past */
+    display: block;
+    inline-size: clamp(9rem, 22vw, 15rem);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    filter: drop-shadow(0 0.75rem 0.75rem rgb(0 0 0 / 0.35));
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    /* It needs JavaScript, so it only shows with it. */
+    @media (scripting: none) {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--game-text);
+        outline-offset: 0.5rem;
+    }
+
+    span {
+        display: grid;
+        transform-origin: 50% 40%;
+        transition: scale 0.25s var(--game-ease);
+    }
+
+    &:hover span {
+        scale: 1.04;
+    }
+
+    img {
+        grid-area: 1 / 1;
+        inline-size: 100%;
+        block-size: auto;
+
+        &:last-child {
+            visibility: hidden;
+        }
+    }
+
+    &.felt-rocket--flying img {
+        visibility: hidden;
+
+        &:last-child {
+            visibility: visible;
+        }
+    }
 }
 
 .paper-toys__ball {
@@ -1102,6 +1189,21 @@ main:has(.paper-toys) {
     align-self: center;
 }
 
+/* In the space left for it in the middle of a series' artwork. Some are taller than the games' logos, so the height of the artwork sets their size as well. */
+.game__logo--series {
+    @media (min-width: 48rem) {
+        inline-size: min(40rem, 46%);
+    }
+
+    img {
+        display: block;
+        inline-size: auto;
+        max-inline-size: 100%;
+        max-block-size: calc(0.55 * clamp(24rem, 50vw, 90vh));
+        margin-inline: auto;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .game__artwork {
         animation: game-artwork 1.5s var(--game-ease) both;
@@ -1520,7 +1622,6 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 }
 
 
-body:has(.series-hero--page) .games-header { color: #fff; }
 body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem; }
 
 /* The collection introductions use the series mark and colours. */
@@ -1554,7 +1655,6 @@ body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem;
     background: var(--series-background, var(--game-background));
 }
 
-.series-hero--page { --series-background: var(--game-background); min-block-size: 0; padding-block: 6.5rem 0; }
 .series-hero__logo { position: relative; z-index: 2; inline-size: min(40%, 25rem); margin: 0; }
 .series-hero__logo img { inline-size: 100%; block-size: auto; }
 .series-hero__logo a {
@@ -1732,17 +1832,6 @@ body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem;
     .series-hero__logo, .series-hero--dog-and-duffer .series-hero__logo, .series-hero--sewniverse .series-hero__logo { inline-size: min(60%, 20rem); }
 }
 
-.series-hero--page .series-hero__logo {
-    inline-size: fit-content;
-    max-inline-size: 100%;
-}
-
-.series-hero--page .series-hero__logo img {
-    inline-size: auto;
-    block-size: auto;
-    max-block-size: 250px;
-}
-
 /* Tiny Tarmac landing page. Shared lists, cards and typography use the styles above. */
 .tiny-landing {
     --arcade-background: #2a2350;
@@ -1772,7 +1861,37 @@ body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem;
         background-color: var(--game-background);
     }
 
-    /* Between the driving games and the Arcade ones: a road from one side of the page to the other, with the truck on it. It drives to the other end when it's clicked, turns round, and comes back on the next click (js/truck.js). */
+    /* The four kinds of game, in the colours of their sections. */
+    .tiny-sections {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 0.5rem;
+            block-size: 100%;
+            padding: 1.25rem;
+            border-radius: 0.5rem;
+            border-block-start: 0.35rem solid var(--section-line);
+            background: var(--section-background);
+            color: var(--game-text);
+            text-decoration: none;
+            transition: background-color 0.2s var(--game-ease);
+
+            &:hover { background: color-mix(in srgb, var(--section-background), #fff 9%); }
+            &:focus-visible { outline: 2px solid var(--game-text); outline-offset: 0.2rem; }
+        }
+
+        strong { font: italic 900 1.5rem/1.1 Barlow, system-ui, sans-serif; }
+        small { color: var(--game-accent); font-size: 1rem; }
+    }
+
+    /* Before the driving games: a road from one side of the page to the other, with the truck on it. It drives to the other end when it's clicked, turns round, and comes back on the next click (js/truck.js). */
     .truck {
         position: relative;
         display: block;
@@ -1780,7 +1899,7 @@ body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem;
         block-size: clamp(8rem, 22vw, 13.5rem);
         padding: 0;
         border: 0;
-        background: linear-gradient(var(--truck-above, transparent) 50%, var(--truck-below, var(--arcade-background)) 50%);
+        background: linear-gradient(var(--truck-above, transparent) 50%, var(--truck-below, transparent) 50%);
         cursor: pointer;
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
@@ -1819,6 +1938,22 @@ body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem;
 
         &.truck--ready canvas {
             opacity: 1;
+        }
+    }
+
+    /* The same, before the Arcade games, as Night Sort's conveyor belt, with tape along both sides. The arrows and the parcels are drawn in js/truck.js, and a click runs it. */
+    .truck--belt {
+        --truck-below: var(--arcade-background);
+
+        &::before {
+            --tape: repeating-linear-gradient(-45deg, #ffbe3d 0 0.75rem, #26272d 0 1.5rem);
+
+            background:
+                var(--tape) 0 0 / 100% 0.6rem no-repeat,
+                var(--tape) 0 100% / 100% 0.6rem no-repeat,
+                linear-gradient(#8f949c, #8f949c) 0 0.6rem / 100% 0.25rem no-repeat,
+                linear-gradient(#8f949c, #8f949c) 0 calc(100% - 0.6rem) / 100% 0.25rem no-repeat,
+                #34353f;
         }
     }
 

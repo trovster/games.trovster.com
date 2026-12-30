@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, and `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `parcels.mjs`, which takes the parcels out of Night Sort, and `series-artwork.mjs`, which draws the picture at the top of each series page. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -41,18 +41,30 @@ The home page's share image, `og-image.webp`, is drawn at build time by `src/Lis
 
 `docs/series-logos.md` says where each series logo comes from, and how to draw it again.
 
+### The top of a series page
+
+The picture behind each series' logo is `source/img/{series}/artwork.webp`, in the same sizes as the games' artwork, and it fades into the page the same way. Each is one scene, in `scripts/series-artwork/{series}.js`, made by the code of the games in that series: a classroom with something from every Paper Craft game in it, the shelf in the pub, Rocket Hop's Earth with the other Sewniverse characters, and Tiny Tarmac's town with a bit of all four kinds of game. The middle is left clear for the logo, and phones only show the middle half. After changing a scene, or something in a game that's in one (`playwright-core` is installed without saving, and the games' folders are beside this one):
+
+```sh
+node scripts/series-artwork.mjs sewniverse   # without a name, all four
+node scripts/series-artwork.mjs sewniverse --draft=/tmp/look.png   # to look first, without saving it
+```
+
+The Sewniverse's also draws Thimble, on the ground and with his engine lit (`rocket.webp` and `rocket-flying.webp`), for the button beside the introduction. `resources/js/sewniverse.js` sends him off over the top right corner. `resources/js/leave.js` brings him back, and Paper Craft's toys too.
+
 ### Paper Craft's paper toys
 
-The ball, the plane, the lantern and the boat above the Paper Craft games are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, a red Dart from Whoosh's `PlaneView`, an orange Barrel, lit, from Lantern's `LanternView` (its glow is CSS), and a blue Classic from Drift's `BoatView`, without its reflection. Each leaves the page its own way (`resources/js/paper-craft.js`). The ball is lit from where you look, so that turning the picture looks the same as rolling the ball. `lettering.webp`, on the button, has the letters from the logo, in a line.
+The ball, the plane, the lantern and the boat beside Paper Craft's introduction, or below it when there's no room, are pictures in `source/img/paper-craft/`, drawn by the games' own code: `BallView` from Crumple Zone, crumpled from lined paper, a red Dart from Whoosh's `PlaneView`, an orange Barrel, lit, from Lantern's `LanternView` (its glow is CSS), and a blue Classic from Drift's `BoatView`, without its reflection. Each leaves the page its own way (`resources/js/paper-craft.js`). The ball is lit from where you look, so that turning the picture looks the same as rolling the ball. `lettering.webp`, on the button, has the letters from the logo, in a line.
 
 The newspapers are always visible below the Paper Craft games. Each game's newspaper has a 1050 × 1485 `newspaper.webp` for reading and a 600-pixel-wide `newspaper-600.webp` for the responsive thumbnails. Create the smaller copy from the original with `cwebp -q 75 -m 6 -resize 600 0 newspaper.webp -o newspaper-600.webp`.
 
-### Tiny Tarmac's truck
+### Tiny Tarmac's dividers
 
-The trucks between the Tiny Tarmac game groups come from `source/models/truck.glb`. `resources/js/truck.js` draws them once they are nearly in view, and animates them when clicked. The series logo, `source/img/tiny-tarmac/lettering.webp`, which is on the button too, is the game's logo without its truck, lamppost and tagline. Both come from the game, so after changing its truck or logo (`playwright-core` is installed without saving, and the game's folder is beside this one):
+The truck is before the Originals, Night Sort's conveyor belt is before the Arcade, and the race track is before Flat Out. The truck comes from `source/models/truck.glb`, and the parcels on the belt from `source/models/parcels.glb`. `resources/js/truck.js` draws them once they are nearly in view, and animates them when clicked. The series logo, `source/img/tiny-tarmac/lettering.webp`, which is on the button too, is the game's logo without its truck, lamppost and tagline. All of them come from the games, so after changing the truck, the logo or the parcels (`playwright-core` is installed without saving, and the games' folders are beside this one):
 
 ```sh
 node scripts/truck.mjs
+node scripts/parcels.mjs
 node scripts/tiny-tarmac-lettering.mjs
 ```
 

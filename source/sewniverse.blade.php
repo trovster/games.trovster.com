@@ -6,5 +6,6 @@
     </div></section>
     @push('scripts')
         <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
+        <script type="module" src="{{ \App\Support\Asset::vite('resources/js/sewniverse.js') }}"></script>
     @endpush
 </x-layout>

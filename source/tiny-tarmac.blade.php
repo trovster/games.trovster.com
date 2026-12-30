@@ -5,7 +5,45 @@
 @php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
 @include('partials.series-hero', ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/tiny-tarmac/lettering.webp', 'heading' => 'h1'])
 
-<section class="games" aria-labelledby="originals-title">
+<section class="games" aria-labelledby="tiny-tarmac-title">
+    <h2 id="tiny-tarmac-title" class="title">Tiny Tarmac</h2>
+    <p class="tagline">It all started with one lamppost.</p>
+    <div class="games__summary">
+        <p>
+            There was one truck, one small town, and one game about not hitting things. Then the truck found
+            other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
+            Now there are {{ $tarmacGames->count() }} games, in four sections, and more on the way.
+        </p>
+        <p>
+            They all share the same small roads, so start anywhere.
+            <strong>Just don’t park on the grass.</strong>
+        </p>
+    </div>
+
+    <ul class="tiny-sections">
+        @foreach ([
+            ['originals', 'The Originals', 'One wobbly red truck, too many boxes, and a town full of lampposts. This is where it all began.', $originals, '#6f231d', '#df3b30'],
+            ['odd-jobs', 'Odd Jobs', 'The same truck, with stranger loads: sheep, elephants, snow, and a delivery to the moon.', $oddJobs, '#4f3f22', '#ffbe3d'],
+            ['arcade', 'The Arcade', 'Puzzles from the rest of the job. Pack the truck, sort the parcels, and build the bridge.', $arcade, '#2a2350', '#8f7fe8'],
+            ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and round the houses.', $flatOut, '#12382c', '#3fae7a'],
+        ] as [$anchor, $name, $about, $items, $colour, $line])
+        <li>
+            <a href="#{{ $anchor }}" style="--section-background: {{ $colour }}; --section-line: {{ $line }}">
+                <strong>{{ $name }}</strong>
+                <span>{{ $about }}</span>
+                <small>{{ $items->count() }} games</small>
+            </a>
+        </li>
+        @endforeach
+    </ul>
+</section>
+
+{{-- js/truck.js draws what's on each of these: the truck, which drives to the other end of the road and back, the parcels on the belt, and the cars on the race track. --}}
+<button type="button" class="truck" data-model="{{ url('models/truck.glb') }}" aria-label="Send the truck to the other end of the road">
+    <canvas></canvas>
+</button>
+
+<section id="originals" class="games" aria-labelledby="originals-title">
     <h2 id="originals-title" class="title">The Originals</h2>
     <p class="tagline">A big red truck, tiny tarmac.</p>
     @include('partials.game-icons', ['items' => $originals, 'label' => 'The original games'])
@@ -49,8 +87,7 @@
     </div>
 </section>
 
-{{-- js/truck.js loads the truck, and drives it to the other end of the road and back, or round the race track. --}}
-<button type="button" class="truck" data-model="{{ url('models/truck.glb') }}" aria-label="Send the truck to the other end of the road">
+<button type="button" class="truck truck--belt" data-model="{{ url('models/parcels.glb') }}" aria-label="Run the conveyor belt">
     <canvas></canvas>
 </button>
 

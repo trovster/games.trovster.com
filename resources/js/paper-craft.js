@@ -1,5 +1,5 @@
 // The paper ball rolls left, the plane flies to the bottom right, the boat floats right, and the lantern rises. A moment later they're back for another go.
-const calm = matchMedia('(prefers-reduced-motion: reduce)')
+import { listen } from './leave.js'
 
 const roll = (ball, picture) => {
   const { right, width } = picture.getBoundingClientRect()
@@ -49,23 +49,14 @@ const float = (boat, picture) => {
   return boat.animate({ translate: ['0', `${far}px`] }, { duration, easing: 'cubic-bezier(0.4, 0, 0.8, 0.8)' })
 }
 
-const listen = (toy, leave) => {
-  let away = false
+// Whichever was clicked last goes over the others.
+document.querySelector('.paper-toys').addEventListener('click', ({ target, currentTarget }) => {
+  const toy = target.closest('button')
 
-  toy.addEventListener('click', async () => {
-    toy.parentElement.querySelectorAll('button').forEach(button => button.classList.remove('paper-toys__front'))
-    toy.classList.add('paper-toys__front')
-
-    if (away) {
-      return
-    }
-
-    away = true
-    await (calm.matches ? toy.animate({ opacity: [1, 0] }, 300) : leave(toy, toy.firstElementChild)).finished
-    await toy.animate({ opacity: [0, 1] }, { delay: 900, duration: 400, fill: 'backwards' }).finished
-    away = false
-  })
-}
+  if (toy) {
+    currentTarget.querySelectorAll('button').forEach(button => button.classList.toggle('paper-toys__front', button === toy))
+  }
+})
 
 listen(document.querySelector('.paper-toys__ball'), roll)
 listen(document.querySelector('.paper-toys__plane'), fly)

@@ -104,9 +104,13 @@ final class GamesTest extends TestCase
             self::assertStringContainsString('alt="' . $name . '"', $home);
             $landing = self::page('/' . $slug);
             self::assertStringContainsString('<h1', $landing);
-            self::assertStringContainsString('series-hero--page series-hero--' . $slug, $landing);
-            self::assertStringContainsString('<h1 class="series-hero__logo">', $landing);
-            self::assertStringNotContainsString('series-hero__artwork', $landing);
+            self::assertStringContainsString('<h1 class="game__logo game__logo--series"><img src="https://games.trovster.com/img/' . $slug . '/', $landing);
+            self::assertStringContainsString('<img src="https://games.trovster.com/img/' . $slug . '/artwork.webp" srcset="https://games.trovster.com/img/' . $slug . '/artwork-600.webp 600w,', $landing);
+
+            foreach (['artwork-600' => [600, 300], 'artwork-1200' => [1200, 600], 'artwork' => [2400, 1200]] as $file => $size) {
+                self::assertSame($size, array_slice(getimagesize(self::buildPath('img/' . $slug . '/' . $file . '.webp')) ?: [], 0, 2));
+            }
+
             self::assertStringContainsString('<a href="https://games.trovster.com/" class="game__back">', $landing);
             self::assertStringContainsString('Back to all games</a>', $landing);
             if ($slug !== 'tiny-tarmac') {
@@ -127,7 +131,6 @@ final class GamesTest extends TestCase
 
         foreach (['paper-craft', 'dog-and-duffer', 'sewniverse'] as $slug) {
             $landing = self::page('/' . $slug);
-            self::assertStringContainsString('series-hero--page', $landing);
             self::assertStringContainsString('/img/' . $slug . '/logo.webp', $landing);
             self::assertFileExists(self::buildPath('img/' . $slug . '/logo.webp'));
         }
@@ -194,6 +197,8 @@ final class GamesTest extends TestCase
         $source = dirname(__DIR__, 2) . '/source';
         preg_match_all('/data-character="([a-z]+)"/', $html, $characters);
         self::assertSame(['thimble', 'bob', 'denim', 'patch', 'scraps', 'needle', 'pom', 'tuft', 'mitten', 'cross', 'earth', 'mars', 'jupiter', 'venus'], $characters[1]);
+        self::assertStringContainsString('class="felt-rocket"', $html);
+        self::assertSame(getimagesize("{$source}/img/sewniverse/rocket.webp"), getimagesize("{$source}/img/sewniverse/rocket-flying.webp")); // one takes the other's place
         self::assertStringContainsString('<section class="characters" aria-labelledby="sewniverse-characters">', $html);
         self::assertStringNotContainsString('<details class="characters"', $html);
         foreach ($characters[1] as $character) {
@@ -253,7 +258,6 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('class="game__logo game__logo--left"', $kerbAppeal);
         self::assertStringContainsString('<h2 class="title">Kerb Appeal</h2>', $kerbAppeal);
         self::assertStringContainsString('<p class="tagline">A Closed-Road City Racing Game.</p>', $kerbAppeal);
-        self::assertStringContainsString('series-hero--page series-hero--tiny-tarmac', $html);
         self::assertSame(3, substr_count($html, 'class="series-game"'));
         foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends'] as $slug) {
             self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac' . $slug . '"', $html);
@@ -263,6 +267,15 @@ final class GamesTest extends TestCase
         }
         self::assertSame(2, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
         self::assertSame(1, substr_count($html, 'data-cars="https://games.trovster.com/models/flat-out.glb"'));
+        self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/parcels.glb"'));
+        self::assertFileExists(self::buildPath('models/parcels.glb'));
+
+        // The introduction links to each group, with a divider of its own before the Originals, the Arcade and Flat Out.
+        preg_match_all('/<a href="#([a-z-]+)" style="--section|class="(truck[a-z -]*)"|<section id="([a-z-]+)"/', $html, $matches);
+        self::assertSame(
+            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out'],
+            array_map(fn (int $i): string => $matches[1][$i] . $matches[2][$i] . $matches[3][$i], array_keys($matches[0])),
+        );
     }
 
     /** A picture of every track, before the screenshots. */
