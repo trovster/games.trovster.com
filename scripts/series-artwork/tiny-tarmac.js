@@ -1,4 +1,4 @@
-// An afternoon in Tiny Tarmac's town, with all four kinds of game in it: the truck is about to meet a lamppost, the elephant and the giraffe from the circus are out for a walk, trucks from Night Sort are at the market for their parcels, and two of the Flat Out cars are racing down the street.
+// An afternoon in Tiny Tarmac's town, with most of its kinds of game in it: the truck is about to meet a lamppost, the elephant and the giraffe from the circus are out for a walk, trucks from Night Sort are at the market for their parcels, and two of the Flat Out cars are racing down the street.
 import { Mesh, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 

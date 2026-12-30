@@ -300,7 +300,7 @@ final class GamesTest extends TestCase
         // The introduction links to each group, with a divider of its own before the Originals, the Arcade and Flat Out.
         preg_match_all('/<a href="#([a-z-]+)" style="--section|class="(truck[a-z -]*)"|<section id="([a-z-]+)"/', $html, $matches);
         self::assertSame(
-            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out'],
+            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'beyond-the-map', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'beyond-the-map'],
             array_map(fn (int $i): string => $matches[1][$i] . $matches[2][$i] . $matches[3][$i], array_keys($matches[0])),
         );
     }

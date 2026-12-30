@@ -1777,7 +1777,7 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         background-color: var(--game-background);
     }
 
-    /* The four kinds of game, in the colours of their sections. */
+    /* The kinds of game, in the colours of their sections. */
     .tiny-sections {
         display: grid;
         gap: 1rem;
@@ -1786,9 +1786,18 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         padding: 0;
         list-style: none;
 
-        /* One, two or four across, so that none is left on its own. */
-        @media (min-width: 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        @media (min-width: 64rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        /* One or two across, where a last one without a neighbour fills its row, or all of them in one row. */
+        @media (40rem <= width < 64rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        }
+
+        @media (width >= 64rem) {
+            grid-auto-columns: minmax(0, 1fr);
+            grid-auto-flow: column;
+            grid-template-columns: none;
+        }
 
         a {
             display: grid;

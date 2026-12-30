@@ -12,7 +12,7 @@
         <p>
             There was one truck, one small town, and one game about not hitting things. Then the truck found
             other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
-            Now there are {{ $tarmacGames->count() }} games, in four sections, and more on the way.
+            Now there are {{ $tarmacGames->count() }} games, in five sections, and more on the way.
         </p>
         <p>
             They all share the same small roads, so start anywhere.
@@ -26,12 +26,13 @@
             ['odd-jobs', 'Odd Jobs', 'The same truck, with stranger loads: sheep, elephants, snow, and a delivery to the moon.', $oddJobs, '#4f3f22', '#ffbe3d'],
             ['arcade', 'The Arcade', 'Puzzles from the rest of the job. Pack the truck, sort the parcels, and build the bridge.', $arcade, '#2a2350', '#8f7fe8'],
             ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and round the houses.', $flatOut, '#12382c', '#3fae7a'],
+            ['beyond-the-map', 'Beyond the Map', 'Where the road ends. Six wild stages, one compass, and no arrow to follow.', $beyond, '#4a2c1a', '#ff9447'],
         ] as [$anchor, $name, $about, $items, $colour, $line])
         <li>
             <a href="#{{ $anchor }}" style="--section-background: {{ $colour }}; --section-line: {{ $line }}">
                 <strong>{{ $name }}</strong>
                 <span>{{ $about }}</span>
-                <small>{{ $items->count() }} games</small>
+                <small>{{ $items->count() }} {{ \Illuminate\Support\Str::plural('game', $items) }}</small>
             </a>
         </li>
         @endforeach
