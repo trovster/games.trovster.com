@@ -42,7 +42,7 @@ in somebody else's lane.
 
 - **Six strips:** a dry runway in the morning, a breezy pier, a muddy farm at sunset, a frozen lake, a dock in the rain, and a city street at night. Each has its own grip, and the slippery ones want fewer revs.
 - **Knockout:** win the quarter-final, the semi-final and the final. Reach the final to open the next strip.
-- **Four cars:** Crumpet, a hot rod, Dolores, a gasser, Bruiser, a muscle car, and Beanpole, a slingshot dragster. Each is good at something different, in your own colour and with your own number.
+- **Four cars:** Rod, a hot rod, Dolores, a gasser, Bruiser, a muscle car, and Beanpole, a slingshot dragster. Each is good at something different, in your own colour and with your own number.
 - **Keep it straight:** the grip is on the dark rubber, and wheelspin swings you about until you ease off. Leave before green or cross into the other lane, and you've lost.
 - **Rivals:** polite ones dawdle, pushy ones sometimes go before the green, and rude ones hardly ever get it wrong. There's a star for beating each.
 - **Time slip:** your reaction, your run and your speed after every race, beside theirs.
