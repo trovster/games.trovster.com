@@ -27,9 +27,7 @@ return [
     'mastodon' => 'https://mastodon.social/@trovster',
     'mainUrl' => 'https://www.trovster.com',
 
-    'flatOut' => [
-        ['title' => 'Loose Ends', 'tagline' => 'Sideways is a direction.', 'colour' => '#f0b46c'],
-    ],
+    'flatOut' => [],
 
     'build' => [
         'views' => 'resources/views',
