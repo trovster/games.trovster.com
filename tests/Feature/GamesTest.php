@@ -296,6 +296,9 @@ final class GamesTest extends TestCase
         self::assertSame(1, substr_count($html, 'data-cars="https://games.trovster.com/models/flat-out.glb"'));
         self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/parcels.glb"'));
         self::assertFileExists(self::buildPath('models/parcels.glb'));
+        self::assertStringContainsString('data-character="truck" data-name="Big Red"', $html);
+        self::assertStringContainsString('data-models="https://games.trovster.com/models"', $html);
+        self::assertFileExists(self::buildPath('img/characters/truck.webp'));
 
         // The introduction links to each group, with a divider of its own before the Originals, the Arcade and Flat Out.
         preg_match_all('/<a href="#([a-z-]+)" style="--section|class="(truck[a-z -]*)"|<section id="([a-z-]+)"/', $html, $matches);

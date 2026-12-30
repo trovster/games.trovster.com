@@ -1,5 +1,5 @@
-// The Sewniverse's characters, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
-const list = document.querySelector('.characters ul')
+// The Sewniverse's characters, and Tiny Tarmac's Big Red, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
+const list = document.querySelector('[data-models]')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const circle = Math.PI * 2
 const sway = 0.07 // how far a push swings what hangs on a thread
@@ -89,7 +89,7 @@ const turnTo = (character, goal) => {
   }
 }
 
-const faceFront = character => turnTo(character, Math.round(character.yaw / circle) * circle)
+const faceFront = character => turnTo(character, Math.round((character.yaw - character.front) / circle) * circle + character.front)
 
 // What hangs on a thread swings, and everyone else turns to face you. It's the same swing however often it's pushed, so that it never leaves its picture.
 const tap = (character, way) => {
@@ -204,7 +204,8 @@ const views = new IntersectionObserver(entries => entries.forEach(({ target, isI
 }), { rootMargin: '100px' })
 
 list.querySelectorAll('[data-character]').forEach(element => {
-  characters.set(element, { element, yaw: 0, speed: 0, goal: null, swing: 0, push: 0, held: false, visible: false, loading: false })
+  const front = Number(element.dataset.front ?? 0) // which way it faces to begin with
+  characters.set(element, { element, front, yaw: front, speed: 0, goal: null, swing: 0, push: 0, held: false, visible: false, loading: false })
   views.observe(element)
 })
 

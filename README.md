@@ -68,6 +68,14 @@ node scripts/parcels.mjs
 node scripts/tiny-tarmac-lettering.mjs
 ```
 
+### Big Red
+
+The truck beside Tiny Tarmac's introduction, or below it on phones, turns left and right when it's dragged. It works the same way as the Sewniverse's characters below, with the same scripts, and its model is the dividers' `source/models/truck.glb`. After changing the truck, take its picture again:
+
+```sh
+node scripts/characters.mjs pictures https://games.trovster.test/tiny-tarmac/
+```
+
 ### Flat Out's cars and tracks
 
 On the race track before the Flat Out games, the truck waits behind a car from each of them, in the games' order; it stays away from narrow screens. The cars come from `source/models/flat-out.glb`. The pictures of the tracks on those games' pages, listed under `tracks` in their Markdown files, are of the tracks themselves, built by each game's own code. The script writes each track's `outline` there too, so that only the track itself answers to the mouse. Beyond the Map has stages instead, so they are listed with `tracksTitle: Stages`, and its car isn't on the race track. After changing a car or a track (`playwright-core` is installed without saving, and the games' folders are beside this one):

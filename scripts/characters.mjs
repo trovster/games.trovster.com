@@ -2,6 +2,7 @@
 // Needs the games' folders beside this one with their packages installed, Playwright's headless Chromium, cwebp and ImageMagick, and
 // npm i --no-save @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 meshoptimizer playwright-core
 // Then, once the site is built: node scripts/characters.mjs pictures https://games.trovster.test, for the pictures shown until the models load.
+// And for Tiny Tarmac's Big Red, whose model is scripts/truck.mjs's: node scripts/characters.mjs pictures https://games.trovster.test/tiny-tarmac/
 // The games make their characters in code, so this runs each game, makes one of each, and saves its shape as source/models/<name>.glb.
 // A material's name says which fabric it is, how often it repeats, and how much its edges catch the light: resources/js/characters-stage.js reads it.
 import { Document, NodeIO } from '@gltf-transform/core'

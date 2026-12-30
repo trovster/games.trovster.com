@@ -1,5 +1,5 @@
 import {
-  ACESFilmicToneMapping, CanvasTexture, CylinderGeometry, DirectionalLight, EquirectangularReflectionMapping, Group, HemisphereLight, Mesh,
+  ACESFilmicToneMapping, Box3, CanvasTexture, CylinderGeometry, DirectionalLight, EquirectangularReflectionMapping, Group, HemisphereLight, Mesh,
   MeshBasicMaterial, MeshStandardMaterial, NoColorSpace, PCFShadowMap, PerspectiveCamera, PlaneGeometry, RepeatWrapping, SRGBColorSpace, Scene,
   SphereGeometry, TextureLoader, WebGLRenderer
 } from 'three'
@@ -95,7 +95,9 @@ export const createStage = ({ models, fabrics }) => {
     mesh.castShadow = !material.transparent
     mesh.receiveShadow = true
 
-    if (kind === 'tin') {
+    if (!kind) {
+      material.toneMapped = false // Big Red isn't made of anything: it keeps the colours it has in Tiny Tarmac
+    } else if (kind === 'tin') {
       material.envMap = bench
       material.envMapIntensity = 1.1
     } else if (kind !== 'plain') {
@@ -161,13 +163,16 @@ export const createStage = ({ models, fabrics }) => {
       turn.add(await planet(name))
     } else {
       const { scene: model } = await gltf.loadAsync(`${models}/${name}.glb`)
-      const { tall, wide } = model.userData
+      model.traverse(({ name, position }) => { if (name.startsWith('wheel-')) position.y += 0.245 }) // Big Red's, pressed up by the weight of five parcels, as in the game
+      const { min, max } = new Box3().setFromObject(model)
+      const { tall = max.y - min.y, wide = Math.hypot(max.x, max.z) } = model.userData
+      const ground = 'tall' in model.userData ? 0 : min.y // the truck's middle is at its origin, and the characters stand on theirs
       const size = 1 / Math.max(tall / 2, wide)
       const meshes = []
       model.traverse(object => object.isMesh && meshes.push(object))
       await Promise.all(meshes.map(dress))
       model.scale.setScalar(size)
-      model.position.y = -tall * size / 2
+      model.position.y = -(tall / 2 + ground) * size
       top = tall * size / 2
       turn.add(model)
 
@@ -175,7 +180,7 @@ export const createStage = ({ models, fabrics }) => {
         tilt.position.y = top - 0.98
         const floor = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), shadow)
         floor.scale.set(wide * size * 1.9, 1, wide * size * 1.3)
-        floor.position.y = model.position.y - 0.004
+        floor.position.y = -tall * size / 2 - 0.004
         floor.renderOrder = -1
         tilt.add(floor)
       }

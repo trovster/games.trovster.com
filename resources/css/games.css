@@ -442,8 +442,8 @@ body:has(.games-tiles) {
         gap: 3rem;
     }
 
-    /* The rocket is narrow enough to fit beside them sooner. */
-    &:has(.felt-rocket) {
+    /* The rocket and Big Red are narrow enough to fit beside them sooner. */
+    &:has(.felt-rocket, .big-red) {
         @media (min-width: 45rem) {
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto;
@@ -895,6 +895,21 @@ main:has(.paper-toys, .felt-rocket) {
         inset: 0;
         inline-size: 100%;
         block-size: 100%;
+    }
+}
+
+/* Beside Tiny Tarmac's introduction, or below it. */
+.big-red {
+    inline-size: clamp(17rem, 38vw, 28rem);
+    margin-inline: auto;
+    aspect-ratio: 3 / 2; /* it's longer than it's tall, so the empty top of its square picture is cut off */
+    overflow: hidden;
+
+    img,
+    canvas {
+        inset-block-start: auto;
+        block-size: auto;
+        aspect-ratio: 1;
     }
 }
 

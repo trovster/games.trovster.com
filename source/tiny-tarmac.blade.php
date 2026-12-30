@@ -6,18 +6,27 @@
 @include('partials.series-hero', ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/tiny-tarmac/lettering.webp', 'heading' => 'h1'])
 
 <section class="games" aria-labelledby="tiny-tarmac-title">
-    <h2 id="tiny-tarmac-title" class="title">Tiny Tarmac</h2>
-    <p class="tagline">It all started with one lamppost.</p>
-    <div class="games__summary">
-        <p>
-            There was one truck, one small town, and one game about not hitting things. Then the truck found
-            other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
-            Now there are {{ $tarmacGames->count() }} games, in five sections, and more on the way.
-        </p>
-        <p>
-            They all share the same small roads, so start anywhere.
-            <strong>Just don’t park on the grass.</strong>
-        </p>
+    <div class="series-introduction" data-models="{{ url('models') }}">
+        <div>
+            <h2 id="tiny-tarmac-title" class="title">Tiny Tarmac</h2>
+            <p class="tagline">It all started with one lamppost.</p>
+            <div class="games__summary">
+                <p>
+                    There was one truck, one small town, and one game about not hitting things. Then the truck found
+                    other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
+                    Now there are {{ $tarmacGames->count() }} games, in five sections, and more on the way.
+                </p>
+                <p>
+                    They all share the same small roads, so start anywhere.
+                    <strong>Just don’t park on the grass.</strong>
+                </p>
+            </div>
+        </div>
+
+        {{-- js/characters.js swaps the picture for the truck itself, which you can turn, like the Sewniverse's characters. --}}
+        <div class="characters__stage big-red" data-character="truck" data-name="Big Red" data-front="0.7">
+            <img src="{{ url('img/characters/truck.webp') }}" alt="Big Red, a big red truck with five parcels piled on the back." width="560" height="560" draggable="false" />
+        </div>
     </div>
 
     <ul class="tiny-sections">
@@ -169,6 +178,7 @@
 
 @push('scripts')
     <script type="module" src="{{ \App\Support\Asset::vite('resources/js/truck.js') }}"></script>
+    <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
 @endpush
 
 </x-layout>
