@@ -1804,11 +1804,16 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         --game-background: var(--flat-out-background);
     }
 
+    #tiny-tide { --game-background: #0f4254; }
+    #tiny-turbulence { --game-background: #2b3a78; }
+
     #off-the-circuit .games__icons { margin-block-end: 2rem; } /* the other sections have some words in between */
 
     #arcade,
     #flat-out,
-    #off-the-circuit {
+    #off-the-circuit,
+    #tiny-tide,
+    #tiny-turbulence {
         max-inline-size: none;
         padding-inline: max(1.5rem, 50% - 34.5rem); /* half of 72rem, without its padding: in line with the section above */
         background-color: var(--game-background);
@@ -1823,18 +1828,9 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         padding: 0;
         list-style: none;
 
-        /* One or two across, where a last one without a neighbour fills its row, or all of them in one row. */
-        @media (40rem <= width < 64rem) {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-
-            li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-        }
-
-        @media (width >= 64rem) {
-            grid-auto-columns: minmax(0, 1fr);
-            grid-auto-flow: column;
-            grid-template-columns: none;
-        }
+        /* All six, one across, two by three, or three by two. */
+        @media (width >= 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (width >= 48rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
         a {
             display: grid;
@@ -1962,12 +1958,12 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 
     .game-card__logo { inline-size: 60%; }
 
-    /* A game that isn't out yet: no link, and its logo is drawn here, like the Arcade ones, until it has its own. */
+    /* A game that isn't out yet: no link, and its logo is drawn here, like the Arcade ones, until it has its own. The horizon, if it has one, repeats along the bottom of its artwork. */
     .race-card {
         container-type: inline-size;
 
         .game-card__artwork {
-            background-color: var(--race-colour);
+            background: var(--race-colour) var(--race-horizon, none) 0 100% / auto 34% repeat-x;
         }
     }
 
