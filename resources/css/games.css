@@ -1156,6 +1156,7 @@ main:has(.paper-toys) {
 }
 
 .game__information,
+.game__tracks,
 .game__screenshots {
     max-inline-size: 72rem;
     margin-inline: auto;
@@ -1181,6 +1182,7 @@ main:has(.paper-toys) {
 
 .game__title,
 .game__summary,
+.game__tracks h2,
 .game__screenshots h2,
 .series-list .games__universe > h2,
 .tiny-landing .games > h2,
@@ -1272,6 +1274,83 @@ main:has(.paper-toys) {
         margin-block-end: 1rem;
         font-size: 1.75rem;
     }
+}
+
+/* A model of each track, seen from above. Made by scripts/flat-out.mjs. */
+.game__tracks {
+    padding-block-start: 0;
+
+    h2 {
+        margin-block-end: 1rem;
+        font-size: 1.75rem;
+    }
+
+    ul {
+        display: grid;
+        gap: 2rem 1.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+}
+
+/* The track and its name both open it, but not the empty corners round the track: they are outside its outline, which the script works out. */
+.game__track {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: italic 900 1.5rem/1.2 Barlow, system-ui, sans-serif;
+    text-align: center;
+    cursor: zoom-in;
+    pointer-events: none;
+
+    /* The line under its name shows the focus instead. */
+    &:focus-visible {
+        outline: none;
+    }
+
+    &:is(:hover, :focus-visible) .game__track-name {
+        text-decoration-line: underline;
+    }
+}
+
+.game__track-picture {
+    position: relative;
+    display: block;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        clip-path: var(--track-outline);
+        pointer-events: auto;
+    }
+
+    img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        filter: drop-shadow(0 0.75rem 0.75rem rgb(0 0 0 / 0.35));
+        transition: scale 0.4s var(--game-ease), rotate 0.4s var(--game-ease);
+    }
+
+    /* Only the track moves it, not its name. */
+    &:hover img {
+        scale: 1.07;
+        rotate: -2.5deg;
+    }
+}
+
+.game__track-name {
+    display: inline-block;
+    margin-block-start: 0.5rem;
+    pointer-events: auto;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.2em;
 }
 
 /* Screenshots keep their 16:9 shape; the first spans two columns and two rows. */
@@ -1398,6 +1477,27 @@ main:has(.paper-toys) {
         }
     }
 
+}
+
+/* A track has no frame, and its name below it. */
+.game__lightbox--track {
+    inline-size: min(calc(100% - 2rem), calc((100vh - 8rem) * 5 / 3));
+
+    @media (min-width: 48rem) {
+        inline-size: min(calc(100% - 12rem), calc((100vh - 10rem) * 5 / 3), 96rem);
+    }
+
+    > img {
+        border: 0;
+        box-shadow: none;
+    }
+}
+
+.game__lightbox-title {
+    margin: 0.5rem 0 0;
+    color: var(--game-text);
+    font: italic 900 clamp(1.5rem, 4vw, 2.25rem)/1.2 Barlow, system-ui, sans-serif;
+    text-align: center;
 }
 
 .project__screenshot-pagination > .popover__button {

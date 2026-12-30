@@ -46,6 +46,30 @@
             </aside>
         </div>
 
+        @if ($page->tracks)
+        <section class="game__tracks" aria-labelledby="game-tracks">
+            <h2 id="game-tracks">{{ $page->tracksTitle ?? 'Tracks' }}</h2>
+
+            <ul>
+                @foreach ($page->tracks as $track)
+                <li>
+                    <button
+                        type="button"
+                        class="game__track project__screenshot-trigger"
+                        style="--track-outline: polygon({{ $track['outline'] }})"
+                        aria-haspopup="dialog"
+                        aria-controls="game-track-{{ $loop->iteration }}"
+                        popovertarget="game-track-{{ $loop->iteration }}">
+                        <span class="game__track-picture"><img src="{{ url(\Illuminate\Support\Str::replaceLast('.', '-800.', $track['image'])) }}" alt="" loading="lazy" width="800" height="480" /></span>
+                        <span class="game__track-name">{{ $track['name'] }}</span>
+                    </button>
+                    @include('partials.lightbox', ['gallery' => 'game-track', 'label' => $track['name'], 'step' => 'track', 'title' => $track['name'], 'image' => $track['image'], 'alt' => "{$track['name']}, seen from above", 'width' => 1600, 'height' => 960])
+                </li>
+                @endforeach
+            </ul>
+        </section>
+        @endif
+
         @if ($screenshots !== [])
         {{-- The project__screenshot-* classes and data-project-screenshot are the hooks for screenshots.js. --}}
         <section class="game__screenshots" aria-labelledby="game-screenshots">
@@ -68,42 +92,14 @@
                     <figcaption>{{ $screenshot['caption'] }}</figcaption>
                     @endif
 
-                    <dialog
-                        id="{{ $screenshotId }}"
-                        popover="auto"
-                        class="game__lightbox project__screenshot-popover"
-                        aria-modal="true"
-                        aria-label="Screenshot {{ $loop->iteration }} of {{ $loop->count }}">
-                        <img src="{{ url($screenshot['image']) }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" tabindex="-1" autofocus />
-
-                        @if ($loop->count > 1)
-                        <nav class="project__screenshot-pagination" aria-label="Screenshots" hidden>
-                            <button
-                                type="button"
-                                class="popover__button"
-                                popovertarget="game-screenshot-{{ $loop->first ? $loop->count : $loop->index }}"
-                                popovertargetaction="show"
-                                data-project-screenshot="previous"
-                                aria-label="Previous screenshot">
-                                <x-icon name="arrow-left-02" />
-                            </button>
-                            <button
-                                type="button"
-                                class="popover__button"
-                                popovertarget="game-screenshot-{{ $loop->last ? 1 : $loop->iteration + 1 }}"
-                                popovertargetaction="show"
-                                data-project-screenshot="next"
-                                aria-label="Next screenshot">
-                                <x-icon name="arrow-right-02" />
-                            </button>
-                        </nav>
-                        @endif
-                    </dialog>
+                    @include('partials.lightbox', ['gallery' => 'game-screenshot', 'label' => "Screenshot {$loop->iteration} of {$loop->count}", 'step' => 'screenshot', 'image' => $screenshot['image'], 'alt' => $screenshot['alt'], 'width' => 1600, 'height' => 900])
                 </figure>
                 @endforeach
             </div>
         </section>
+        @endif
 
+        @if ($screenshots !== [] || $page->tracks)
         @push('scripts')
             <script type="module" src="{{ \App\Support\Asset::vite('resources/js/screenshots.js') }}"></script>
         @endpush

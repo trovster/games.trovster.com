@@ -80,7 +80,7 @@
     </div>
 </section>
 
-<button type="button" class="truck truck--race" data-model="{{ url('models/truck.glb') }}" aria-label="Send the truck round the track">
+<button type="button" class="truck truck--race" data-model="{{ url('models/truck.glb') }}" data-cars="{{ url('models/flat-out.glb') }}" aria-label="Send the cars round the track">
     <canvas></canvas>
 </button>
 

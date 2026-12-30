@@ -14,6 +14,25 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#f0b46c"
+tracks:
+    - name: "Bucket and Spade"
+      image: /img/games/tiny-tarmac-loose-ends/track-bucket-and-spade.webp
+      outline: "2% 52%, 7% 34%, 9% 27%, 10% 25%, 13% 22%, 17% 20%, 22% 20%, 83% 29%, 88% 30%, 94% 33%, 97% 38%, 98% 54%, 98% 72%, 97% 76%, 96% 79%, 93% 82%, 91% 83%, 86% 83%, 80% 82%, 12% 70%, 8% 69%, 4% 66%, 3% 64%, 2% 59%"
+    - name: "Stick in the Mud"
+      image: /img/games/tiny-tarmac-loose-ends/track-stick-in-the-mud.webp
+      outline: "2% 61%, 5% 49%, 12% 23%, 14% 17%, 15% 15%, 19% 11%, 21% 10%, 31% 10%, 39% 11%, 81% 17%, 87% 18%, 91% 20%, 95% 24%, 96% 27%, 97% 34%, 98% 63%, 98% 79%, 97% 85%, 94% 91%, 91% 93%, 89% 94%, 84% 94%, 72% 92%, 55% 89%, 22% 83%, 12% 81%, 9% 80%, 6% 78%, 4% 75%, 3% 73%, 2% 67%"
+    - name: "Cold Shoulder"
+      image: /img/games/tiny-tarmac-loose-ends/track-cold-shoulder.webp
+      outline: "2% 62%, 11% 28%, 14% 17%, 16% 13%, 19% 10%, 21% 9%, 32% 9%, 68% 14%, 82% 16%, 87% 17%, 90% 18%, 93% 20%, 95% 23%, 96% 25%, 97% 35%, 98% 65%, 98% 82%, 97% 86%, 96% 89%, 95% 91%, 93% 93%, 90% 95%, 86% 95%, 80% 94%, 30% 85%, 10% 81%, 7% 80%, 5% 78%, 3% 74%, 2% 68%"
+    - name: "Monte Carload"
+      image: /img/games/tiny-tarmac-loose-ends/track-monte-carload.webp
+      outline: "2% 58%, 3% 54%, 9% 32%, 12% 22%, 13% 19%, 15% 16%, 16% 15%, 20% 13%, 26% 13%, 47% 16%, 88% 22%, 92% 24%, 95% 27%, 96% 30%, 97% 34%, 98% 60%, 98% 78%, 97% 83%, 96% 85%, 94% 88%, 91% 90%, 84% 90%, 56% 85%, 17% 78%, 12% 77%, 9% 76%, 7% 75%, 4% 72%, 3% 69%, 2% 65%"
+    - name: "Cross Purposes"
+      image: /img/games/tiny-tarmac-loose-ends/track-cross-purposes.webp
+      outline: "2% 55%, 8% 33%, 10% 26%, 11% 23%, 13% 20%, 14% 19%, 18% 17%, 25% 17%, 53% 21%, 87% 26%, 90% 27%, 92% 28%, 94% 30%, 96% 33%, 97% 36%, 98% 56%, 98% 75%, 97% 80%, 96% 82%, 93% 85%, 91% 86%, 84% 86%, 67% 83%, 22% 75%, 11% 73%, 8% 72%, 6% 71%, 4% 69%, 3% 67%, 2% 62%"
+    - name: "Long Way Home"
+      image: /img/games/tiny-tarmac-loose-ends/track-long-way-home.webp
+      outline: "2% 67%, 4% 59%, 8% 44%, 15% 18%, 17% 11%, 18% 9%, 20% 7%, 31% 7%, 88% 15%, 92% 16%, 94% 17%, 95% 18%, 96% 20%, 97% 36%, 98% 65%, 98% 90%, 97% 93%, 95% 95%, 86% 95%, 9% 81%, 6% 80%, 4% 79%, 3% 78%, 2% 75%"
 screenshots:
     - image: /img/games/tiny-tarmac-loose-ends/screenshot-1.webp
       alt: "The Tiny Tarmac: Loose Ends opening screen: six tracks to choose from, polite, pushy or rude rivals, and a race along the beach going on behind."

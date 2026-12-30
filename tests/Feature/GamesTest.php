@@ -262,6 +262,28 @@ final class GamesTest extends TestCase
             self::assertStringContainsString($heading, $html);
         }
         self::assertSame(2, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
+        self::assertSame(1, substr_count($html, 'data-cars="https://games.trovster.com/models/flat-out.glb"'));
+    }
+
+    /** A picture of every track, before the screenshots. */
+    #[Test]
+    public function flatOutGamesShowTheirTracks(): void
+    {
+        foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends'] as $game) {
+            $html = self::page('/tiny-tarmac/' . $game);
+            preg_match_all('/<img src="https:\/\/games\.trovster\.com(\/img\/games\/tiny-tarmac-' . $game . '\/track-[a-z-]+\.webp)" alt="[^"]+, seen from above"/', $html, $matches);
+
+            self::assertCount(6, array_unique($matches[1]));
+            self::assertSame(6, substr_count($html, 'class="game__track project__screenshot-trigger"'));
+            self::assertSame(6, substr_count($html, 'aria-label="Next track"'));
+            foreach ($matches[1] as $image) {
+                self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image);
+                self::assertFileExists(dirname(__DIR__, 2) . '/source' . str_replace('.webp', '-800.webp', $image));
+            }
+            self::assertLessThan(strpos($html, 'id="game-screenshots"'), strpos($html, 'id="game-tracks"'));
+        }
+
+        self::assertStringNotContainsString('game__tracks', self::page('/tiny-tarmac/1'));
     }
 
     /** Decodes the code on every game's page, so one that opens the wrong address fails here. */

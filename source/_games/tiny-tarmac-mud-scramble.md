@@ -14,6 +14,25 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#a8dc5a"
+tracks:
+    - name: "Bottom Field"
+      image: /img/games/tiny-tarmac-mud-scramble/track-bottom-field.webp
+      outline: "6% 59%, 10% 43%, 17% 17%, 20% 11%, 25% 7%, 28% 6%, 35% 6%, 50% 8%, 79% 12%, 85% 14%, 88% 16%, 91% 20%, 93% 24%, 94% 37%, 94% 80%, 93% 87%, 91% 92%, 86% 97%, 83% 98%, 77% 99%, 34% 91%, 18% 88%, 13% 86%, 11% 84%, 9% 81%, 7% 77%, 6% 71%"
+    - name: "Spoil Heap"
+      image: /img/games/tiny-tarmac-mud-scramble/track-spoil-heap.webp
+      outline: "2% 56%, 3% 51%, 8% 33%, 10% 26%, 11% 23%, 12% 21%, 17% 16%, 19% 15%, 31% 15%, 38% 16%, 79% 22%, 85% 23%, 88% 24%, 90% 25%, 95% 30%, 96% 32%, 97% 36%, 98% 60%, 98% 73%, 97% 80%, 95% 84%, 93% 87%, 89% 89%, 80% 89%, 52% 84%, 13% 77%, 10% 76%, 8% 75%, 5% 72%, 3% 68%, 2% 61%"
+    - name: "Pine End"
+      image: /img/games/tiny-tarmac-mud-scramble/track-pine-end.webp
+      outline: "2% 55%, 5% 43%, 10% 25%, 12% 21%, 14% 19%, 17% 17%, 19% 16%, 27% 16%, 55% 20%, 82% 24%, 87% 25%, 89% 26%, 92% 28%, 94% 30%, 97% 36%, 98% 58%, 98% 73%, 97% 79%, 95% 83%, 92% 86%, 89% 88%, 85% 88%, 73% 86%, 50% 82%, 11% 75%, 7% 73%, 5% 71%, 3% 67%, 2% 61%"
+    - name: "Old Airfield"
+      image: /img/games/tiny-tarmac-mud-scramble/track-old-airfield.webp
+      outline: "2% 55%, 8% 33%, 10% 26%, 11% 23%, 12% 21%, 14% 18%, 18% 16%, 23% 15%, 37% 17%, 78% 23%, 84% 24%, 89% 25%, 92% 27%, 95% 30%, 97% 36%, 98% 58%, 98% 75%, 97% 80%, 95% 84%, 92% 87%, 89% 88%, 83% 88%, 16% 76%, 11% 75%, 8% 74%, 4% 70%, 3% 67%, 2% 62%"
+    - name: "Boggy Bottom"
+      image: /img/games/tiny-tarmac-mud-scramble/track-boggy-bottom.webp
+      outline: "4% 65%, 11% 37%, 17% 15%, 18% 12%, 19% 10%, 22% 7%, 26% 5%, 33% 5%, 83% 12%, 89% 14%, 92% 17%, 94% 20%, 95% 25%, 96% 61%, 96% 84%, 95% 89%, 92% 95%, 90% 97%, 88% 98%, 82% 99%, 23% 88%, 18% 87%, 14% 86%, 11% 85%, 9% 84%, 5% 78%, 4% 71%"
+    - name: "Saturday Night"
+      image: /img/games/tiny-tarmac-mud-scramble/track-saturday-night.webp
+      outline: "2% 62%, 3% 56%, 8% 37%, 12% 23%, 14% 17%, 15% 15%, 17% 12%, 19% 10%, 21% 9%, 24% 8%, 32% 8%, 81% 15%, 85% 16%, 88% 17%, 91% 19%, 94% 22%, 96% 26%, 97% 36%, 98% 65%, 98% 77%, 97% 83%, 96% 87%, 95% 89%, 93% 92%, 90% 95%, 88% 96%, 79% 96%, 61% 93%, 34% 88%, 13% 84%, 9% 82%, 5% 78%, 4% 75%, 3% 71%, 2% 64%"
 screenshots:
     - image: /img/games/tiny-tarmac-mud-scramble/screenshot-1.webp
       alt: "The Tiny Tarmac: Mud Scramble opening screen: six tracks to choose from, polite, pushy or rude rivals, and a race going on behind."

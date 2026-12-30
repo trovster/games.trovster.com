@@ -14,6 +14,25 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#7fd8f5"
+tracks:
+    - name: "Lakeside"
+      image: /img/games/tiny-tarmac-open-wheels/track-lakeside.webp
+      outline: "2% 57%, 6% 42%, 9% 31%, 11% 24%, 12% 21%, 17% 16%, 28% 16%, 59% 20%, 89% 25%, 92% 26%, 95% 29%, 97% 33%, 98% 56%, 98% 77%, 97% 82%, 96% 84%, 94% 86%, 92% 87%, 89% 87%, 77% 85%, 60% 82%, 15% 74%, 10% 73%, 7% 72%, 5% 71%, 4% 70%, 3% 68%, 2% 64%"
+    - name: "Lone Star"
+      image: /img/games/tiny-tarmac-open-wheels/track-lone-star.webp
+      outline: "2% 61%, 3% 56%, 11% 26%, 15% 14%, 16% 12%, 17% 11%, 21% 9%, 27% 9%, 62% 13%, 69% 14%, 85% 17%, 90% 18%, 92% 19%, 95% 22%, 96% 24%, 97% 29%, 98% 49%, 98% 80%, 97% 87%, 96% 89%, 93% 92%, 91% 93%, 84% 93%, 78% 92%, 34% 84%, 13% 80%, 9% 79%, 7% 78%, 4% 76%, 3% 73%, 2% 68%"
+    - name: "Tall Trees"
+      image: /img/games/tiny-tarmac-open-wheels/track-tall-trees.webp
+      outline: "2% 62%, 5% 50%, 15% 11%, 18% 5%, 20% 3%, 28% 3%, 57% 5%, 90% 13%, 92% 14%, 95% 17%, 96% 20%, 97% 31%, 99% 71%, 99% 79%, 97% 90%, 96% 93%, 93% 96%, 90% 97%, 86% 97%, 80% 96%, 69% 94%, 31% 87%, 15% 84%, 10% 83%, 7% 82%, 4% 79%, 3% 77%, 2% 71%"
+    - name: "Wet Weekend"
+      image: /img/games/tiny-tarmac-open-wheels/track-wet-weekend.webp
+      outline: "2% 66%, 5% 54%, 11% 31%, 14% 20%, 16% 13%, 17% 10%, 19% 8%, 21% 7%, 32% 7%, 68% 12%, 82% 14%, 88% 15%, 91% 16%, 93% 17%, 95% 19%, 96% 22%, 97% 36%, 98% 66%, 98% 86%, 97% 91%, 95% 94%, 94% 95%, 92% 96%, 86% 96%, 9% 82%, 7% 81%, 3% 77%, 2% 72%"
+    - name: "Over & Under"
+      image: /img/games/tiny-tarmac-open-wheels/track-over-and-under.webp
+      outline: "2% 56%, 10% 27%, 12% 21%, 13% 19%, 16% 16%, 18% 15%, 24% 15%, 60% 19%, 87% 24%, 91% 25%, 94% 27%, 96% 30%, 97% 33%, 98% 51%, 98% 77%, 97% 82%, 96% 84%, 94% 86%, 92% 87%, 87% 87%, 75% 85%, 30% 77%, 8% 73%, 6% 72%, 4% 70%, 3% 68%, 2% 64%"
+    - name: "Tight Squeeze"
+      image: /img/games/tiny-tarmac-open-wheels/track-tight-squeeze.webp
+      outline: "2% 58%, 3% 54%, 11% 25%, 13% 19%, 18% 14%, 28% 14%, 83% 22%, 89% 23%, 91% 24%, 95% 28%, 96% 30%, 97% 33%, 98% 59%, 98% 78%, 97% 83%, 96% 85%, 94% 88%, 92% 89%, 85% 89%, 68% 86%, 40% 81%, 13% 76%, 8% 75%, 6% 74%, 4% 72%, 3% 70%, 2% 66%"
 screenshots:
     - image: /img/games/tiny-tarmac-open-wheels/screenshot-1.webp
       alt: "The Tiny Tarmac: Open Wheels opening screen: six tracks to choose from, polite, pushy or rude rivals, and a race going on behind."

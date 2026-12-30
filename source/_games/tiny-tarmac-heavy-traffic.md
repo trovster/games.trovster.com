@@ -14,6 +14,25 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#ffe066"
+tracks:
+    - name: "Ring Road"
+      image: /img/games/tiny-tarmac-heavy-traffic/track-ring-road.webp
+      outline: "2% 59%, 4% 51%, 7% 40%, 13% 19%, 14% 17%, 16% 14%, 20% 12%, 30% 12%, 86% 20%, 89% 21%, 91% 22%, 94% 25%, 96% 28%, 97% 32%, 98% 62%, 98% 79%, 97% 83%, 96% 86%, 95% 88%, 93% 90%, 89% 92%, 86% 92%, 80% 91%, 30% 82%, 14% 79%, 10% 78%, 7% 77%, 5% 75%, 3% 71%, 2% 65%"
+    - name: "Loading Bay"
+      image: /img/games/tiny-tarmac-heavy-traffic/track-loading-bay.webp
+      outline: "2% 61%, 3% 57%, 10% 31%, 13% 20%, 14% 17%, 15% 15%, 19% 11%, 22% 10%, 25% 10%, 68% 16%, 82% 18%, 87% 19%, 90% 20%, 92% 21%, 95% 24%, 96% 26%, 97% 33%, 98% 63%, 98% 81%, 97% 86%, 96% 89%, 92% 92%, 90% 93%, 87% 93%, 81% 92%, 64% 89%, 20% 81%, 10% 79%, 6% 77%, 5% 76%, 3% 73%, 2% 68%"
+    - name: "Low Tide"
+      image: /img/games/tiny-tarmac-heavy-traffic/track-low-tide.webp
+      outline: "2% 50%, 8% 29%, 10% 26%, 11% 25%, 13% 24%, 22% 24%, 29% 25%, 89% 34%, 92% 35%, 94% 36%, 95% 37%, 97% 40%, 98% 50%, 98% 72%, 97% 75%, 95% 78%, 92% 79%, 89% 79%, 37% 70%, 20% 67%, 9% 65%, 5% 64%, 3% 61%, 2% 58%"
+    - name: "Loose Fillings"
+      image: /img/games/tiny-tarmac-heavy-traffic/track-loose-fillings.webp
+      outline: "2% 63%, 3% 59%, 8% 40%, 12% 25%, 15% 15%, 16% 13%, 20% 9%, 22% 8%, 28% 8%, 36% 9%, 85% 16%, 89% 17%, 91% 18%, 95% 22%, 96% 24%, 97% 35%, 98% 65%, 98% 83%, 97% 88%, 96% 91%, 94% 93%, 90% 95%, 85% 95%, 79% 94%, 24% 84%, 9% 81%, 7% 80%, 4% 77%, 3% 75%, 2% 70%"
+    - name: "Burst Main"
+      image: /img/games/tiny-tarmac-heavy-traffic/track-burst-main.webp
+      outline: "2% 62%, 4% 54%, 12% 24%, 14% 17%, 15% 15%, 19% 11%, 27% 11%, 35% 12%, 84% 19%, 89% 20%, 93% 22%, 95% 24%, 96% 26%, 97% 32%, 98% 62%, 98% 82%, 97% 87%, 93% 91%, 91% 92%, 88% 92%, 82% 91%, 32% 82%, 10% 78%, 7% 77%, 3% 73%, 2% 68%"
+    - name: "Night Shift"
+      image: /img/games/tiny-tarmac-heavy-traffic/track-night-shift.webp
+      outline: "2% 62%, 4% 54%, 13% 21%, 15% 15%, 16% 13%, 19% 11%, 30% 11%, 86% 19%, 91% 20%, 94% 22%, 96% 25%, 97% 33%, 98% 62%, 98% 82%, 97% 87%, 96% 89%, 94% 91%, 92% 92%, 87% 92%, 81% 91%, 15% 79%, 10% 78%, 6% 77%, 4% 75%, 3% 73%, 2% 70%"
 screenshots:
     - image: /img/games/tiny-tarmac-heavy-traffic/screenshot-1.webp
       alt: "The Tiny Tarmac: Heavy Traffic opening screen: six tracks to choose from, polite, pushy or rude rivals, and a truck race going on behind."

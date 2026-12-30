@@ -14,6 +14,26 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#c5a8ff"
+tracksTitle: Strips
+tracks:
+    - name: "Runway Three"
+      image: /img/games/tiny-tarmac-quick-off-the-mark/track-airfield.webp
+      outline: "2% 23%, 5% 19%, 9% 15%, 11% 14%, 13% 14%, 17% 16%, 22% 19%, 68% 47%, 89% 60%, 95% 64%, 98% 67%, 98% 71%, 97% 77%, 94% 86%, 93% 88%, 92% 89%, 87% 89%, 63% 73%, 4% 33%, 3% 32%, 2% 29%"
+    - name: "Pier Pressure"
+      image: /img/games/tiny-tarmac-quick-off-the-mark/track-pier.webp
+      outline: "2% 24%, 5% 19%, 6% 18%, 9% 16%, 14% 16%, 32% 27%, 84% 59%, 95% 66%, 97% 68%, 98% 70%, 98% 73%, 97% 78%, 96% 81%, 94% 86%, 93% 88%, 91% 89%, 89% 89%, 69% 76%, 66% 74%, 17% 41%, 4% 32%, 2% 30%"
+    - name: "Muck Spreader"
+      image: /img/games/tiny-tarmac-quick-off-the-mark/track-farm.webp
+      outline: "2% 23%, 7% 17%, 9% 15%, 11% 14%, 14% 14%, 24% 20%, 70% 48%, 88% 59%, 96% 64%, 98% 67%, 98% 71%, 97% 77%, 94% 86%, 93% 88%, 92% 89%, 90% 90%, 87% 89%, 82% 86%, 79% 84%, 36% 55%, 14% 40%, 4% 33%, 3% 32%, 2% 27%"
+    - name: "Thin Ice"
+      image: /img/games/tiny-tarmac-quick-off-the-mark/track-lake.webp
+      outline: "2% 24%, 4% 21%, 8% 16%, 11% 14%, 15% 14%, 35% 26%, 81% 54%, 94% 62%, 97% 65%, 98% 67%, 98% 71%, 97% 77%, 96% 80%, 94% 85%, 92% 89%, 91% 90%, 88% 90%, 84% 88%, 69% 78%, 38% 57%, 3% 33%, 2% 27%"
+    - name: "Wet Dock"
+      image: /img/games/tiny-tarmac-quick-off-the-mark/track-docks.webp
+      outline: "2% 22%, 9% 15%, 13% 15%, 20% 19%, 43% 33%, 82% 57%, 90% 62%, 96% 66%, 97% 67%, 98% 69%, 98% 72%, 97% 78%, 95% 84%, 93% 88%, 91% 89%, 88% 88%, 83% 85%, 3% 31%, 2% 29%"
+    - name: "Amber Gambler"
+      image: /img/games/tiny-tarmac-quick-off-the-mark/track-city.webp
+      outline: "2% 22%, 6% 17%, 8% 15%, 11% 15%, 13% 16%, 20% 20%, 51% 39%, 64% 47%, 96% 67%, 97% 68%, 98% 70%, 98% 76%, 95% 85%, 94% 87%, 93% 88%, 90% 88%, 88% 87%, 52% 63%, 3% 30%, 2% 28%"
 screenshots:
     - image: /img/games/tiny-tarmac-quick-off-the-mark/screenshot-1.webp
       alt: "The Tiny Tarmac: Quick Off the Mark opening screen: six strips to choose from, polite, pushy or rude rivals, and two cars waiting on the start line behind."

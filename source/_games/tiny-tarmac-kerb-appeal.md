@@ -14,6 +14,25 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#ff8f7a"
+tracks:
+    - name: "High Street"
+      image: /img/games/tiny-tarmac-kerb-appeal/track-high-street.webp
+      outline: "2% 59%, 3% 54%, 5% 46%, 11% 24%, 13% 19%, 14% 17%, 18% 13%, 20% 12%, 23% 11%, 31% 11%, 46% 13%, 67% 16%, 80% 18%, 85% 19%, 91% 22%, 92% 23%, 94% 26%, 96% 30%, 97% 34%, 98% 63%, 98% 74%, 97% 80%, 96% 84%, 94% 88%, 90% 92%, 88% 93%, 77% 93%, 38% 86%, 16% 82%, 12% 81%, 10% 80%, 5% 75%, 4% 73%, 3% 69%, 2% 62%"
+    - name: "Market Day"
+      image: /img/games/tiny-tarmac-kerb-appeal/track-market-day.webp
+      outline: "2% 60%, 5% 48%, 12% 22%, 13% 19%, 15% 15%, 18% 12%, 20% 11%, 23% 10%, 30% 10%, 79% 17%, 85% 18%, 88% 19%, 90% 20%, 94% 24%, 96% 28%, 97% 34%, 98% 63%, 98% 76%, 97% 84%, 95% 89%, 92% 92%, 88% 94%, 82% 94%, 65% 91%, 21% 83%, 11% 81%, 9% 80%, 5% 76%, 4% 74%, 3% 71%, 2% 65%"
+    - name: "Embankment"
+      image: /img/games/tiny-tarmac-kerb-appeal/track-embankment.webp
+      outline: "2% 49%, 6% 35%, 7% 32%, 10% 26%, 11% 25%, 13% 24%, 16% 23%, 20% 23%, 34% 25%, 80% 32%, 86% 33%, 90% 34%, 92% 35%, 96% 39%, 97% 42%, 98% 51%, 98% 69%, 97% 74%, 96% 76%, 93% 79%, 91% 80%, 87% 80%, 75% 78%, 23% 69%, 13% 67%, 9% 66%, 6% 65%, 4% 63%, 3% 61%, 2% 56%"
+    - name: "Cobbles"
+      image: /img/games/tiny-tarmac-kerb-appeal/track-cobbles.webp
+      outline: "2% 63%, 5% 51%, 9% 36%, 12% 25%, 14% 18%, 16% 12%, 19% 9%, 22% 7%, 25% 6%, 28% 6%, 43% 8%, 85% 14%, 88% 15%, 90% 16%, 94% 20%, 96% 24%, 97% 37%, 98% 67%, 98% 81%, 97% 88%, 95% 92%, 93% 95%, 89% 97%, 80% 97%, 68% 95%, 19% 86%, 11% 84%, 8% 83%, 5% 80%, 4% 78%, 3% 74%, 2% 68%"
+    - name: "Square Mile"
+      image: /img/games/tiny-tarmac-kerb-appeal/track-square-mile.webp
+      outline: "2% 60%, 4% 52%, 11% 26%, 13% 19%, 14% 17%, 16% 14%, 19% 12%, 31% 12%, 66% 17%, 86% 20%, 90% 21%, 95% 25%, 96% 28%, 97% 32%, 98% 62%, 98% 80%, 97% 85%, 95% 88%, 92% 91%, 89% 92%, 87% 92%, 81% 91%, 64% 88%, 20% 80%, 10% 78%, 7% 77%, 5% 75%, 3% 72%, 2% 67%"
+    - name: "Last Orders"
+      image: /img/games/tiny-tarmac-kerb-appeal/track-last-orders.webp
+      outline: "2% 62%, 3% 57%, 12% 24%, 14% 17%, 16% 13%, 17% 12%, 20% 10%, 31% 10%, 87% 18%, 90% 19%, 95% 24%, 96% 26%, 97% 34%, 98% 63%, 98% 81%, 97% 86%, 95% 90%, 93% 92%, 91% 93%, 81% 93%, 15% 81%, 10% 80%, 6% 78%, 5% 77%, 3% 73%, 2% 68%"
 screenshots:
     - image: /img/games/tiny-tarmac-kerb-appeal/screenshot-1.webp
       alt: "The Tiny Tarmac: Kerb Appeal opening screen: six tracks to choose from, polite, pushy or rude rivals, and a race going on behind."

@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, and `pub-sign.mjs`, which draws the Dog & Duffer's sign. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and `pub-sign.mjs`, which draws the Dog & Duffer's sign. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -54,6 +54,15 @@ The trucks between the Tiny Tarmac game groups come from `source/models/truck.gl
 ```sh
 node scripts/truck.mjs
 node scripts/tiny-tarmac-lettering.mjs
+```
+
+### Flat Out's cars and tracks
+
+On the race track before the Flat Out games, the truck waits behind a car from each of them, in the games' order; it stays away from narrow screens. The cars come from `source/models/flat-out.glb`. The pictures of the tracks on those games' pages, listed under `tracks` in their Markdown files, are of the tracks themselves, built by each game's own code. The script writes each track's `outline` there too, so that only the track itself answers to the mouse. After changing a car or a track (`playwright-core` is installed without saving, and the games' folders are beside this one):
+
+```sh
+node scripts/flat-out.mjs cars
+node scripts/flat-out.mjs tracks loose-ends   # without a name, all of them
 ```
 
 ### The Dog & Duffer's sign

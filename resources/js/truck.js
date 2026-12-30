@@ -1,5 +1,6 @@
 // The truck between the driving games and the Arcade ones. A click sends it to the other end of the road, where it turns round, and the next brings it back.
-// It's on the race track before Flat Out too, without its boxes: a click sends it over the finish line, off the screen, and back on from the other side.
+// It's on the race track before Flat Out too, without its boxes, behind a car from each of those games (source/models/flat-out.glb, by scripts/flat-out.mjs):
+// a click sends them all over the finish line, off the screen, and back on from the other side.
 // It is the truck from the game (source/models/truck.glb), drawn in 3D once it's nearly in view, and not at all without WebGL.
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -9,6 +10,7 @@ const pitch = 55 * Math.PI / 180 // how high the camera looks down from; the roa
 const edge = lane + 4.6 // from the end of the road to the middle of the truck, when it stops there: room to turn round
 const wheel = 0.52 // radius of a tyre
 const steer = 0.6 // how far the front wheels turn, going round
+const steps = [5.7, 5.6, 4.7, 4.9, 4.8] // on the race track, from the middle of one car to the next: Cheddar, Ingrid, Ferret, Rod, Monty and Crumpet
 const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
 
 const start = async stage => {
@@ -45,6 +47,21 @@ const start = async stage => {
   truck.traverse(object => { object.castShadow = object.isMesh })
   truck.position.y = -new Box3().setFromObject(truck).min.y // its tyres on the road
 
+  // The cars, in the order of the games, in two lanes like a starting grid.
+  const cars = race ? (await new GLTFLoader().loadAsync(stage.dataset.cars)).scene.children[0].children.map((car, i) => ({
+    car,
+    z: i % 2 ? 1.25 : -1.25,
+    tyres: car.children.slice(1).map(w => ({ tyre: w.children[0], radius: w.position.y })),
+    late: [240, 330, 120, 170, 0, 60][i], // how long after the click each one moves, and how long it takes to get off the screen, to the quickest's 1: in each lane the ones in front are quicker, so that nobody drives through anybody
+    slow: [1.08, 1.18, 1.04, 1.06, 1, 1.02][i]
+  })) : []
+  cars.forEach(({ car, z }) => {
+    car.traverse(object => { object.castShadow = object.receiveShadow = object.isMesh })
+    car.rotation.y = Math.PI / 2
+    car.position.z = z
+    scene.add(car)
+  })
+
   let end = false // at the far end of the road
   let moving = false
   let spin = 0
@@ -71,16 +88,25 @@ const start = async stage => {
     renderer.render(scene, camera)
   }
 
+  // The cars wait in a line that ends just before the finish. The truck is behind them, where there's room for it.
+  const line = half => {
+    const w = stage.clientWidth, finish = half - (Math.max(24, w / 2 - 552) + 24) * view / stage.clientHeight // where css/games.css draws it
+    const length = steps.reduce((a, b) => a + b), fit = Math.min(1, (finish + half - 6) / length), first = finish - 3 - length * fit
+    truck.visible = first - x0 > 7.5
+    cars.forEach((c, i) => { c.x = first + steps.slice(0, i).reduce((a, b) => a + b, 0) * fit; if (!moving) c.car.position.x = c.x })
+  }
+
   const resize = () => {
     const w = stage.clientWidth || 1, h = stage.clientHeight || 1, half = view * w / h / 2
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
     renderer.setSize(w, h, false)
     Object.assign(camera, { left: -half, right: half })
     camera.updateProjectionMatrix()
-    Object.assign(sun.shadow.camera, { left: -half - 8, right: half + 8, top: 20, bottom: -20, near: 1, far: 80 })
+    Object.assign(sun.shadow.camera, { left: -half - 16, right: half + 16, top: 20, bottom: -20, near: 1, far: 80 })
     sun.shadow.camera.updateProjectionMatrix()
     x0 = -half + edge
     x1 = half - edge
+    if (race) line(half)
     if (!moving) place(race ? straight(x0) : end ? { x: x1, z: lane, yaw: -Math.PI / 2, wheels: 0, curve: 0 } : { x: x0, z: -lane, yaw: Math.PI / 2, wheels: 0, curve: 0 })
   }
 
@@ -97,6 +123,26 @@ const start = async stage => {
       before = s
       last = now
       t < 1 ? requestAnimationFrame(frame) : done()
+    }
+
+    requestAnimationFrame(frame)
+  }
+
+  // Everything on the race track goes off one side of the screen, and once the last of it has gone, comes back on from the other to where it was.
+  const lap = done => {
+    const off = x1 + edge + 6.5, away = off - x0, quickest = 500 + away * 9 // the edge of the screen, and room for the truck and its shadow
+    const all = [...cars, { car: truck, x: x0, late: 400, slow: 1.2, tyres: tyres.map(tyre => ({ tyre, radius: wheel })) }]
+    const gone = Math.max(...all.map(({ late, slow }) => late + quickest * slow)), began = performance.now()
+
+    const frame = now => {
+      const time = now - began
+      for (const { car, x, late, slow, tyres } of all) {
+        const out = Math.max(0, Math.min(1, (time - late) / quickest / slow)), back = Math.max(0, Math.min(1, (time - gone - late) / 900 / slow))
+        car.position.x = time < gone ? x + away * out ** 2 : x - (x + off) * (1 - back) ** 3
+        for (const { tyre, radius } of tyres) tyre.rotation.x = car.position.x / radius
+      }
+      renderer.render(scene, camera)
+      time < gone + 400 + 900 * 1.2 ? requestAnimationFrame(frame) : done()
     }
 
     requestAnimationFrame(frame)
@@ -122,11 +168,7 @@ const start = async stage => {
     }
 
     if (race) {
-      const from = x0, off = x1 + edge + 6.5 // the edge of the screen, and room for the truck and its shadow
-      const away = off - from
-      drive(away, 500 + away * 9, t => t * t, s => straight(from + s), () => {
-        drive(from + off, 900, t => 1 - (1 - t) ** 3, s => straight(s - off), finish)
-      })
+      lap(finish)
       return
     }
 
