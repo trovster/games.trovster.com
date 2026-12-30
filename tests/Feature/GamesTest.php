@@ -142,6 +142,15 @@ final class GamesTest extends TestCase
         }
     }
 
+    /** The logos share their lettering, which only stays in the same place from one game to the next if none is trimmed on its own. */
+    #[Test]
+    public function flatOutLogosAreAllTheSameSize(): void
+    {
+        foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends'] as $game) {
+            self::assertSame([1200, 687], array_slice((array) getimagesize(dirname(__DIR__, 2) . "/source/img/games/tiny-tarmac-{$game}/logo.webp"), 0, 2), $game);
+        }
+    }
+
     #[Test]
     public function sixGameCollectionsHaveSixIconsInTheirOwnRow(): void
     {

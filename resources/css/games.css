@@ -1530,6 +1530,18 @@ body:has(.series-features) .games:has(.games__filter) { padding-block-end: 3rem;
     }
 }
 
+/* Flat Out: three by two, then one row. The icons are as wide as those in the five columns above, at every width. */
+.tiny-landing .games__icons--six {
+    --icons-gap: clamp(0.5rem, 2vw, 1rem);
+
+    gap: var(--icons-gap);
+    grid-template-columns: repeat(3, min(5.5rem, (100% - 4 * var(--icons-gap)) / 5));
+
+    @media (min-width: 45rem) {
+        grid-template-columns: repeat(6, 5.5rem);
+    }
+}
+
 .series-list__tagline {
     display: block;
     color: var(--game-accent);
