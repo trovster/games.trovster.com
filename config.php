@@ -29,7 +29,6 @@ return [
 
     'flatOut' => [
         ['title' => 'Loose Ends', 'tagline' => 'Sideways is a direction.', 'colour' => '#f0b46c'],
-        ['title' => 'Open Wheels', 'tagline' => 'Brake late, not never.', 'colour' => '#7fd8f5'],
     ],
 
     'build' => [
