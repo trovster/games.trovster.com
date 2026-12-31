@@ -12,6 +12,25 @@ colours:
     background: "#3b2a6b"
     text: "#fbf3e4"
     accent: "#ff9a1f"
+vehiclesTitle: Vehicles
+vehiclesStand: disc
+vehicles:
+    - id: sports
+      name: "Sports car"
+      line: "Fast and grippy."
+      alt: "a low pink sports car with a black stripe and a big wing"
+    - id: pickup
+      name: "Pick-up truck"
+      line: "Tough and drifty."
+      alt: "a blue pick-up truck with exhausts through the bonnet and the number 99"
+    - id: bike
+      name: "Motorbike"
+      line: "Quick and nimble."
+      alt: "an orange motorbike with a rider in an orange helmet"
+    - id: f1
+      name: "Racing car"
+      line: "Fastest of all, very grippy."
+      alt: "a red racing car with a wing at each end"
 screenshots:
     - image: /img/games/turbo-poly-rally/screenshot-1.webp
       alt: "The Turbo Poly Rally opening screen, choosing between Free drive, Race and Checkpoint."

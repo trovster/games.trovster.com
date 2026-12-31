@@ -14,6 +14,21 @@ colours:
     background: "#091738"
     text: "#fff8e3"
     accent: "#ffda15"
+vehiclesTitle: Cars
+vehiclesStand: podium
+vehicles:
+    - id: street
+      name: "Road racer"
+      colour: "#fc281f"
+      alt: "a low red racing car with a cream stripe and a helmeted driver"
+    - id: rally
+      name: "Off road"
+      colour: "#ffda15"
+      alt: "a yellow buggy with chunky tyres, a roll cage and four lamps on top"
+    - id: circuit
+      name: "F1"
+      colour: "#286aff"
+      alt: "a blue single-seater with big wings front and back"
 screenshots:
     - image: /img/games/hairpin-heroes/screenshot-1.webp
       alt: "The Hairpin Heroes opening screen, with Race, Garage and Track Builder beside a red racing car on a banked bend."

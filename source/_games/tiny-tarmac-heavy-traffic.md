@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#ffe066"
+vehiclesTitle: Trucks
+vehicles:
+    - id: red
+      name: "Big Red"
+      line: "Finally put down all those boxes."
+      alt: "a red flatbed truck with a wooden deck and orange lights"
+    - id: loretta
+      name: "Loretta"
+      line: "All bonnet, and hates a corner."
+      alt: "a blue American truck with a long bonnet and two tall exhausts"
+    - id: ingrid
+      name: "Ingrid"
+      line: "Nippy, tidy, and very, very tall."
+      alt: "a tall green lorry cab with nothing behind it"
+    - id: nigel
+      name: "Nigel"
+      line: "Slow to leave, hard to argue with."
+      alt: "a yellow lorry with a long trailer that says Nothing inside"
 tracks:
     - name: "Ring Road"
       image: /img/games/tiny-tarmac-heavy-traffic/track-ring-road.webp

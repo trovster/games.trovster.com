@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#c5a8ff"
+vehiclesTitle: Cars
+vehicles:
+    - id: rod
+      name: "Rod"
+      line: "Good at everything, and runs hot."
+      alt: "a yellow hot rod with its engine showing"
+    - id: dolores
+      name: "Dolores"
+      line: "Goes straight, takes her time."
+      alt: "a pale blue fifties car with its engine through the bonnet"
+    - id: bruiser
+      name: "Bruiser"
+      line: "Leaves hard, then runs out of ideas."
+      alt: "a red muscle car with white stripes and a big wing"
+    - id: beanpole
+      name: "Beanpole"
+      line: "Very fast, and all over the place."
+      alt: "a long, thin purple dragster with tiny front wheels"
 tracksTitle: Strips
 tracks:
     - name: "Runway Three"

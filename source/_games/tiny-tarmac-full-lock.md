@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#a5e08c"
+vehiclesTitle: Bikes
+vehicles:
+    - id: shovel
+      name: "Shovel"
+      line: "Built for this. No brakes, no regrets."
+      alt: "a bare orange speedway bike with the number 07"
+    - id: flo
+      name: "Flo"
+      line: "Big engine, wide bars, likes it flat."
+      alt: "a red flat-track bike with two exhausts up high"
+    - id: gaffer
+      name: "Gaffer"
+      line: "Older than the track, and less bothered."
+      alt: "a very old green motorbike with a brass lamp and a leather bag"
+    - id: nonna
+      name: "Nonna"
+      line: "A scooter. Nobody had the heart."
+      alt: "a pale blue scooter with a crate of bread and vegetables on the back"
 tracks:
     - name: "Cabbage Patch"
       image: /img/games/tiny-tarmac-full-lock/track-cabbage-patch.webp

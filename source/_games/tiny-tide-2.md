@@ -15,6 +15,25 @@ colours:
     background: "#0f4254"
     text: "#fff6e4"
     accent: "#ffbe3d"
+vehiclesTitle: Boats
+vehiclesStand: pool
+vehicles:
+    - id: nipper
+      name: "Nipper"
+      line: "Small, keen, and gone before you’ve sat down."
+      alt: "a small red speedboat with an outboard motor"
+    - id: duchess
+      name: "Duchess"
+      line: "Eleven coats of varnish. Mind them."
+      alt: "a green and varnished wood motor launch"
+    - id: fan
+      name: "Fan Club"
+      line: "Steers in mid-air. Sideways everywhere else."
+      alt: "a yellow airboat with a big fan behind the driver"
+    - id: hot
+      name: "Hot Water"
+      line: "Barely touches the stuff."
+      alt: "a blue and yellow racing hydroplane with a tall tail"
 tracksTitle: Courses
 tracks:
     - name: "Regatta Bay"

@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#a8dc5a"
+vehiclesTitle: Cars
+vehicles:
+    - id: nettle
+      name: "Nettle"
+      line: "A sensible hatchback, until it wasn’t."
+      alt: "a lime green hatchback with a black wing"
+    - id: truffle
+      name: "Truffle"
+      line: "Small, round, and happiest in mud."
+      alt: "a round yellow car with four lamps on the front"
+    - id: badger
+      name: "Badger"
+      line: "All corners, doesn’t like them."
+      alt: "a square white rally car with black stripes on the bonnet"
+    - id: ferret
+      name: "Ferret"
+      line: "Mostly engine. Bring a coat."
+      alt: "an orange buggy with an open cage and a black wing"
 tracks:
     - name: "Bottom Field"
       image: /img/games/tiny-tarmac-mud-scramble/track-bottom-field.webp

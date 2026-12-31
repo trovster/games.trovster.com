@@ -46,6 +46,31 @@
             </aside>
         </div>
 
+        @if ($page->vehicles)
+        @php($on = ['pool' => 'in a round pool', 'runway' => 'on a grass landing strip', 'deck' => 'on the deck of an aircraft carrier', 'road' => 'on a straight road'][$page->vehiclesStand ?? ''] ?? 'on a turntable')
+        {{-- Made by scripts/vehicles.mjs from the game. js/characters.js swaps each picture for the vehicle itself, on the game's stand from js/stands.js. --}}
+        <section class="game__vehicles" aria-labelledby="game-vehicles">
+            <h2 id="game-vehicles" class="section-title">{{ $page->vehiclesTitle ?? 'Vehicles' }}</h2>
+
+            <ul data-models="{{ url("models/vehicles/{$page->getFilename()}") }}" data-stand="{{ $page->vehiclesStand ?? 'turntable' }}">
+                @foreach ($page->vehicles as $vehicle)
+                <li>
+                    <div class="characters__stage" data-character="{{ $vehicle['id'] }}" data-name="{{ $vehicle['name'] }}" data-front="0.7"@isset($vehicle['colour']) data-colour="{{ $vehicle['colour'] }}"@endisset>
+                        <img src="{{ url("img/games/{$page->getFilename()}/vehicle-{$vehicle['id']}.webp") }}" alt="{{ $vehicle['name'] }}, {{ $vehicle['alt'] }}, {{ $on }}." width="560" height="560" loading="lazy" draggable="false" />
+                    </div>
+                    <h3>{{ $vehicle['name'] }}</h3>
+                    @isset($vehicle['line'])
+                    <p>{{ $vehicle['line'] }}</p>
+                    @endisset
+                </li>
+                @endforeach
+            </ul>
+        </section>
+        @push('scripts')
+            <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
+        @endpush
+        @endif
+
         @if ($page->tracks)
         <section class="game__tracks" aria-labelledby="game-tracks">
             <h2 id="game-tracks" class="section-title">{{ $page->tracksTitle ?? 'Tracks' }}</h2>

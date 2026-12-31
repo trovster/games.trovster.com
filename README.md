@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, of the Tiny Tides' islands and courses, and of Tiny Turbulence's county, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `parcels.mjs`, which takes the parcels out of Night Sort, `boats-and-plane.mjs`, which takes the boats out of the Tiny Tides and the plane out of Tiny Turbulence, `series-artwork.mjs`, which draws the picture at the top of each series page, `prints.py`, which makes Tiny Tarmac's 3D prints and their drawings, and `prints-og.mjs`, which draws their share image. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, of the Tiny Tides' islands and courses, and of Tiny Turbulence's county, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `vehicles.mjs`, which takes the vehicles out of the games where you choose one, `parcels.mjs`, which takes the parcels out of Night Sort, `boats-and-plane.mjs`, which takes the boats out of the Tiny Tides and the plane out of Tiny Turbulence, `series-artwork.mjs`, which draws the picture at the top of each series page, `prints.py`, which makes Tiny Tarmac's 3D prints and their drawings, and `prints-og.mjs`, which draws their share image. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -134,6 +134,29 @@ All of those files come from the games themselves, by `scripts/characters.mjs`. 
 ```sh
 node scripts/characters.mjs patch   # its model; without a name, all of them
 node scripts/characters.mjs pictures https://games.trovster.test
+```
+
+### The games' vehicles
+
+A game with a choice of vehicles shows them on its page, above its tracks or its world. They are listed under `vehicles` in its Markdown file: `id`, `name`, an `alt` that finishes "Nipper, …, in a round pool.", and a `line` that ends with a full stop, which can be left out. `vehiclesTitle` says what they're called, such as `Bikes`. They turn the same way as the Sewniverse's characters, with the same scripts.
+
+`vehiclesStand` says what they're on, from `resources/js/stands.js`. A new one needs its words for the `alt` in `resources/views/layouts/game.blade.php` too, unless it's a turntable:
+
+| Stand | Game |
+| --- | --- |
+| `turntable`, without a `vehiclesStand` | Tiny Tarmac: grey, with a striped edge |
+| `pool` | Tiny Tide 2: the boat turns, and the water doesn't |
+| `runway` | Tiny Turbulence 2: its mown strip |
+| `deck` | Tailhook: a piece of the carrier |
+| `road` | Rough Draft: drawn in ink |
+| `podium` | Hairpin Heroes: the one in its garage, lit in each vehicle's `colour` |
+| `disc` | Turbo Poly Rally: plain |
+
+The models are the games' own, by `scripts/vehicles.mjs`. Its first lines say what it needs, and `GAMES` says how each game makes its vehicles, so a new game needs a few lines there. After changing a vehicle in a game:
+
+```sh
+node scripts/vehicles.mjs models tiny-tide-2 nipper   # without names, all of them
+node scripts/vehicles.mjs pictures https://games.trovster.test tiny-tide-2
 ```
 
 ## Icons

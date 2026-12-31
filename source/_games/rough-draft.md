@@ -14,6 +14,27 @@ colours:
     background: "#8f1f1b"
     text: "#fdfbf4"
     accent: "#ffd86b"
+vehiclesTitle: Cars
+vehiclesStand: road
+vehicles:
+    - id: mini
+      name: "Mini Cooper"
+      alt: "a red Mini drawn in ink, with four lamps on the front and two spare wheels on the roof"
+    - id: impreza
+      name: "Subaru Impreza"
+      alt: "a yellow Impreza drawn in ink, with scoops on the bonnet and roof"
+    - id: quattro
+      name: "Audi Quattro"
+      alt: "an orange Quattro drawn in ink, with square arches and six lamps"
+    - id: celica
+      name: "Toyota Celica"
+      alt: "a green Celica drawn in ink, with oval headlights"
+    - id: peugeot
+      name: "Peugeot 205"
+      alt: "a yellow Peugeot drawn in ink, with a black wing on the roof"
+    - id: delta
+      name: "Lancia Delta"
+      alt: "a red Delta drawn in ink, with four round headlights"
 screenshots:
     - image: /img/games/rough-draft/screenshot-1.webp
       alt: "The Rough Draft opening screen: a small red rally car in mid-air over a crest, drawn in ink among pine trees."

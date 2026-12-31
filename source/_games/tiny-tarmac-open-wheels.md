@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#7fd8f5"
+vehiclesTitle: Cars
+vehicles:
+    - id: angel
+      name: "Angel"
+      line: "Has a halo. Hasn’t earned it."
+      alt: "a pale blue single-seater with a halo over the driver"
+    - id: monty
+      name: "Monty"
+      line: "No wings, no belts, no worries."
+      alt: "an old green cigar-shaped racing car with no wings"
+    - id: disco
+      name: "Disco"
+      line: "Wide tyres, wider collars."
+      alt: "an orange single-seater with wide tyres and a tall air intake"
+    - id: maggie
+      name: "Maggie"
+      line: "Nothing, nothing, then everything."
+      alt: "a red single-seater with a wide rear wing"
 tracks:
     - name: "Lakeside"
       image: /img/games/tiny-tarmac-open-wheels/track-lakeside.webp

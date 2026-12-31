@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#ff9b8a"
+vehiclesTitle: Bikes
+vehicles:
+    - id: suki
+      name: "Suki"
+      line: "Has wings. Would rather not say why."
+      alt: "a coral racing bike with small wings and the number 46"
+    - id: norman
+      name: "Norman"
+      line: "Marks his territory, mostly with oil."
+      alt: "an old green café racer with the number 07"
+    - id: vera
+      name: "Vera"
+      line: "A scooter. Nobody has told her."
+      alt: "a blue scooter with four mirrors and a spare wheel"
+    - id: enzo
+      name: "Enzo"
+      line: "Fast, loud and never on time."
+      alt: "a red racing bike with gold wheels"
 tracks:
     - name: "Seagull Point"
       image: /img/games/tiny-tarmac-knee-down/track-seagull-point.webp

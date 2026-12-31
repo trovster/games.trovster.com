@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#ff9447"
+vehiclesTitle: Vehicles
+vehicles:
+    - id: clementine
+      name: "Clementine"
+      line: "Good at everything, and knows it."
+      alt: "an orange off-road pick-up with lamps on the roof"
+    - id: dustin
+      name: "Dustin"
+      line: "Quick, light, mostly fresh air."
+      alt: "a small yellow buggy with a red flag on a tall aerial"
+    - id: gladys
+      name: "Gladys"
+      line: "Has been everywhere. Twice."
+      alt: "a pale blue estate car with bags and a spare wheel on the roof"
+    - id: tiny
+      name: "Tiny"
+      line: "Isn’t."
+      alt: "a big blue truck with two exhausts and a row of lamps"
 tracksTitle: Stages
 tracks:
     - name: "Dune Roamin’"

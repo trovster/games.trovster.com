@@ -14,6 +14,21 @@ colours:
     background: "#071c31"
     text: "#fffaf0"
     accent: "#ff8a4c"
+vehiclesTitle: Jets
+vehiclesStand: deck
+vehicles:
+    - id: kestrel
+      name: "F-27 Kestrel"
+      line: "Stable twin jet."
+      alt: "a grey and white jet with two tails and orange tips"
+    - id: manta
+      name: "A-12 Manta"
+      line: "Heavy delta wing."
+      alt: "a grey and white jet with two tails, broad wings and yellow tips"
+    - id: shrike
+      name: "F-9 Shrike"
+      line: "Agile interceptor."
+      alt: "a grey and white jet with one tail and turquoise tips"
 screenshots:
     - image: /img/games/tailhook/screenshot-1.webp
       alt: "The Tailhook opening screen: an orange and white jet banking towards an aircraft carrier, with Start approach, and the aircraft, carrier and wind to choose below."

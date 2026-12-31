@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#4fe3b4"
+vehiclesTitle: Trucks
+vehicles:
+    - id: maureen
+      name: "Maureen"
+      line: "Good at everything. Sorry about your car."
+      alt: "a red monster truck with flames down its sides and four lamps on top"
+    - id: flossie
+      name: "Flossie"
+      line: "Light on her feet. Woolly everywhere else."
+      alt: "a monster truck shaped like a sheep, with pink wheels"
+    - id: bernard
+      name: "Bernard"
+      line: "Lands like a wardrobe, on his feet."
+      alt: "a green monster van with a suitcase on the roof"
+    - id: nibbles
+      name: "Nibbles"
+      line: "Very fast. Do not hand-feed."
+      alt: "a blue monster truck shaped like a shark, with two fins"
 tracksTitle: Arenas
 tracks:
     - name: "Boot Sale"

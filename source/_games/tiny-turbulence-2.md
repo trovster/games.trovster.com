@@ -15,6 +15,25 @@ colours:
     background: "#2b3a78"
     text: "#fff6e4"
     accent: "#ffbe3d"
+vehiclesTitle: Planes
+vehiclesStand: runway
+vehicles:
+    - id: airmail
+      name: "Airmail"
+      line: "No parcels this time. It feels very light."
+      alt: "a red and white propeller plane with a yellow nose"
+    - id: twice
+      name: "Two for One"
+      line: "Twice the wings, and turns on a sixpence."
+      alt: "a yellow biplane"
+    - id: noise
+      name: "Noise Complaint"
+      line: "Gone before the neighbours can write in."
+      alt: "a blue jet with two tails and yellow tips"
+    - id: seat
+      name: "Seat 34B"
+      line: "Moves for nobody. Snacks are extra."
+      alt: "a white and turquoise airliner"
 tracksTitle: Courses
 tracks:
     - name: "Hedge End"

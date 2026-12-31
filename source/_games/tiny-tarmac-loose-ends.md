@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#f0b46c"
+vehiclesTitle: Cars
+vehicles:
+    - id: wellington
+      name: "Wellington"
+      line: "Sensible, for something with a wing."
+      alt: "a blue and yellow rally car with four lamps and a big wing"
+    - id: crumpet
+      name: "Crumpet"
+      line: "Small, round, best served hot."
+      alt: "a small red and white rally car with a spare wheel on the roof"
+    - id: gunther
+      name: "Gunther"
+      line: "Drawn entirely with a ruler."
+      alt: "a square white rally car with orange stripes and four lamps"
+    - id: bramble
+      name: "Bramble"
+      line: "Prickly, with a lot of boost."
+      alt: "a green rally car with four lamps and a wing"
 tracks:
     - name: "Bucket and Spade"
       image: /img/games/tiny-tarmac-loose-ends/track-bucket-and-spade.webp

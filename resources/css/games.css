@@ -824,8 +824,9 @@ main:has(.paper-toys, .felt-rocket) {
     block-size: auto;
 }
 
-/* The Sewniverse's characters: a picture of each, then a model to spin (js/characters.js). */
-.characters {
+/* The Sewniverse's characters, and the games' vehicles: a picture of each, then a model to spin (js/characters.js). */
+.characters,
+.game__vehicles {
     ul {
         display: grid;
         gap: 2rem 1rem;
@@ -895,6 +896,32 @@ main:has(.paper-toys, .felt-rocket) {
         inset: 0;
         inline-size: 100%;
         block-size: 100%;
+    }
+}
+
+/* As many across as there are, or in twos, or three and three: never one on its own. The empty top of each square picture is cut off. */
+.game__vehicles {
+    ul:has(> :nth-child(3):last-child) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 38.5rem) {
+        ul:has(> :nth-child(3):last-child),
+        ul:has(> :nth-child(6):last-child) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .characters__stage {
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+    }
+
+    img,
+    canvas {
+        inset-block-start: auto;
+        block-size: auto;
+        aspect-ratio: 1;
     }
 }
 
@@ -1136,6 +1163,7 @@ main:has(.paper-toys, .felt-rocket) {
 }
 
 .game__information,
+.game__vehicles,
 .game__tracks,
 .game__world,
 .game__screenshots {
@@ -1257,6 +1285,7 @@ main:has(.paper-toys, .felt-rocket) {
 }
 
 /* A model of each track, seen from above. Made by scripts/flat-out.mjs. */
+.game__vehicles,
 .game__tracks,
 .game__world {
     padding-block-start: 0;

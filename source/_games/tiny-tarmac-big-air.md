@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#8fd3f0"
+vehiclesTitle: Bikes
+vehicles:
+    - id: pogo
+      name: "Pogo"
+      line: "Up, down, up, down. Loves it."
+      alt: "a blue motocross bike with the number 22"
+    - id: skylark
+      name: "Skylark"
+      line: "Older than some of the hills."
+      alt: "an old white and red scrambler with a long brown seat"
+    - id: biscuit
+      name: "Biscuit"
+      line: "Far too small. Do not tell her."
+      alt: "a small yellow motocross bike with red wheels"
+    - id: walrus
+      name: "Walrus"
+      line: "Big, fast, and lands like one."
+      alt: "a big green motocross bike with white hand guards"
 tracks:
     - name: "Molehill"
       image: /img/games/tiny-tarmac-big-air/track-molehill.webp

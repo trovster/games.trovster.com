@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#ff8f7a"
+vehiclesTitle: Cars
+vehicles:
+    - id: duchess
+      name: "Duchess"
+      line: "Good at everything, and knows it."
+      alt: "a blue sports coupé with two white stripes"
+    - id: pippin
+      name: "Pippin"
+      line: "Loves a corner, hates a straight."
+      alt: "a small green open-topped sports car"
+    - id: cheddar
+      name: "Cheddar"
+      line: "Very fast, in one direction."
+      alt: "a yellow wedge-shaped supercar with a big wing"
+    - id: sloane
+      name: "Sloane"
+      line: "Slow to leave, lots of boost."
+      alt: "a coral sports car with round headlights and a wing at the back"
 tracks:
     - name: "High Street"
       image: /img/games/tiny-tarmac-kerb-appeal/track-high-street.webp

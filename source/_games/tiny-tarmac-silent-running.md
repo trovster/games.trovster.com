@@ -14,6 +14,24 @@ colours:
     background: "#12382c"
     text: "#fff6e4"
     accent: "#ff6fcf"
+vehiclesTitle: Cars
+vehicles:
+    - id: watson
+      name: "Watson"
+      line: "Good at everything. Elementary."
+      alt: "a blue electric hatchback with a bar of light across the front"
+    - id: jools
+      name: "Jools"
+      line: "Small, square, and stuck to the road."
+      alt: "a small square green electric car with round lights"
+    - id: voltaire
+      name: "Voltaire"
+      line: "Fast, French, and full of itself."
+      alt: "a bright pink electric supercar"
+    - id: pinta
+      name: "Pinta"
+      line: "A milk float. It’s mostly battery."
+      alt: "a cream milk float full of crates"
 tracks:
     - name: "Quiet Street"
       image: /img/games/tiny-tarmac-silent-running/track-quiet-street.webp

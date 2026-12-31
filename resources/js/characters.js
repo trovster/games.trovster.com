@@ -1,4 +1,4 @@
-// The Sewniverse's characters, and Tiny Tarmac's Big Red, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
+// The Sewniverse's characters, Tiny Tarmac's Big Red, and the games' vehicles, which spin when they're dragged. Each is a picture until it's nearly in view, and stays one if it can't be drawn in 3D.
 const list = document.querySelector('[data-models]')
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const circle = Math.PI * 2
@@ -199,7 +199,7 @@ const show = async character => {
   character.loading = true
   starting ??= import('./characters-stage.js').then(({ createStage }) => createStage(list.dataset))
   stage = await starting
-  character.model = await stage.load(element.dataset.character, 'hangs' in element.dataset)
+  character.model = await stage.load(element.dataset.character, 'hangs' in element.dataset, element.dataset.colour)
   character.context = canvas.getContext('2d')
 
   Object.entries({ role: 'slider', tabindex: 0, 'aria-label': `Turn ${element.dataset.name}`, 'aria-valuemin': 0, 'aria-valuemax': 359 }).forEach(([name, value]) => element.setAttribute(name, value))

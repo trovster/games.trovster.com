@@ -386,6 +386,45 @@ final class GamesTest extends TestCase
         self::assertSame(2, substr_count($html, 'srcset="https://games.trovster.com/img/games/tiny-turbulence/world-800.webp 800w, https://games.trovster.com/img/games/tiny-turbulence/world-1200.webp 1200w, https://games.trovster.com/img/games/tiny-turbulence/world.webp 2400w"'));
     }
 
+    /** Every vehicle there is to choose from, on the game's own stand, before the places to drive them. */
+    #[Test]
+    public function gamesWithAChoiceOfVehiclesShowThem(): void
+    {
+        $games = [
+            'tiny-tarmac/kerb-appeal' => ['Cars', 4], 'tiny-tarmac/open-wheels' => ['Cars', 4], 'tiny-tarmac/silent-running' => ['Cars', 4], 'tiny-tarmac/mud-scramble' => ['Cars', 4], 'tiny-tarmac/loose-ends' => ['Cars', 4], 'tiny-tarmac/quick-off-the-mark' => ['Cars', 4],
+            'tiny-tarmac/heavy-traffic' => ['Trucks', 4], 'tiny-tarmac/crush-hour' => ['Trucks', 4], 'tiny-tarmac/beyond-the-map' => ['Vehicles', 4],
+            'tiny-tarmac/knee-down' => ['Bikes', 4], 'tiny-tarmac/big-air' => ['Bikes', 4], 'tiny-tarmac/full-lock' => ['Bikes', 4],
+            'tiny-tide-2' => ['Boats', 4, 'pool', 'in a round pool'], 'tiny-turbulence-2' => ['Planes', 4, 'runway', 'on a grass landing strip'], 'tailhook' => ['Jets', 3, 'deck', 'on the deck of an aircraft carrier'],
+            'rough-draft' => ['Cars', 6, 'road', 'on a straight road'], 'hairpin-heroes' => ['Cars', 3, 'podium'], 'turbo-poly-rally' => ['Vehicles', 4, 'disc'],
+        ];
+        foreach ($games as $path => $expected) {
+            [$title, $count, $stand, $on] = $expected + [2 => 'turntable', 3 => 'on a turntable'];
+            $html = self::page('/' . $path);
+            $game = str_replace('/', '-', $path);
+            $source = dirname(__DIR__, 2) . '/source';
+            preg_match_all('/data-character="([a-z0-9-]+)" data-name="[^"]+" data-front="0\.7"(?: data-colour="#[0-9a-f]{6}")?>\s+<img src="https:\/\/games\.trovster\.com(\/img\/games\/' . $game . '\/vehicle-\1\.webp)" alt="[^"]+, ' . $on . '\."[^>]*>\s+<\/div>\s+<h3>[^<]+<\/h3>\s+(?:<p>[^<]+\.<\/p>\s+)?<\/li>/', $html, $matches);
+
+            self::assertCount($count, array_unique($matches[1]), $path);
+            self::assertStringContainsString('<h2 id="game-vehicles" class="section-title">' . $title . '</h2>', $html);
+            self::assertStringContainsString('data-models="https://games.trovster.com/models/vehicles/' . $game . '" data-stand="' . $stand . '"', $html);
+            self::assertSame(in_array($path, ['rough-draft', 'hairpin-heroes'], true) ? 0 : $count, substr_count(explode('</section>', explode('class="game__vehicles"', $html)[1])[0], '<p>'), $path);
+            self::assertStringContainsString('/characters-', $html);
+            foreach ($matches[1] as $i => $vehicle) {
+                self::assertFileExists($source . '/models/vehicles/' . $game . '/' . $vehicle . '.glb');
+                self::assertFileExists($source . $matches[2][$i]);
+            }
+            foreach (['game-tracks', 'game-world', 'game-screenshots'] as $later) {
+                $at = strpos($html, 'id="' . $later . '"');
+                self::assertTrue($at === false || strpos($html, 'id="game-vehicles"') < $at, $path);
+            }
+        }
+
+        self::assertFileExists(dirname(__DIR__, 2) . '/source/models/vehicles/hairpin-heroes/podium.glb');
+        foreach (['/tiny-tarmac/1', '/shoebox-skatepark'] as $without) {
+            self::assertStringNotContainsString('game__vehicles', self::page($without));
+        }
+    }
+
     /** A picture of every track, before the screenshots. */
     #[Test]
     public function flatOutGamesShowTheirTracks(): void
