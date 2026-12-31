@@ -30,7 +30,7 @@ screenshots:
     - image: /img/games/one-step-beyond/screenshot-7.webp
       alt: "The bottom of the Garden stairs, beside a bench and a pond: “You found Pocket! Tiny and quick. Needs you most. The Town hall stairs are open”."
     - image: /img/games/one-step-beyond/screenshot-8.webp
-      alt: "The opening screen with all six springs found and every staircase open: a red Brass at the top of the Turret."
+      alt: "The Turret: Brass, in red, half way over a stair between a burning torch and a window with a crescent moon."
     - image: /img/games/one-step-beyond/screenshot-9.webp
       alt: "Paused, “Take your time”, with the controls: flick the spring or hold Space to push, click or press Space just as it lands to nudge, and drag to look up and down the stairs."
 enabled: true
