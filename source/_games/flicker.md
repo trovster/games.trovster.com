@@ -1,7 +1,7 @@
 ---
 title: Flicker
 tagline: "Keep it lit. Keep moving."
-categories: [Arcade]
+categories: [Arcade, Scary]
 summary: "A Dark and Eerie Forest-Walking Game."
 url: https://flicker.games.trovster.com
 repository: https://github.com/trovster/flicker
