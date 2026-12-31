@@ -77,7 +77,7 @@ node scripts/tiny-tarmac-lettering.mjs
 
 ### Big Red
 
-The truck beside Tiny Tarmac's introduction, or below it on phones, turns left and right when it's dragged. It goes once round whenever it comes into view, to show that it can, until somebody turns it (`data-spin`). It works the same way as the Sewniverse's characters below, with the same scripts, and its model is the dividers' `source/models/truck.glb`. After changing the truck, take its picture again:
+The truck beside Tiny Tarmac's introduction, or below it on phones, turns left and right when it's dragged. It goes once round the first time it comes into view, to show that it can, unless somebody has turned it by then (`data-spin`). It works the same way as the Sewniverse's characters below, with the same scripts, and its model is the dividers' `source/models/truck.glb`. After changing the truck, take its picture again:
 
 ```sh
 node scripts/characters.mjs pictures https://games.trovster.test/tiny-tarmac/

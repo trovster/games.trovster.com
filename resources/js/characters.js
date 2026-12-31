@@ -169,11 +169,12 @@ const listen = character => {
   })
 }
 
-// Once round, gently, whenever it comes into view, to show that it turns. It stops doing it once somebody has turned it themselves.
+// Once round, gently, the first time it comes into view, to show that it turns, unless somebody has turned it themselves by then.
 const spin = character => {
   const { element } = character
   const seen = new IntersectionObserver(([{ intersectionRatio }]) => {
     if (intersectionRatio >= 0.75 && !calm.matches) {
+      seen.disconnect()
       turnTo(character, front(character) + circle, 0)
     }
   }, { threshold: 0.75 })
