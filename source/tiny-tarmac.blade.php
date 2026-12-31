@@ -135,8 +135,9 @@
     <div class="games__summary">
         <p>
             There’s work at an airport, a movie studio, a circus, a harbour and a farm, snow to clear, bins to
-            empty, and dinosaurs to feed without waking the big one. There’s even a round on the moon. It’s the
-            same truck, and it’s just as hard to steer.
+            empty, and dinosaurs to feed without waking the big one. There are pizzas, ice creams and a wedding
+            cake to deliver, fires to put out, and a whole house to move. There’s even a round on the moon. It’s
+            the same truck, and it’s just as hard to steer.
         </p>
     </div>
 

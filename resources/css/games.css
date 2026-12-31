@@ -417,6 +417,16 @@ body:has(.games-tiles) {
     }
 }
 
+/* An odd number of a series' cards ends with a row of three, never one on its own. */
+@media (min-width: 45rem) {
+    .games > .games__grid:has(> :nth-child(2n + 3):last-child) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+
+        > * { grid-column: span 3; }
+        > :nth-last-child(-n + 3) { grid-column: span 2; }
+    }
+}
+
 /* From 1400px the main list fills the page, three across, and the rest stays in line with the header. Not with 100vw, which includes the scrollbar. */
 @media (min-width: 87.5rem) {
     .games {
