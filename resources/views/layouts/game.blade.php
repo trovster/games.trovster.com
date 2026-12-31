@@ -130,6 +130,7 @@
             $page->dogAndDuffer === true => ['dog-and-duffer', 'The Dog & Duffer'],
             $page->sewniverse === true => ['sewniverse', 'The Sewniverse'],
             str_starts_with($page->getFilename(), 'tiny-tarmac') => ['tiny-tarmac', 'Tiny Tarmac'],
+            $page->tinyTide === true => ['tiny-tarmac#tiny-tide', 'Tiny Tide'],
             default => null,
         })
         <nav class="game__navigation" aria-label="Game navigation">

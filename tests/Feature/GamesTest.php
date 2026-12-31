@@ -286,7 +286,7 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('class="game__logo game__logo--left"', $kerbAppeal);
         self::assertStringContainsString('<h2 class="title">Kerb Appeal</h2>', $kerbAppeal);
         self::assertStringContainsString('<p class="tagline">A Closed-Road City Racing Game.</p>', $kerbAppeal);
-        self::assertSame(11, substr_count($html, 'class="series-game"')); // four originals, three that are off the circuit and four that are coming soon, each with its own words
+        self::assertSame(11, substr_count($html, 'class="series-game"')); // four originals, three that are off the circuit, three at sea and one that is coming soon, each with its own words
         foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends', '/beyond-the-map', '/escape', '/dinosaur-park', '/silent-running', '/crush-hour'] as $slug) {
             self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac' . $slug . '"', $html);
         }
@@ -309,14 +309,33 @@ final class GamesTest extends TestCase
         );
     }
 
-    /** The boats and the plane say that they're coming soon, on the page and on their cards at the top, and link nowhere. */
+    /** The boats have a section of their own, and addresses of their own. */
+    #[Test]
+    public function tinyTarmacLandingLinksToTheTinyTideGames(): void
+    {
+        self::assertSame(1, preg_match('/<section id="tiny-tide".*?<\/section>/s', self::page('/tiny-tarmac'), $section));
+        self::assertStringNotContainsString('Coming soon', $section[0]);
+
+        foreach (['tiny-tide', 'tiny-tide-2', 'tiny-tide-3'] as $game) {
+            self::assertStringContainsString('<a href="https://games.trovster.com/' . $game . '" class="game-card"', $section[0]);
+            self::assertStringContainsString("/img/games/{$game}/icon.webp", $section[0]);
+            self::assertFileExists(self::buildPath("img/games/{$game}/icon.webp"));
+            self::assertStringNotContainsString('href="https://games.trovster.com/' . $game . '"', self::page('/'));
+            $html = self::page('/' . $game);
+            self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac#tiny-tide" class="game__back"', $html);
+            self::assertStringContainsString('href="https://' . $game . '.games.trovster.com"', $html);
+            self::assertSame(9, substr_count($html, 'class="game__thumbnail project__screenshot-trigger"'));
+        }
+    }
+
+    /** The plane says that it's coming soon, on the page and on its card at the top, and links nowhere. */
     #[Test]
     public function tinyTarmacLandingShowsWhatIsComingSoon(): void
     {
         $html = self::page('/tiny-tarmac');
-        self::assertSame(2, substr_count($html, '<small>Coming soon</small>'));
+        self::assertSame(1, substr_count($html, '<small>Coming soon</small>'));
 
-        foreach (['tiny-tide' => ['tiny-tide', 'tiny-tide-2', 'tiny-tide-3'], 'tiny-turbulence' => ['tiny-turbulence']] as $slug => $games) {
+        foreach (['tiny-turbulence' => ['tiny-turbulence']] as $slug => $games) {
             self::assertSame(1, preg_match('/<section id="' . $slug . '".*?<\/section>/s', $html, $section));
             self::assertSame(count($games), substr_count($section[0], '<p class="race-card__soon">Coming soon</p>'));
             self::assertStringNotContainsString('href="https://games.trovster.com/tiny-tarmac', $section[0]);
@@ -453,7 +472,7 @@ final class GamesTest extends TestCase
             $matches[1] = [...$matches[1], ...$pageMatches[1]];
         }
 
-        self::assertCount(69, $matches[1]);
+        self::assertCount(72, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -496,7 +515,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function onlyTheGamesAreBuiltAsPages(): void
     {
-        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble', 'tiny-tarmac/quick-off-the-mark', 'tiny-tarmac/open-wheels', 'tiny-tarmac/loose-ends', 'tiny-tarmac/beyond-the-map', 'tiny-tarmac/silent-running', 'tiny-tarmac/crush-hour', 'tiny-tarmac/dinosaur-park'] as $path) {
+        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble', 'tiny-tarmac/quick-off-the-mark', 'tiny-tarmac/open-wheels', 'tiny-tarmac/loose-ends', 'tiny-tarmac/beyond-the-map', 'tiny-tarmac/silent-running', 'tiny-tarmac/crush-hour', 'tiny-tarmac/dinosaur-park', 'tiny-tide', 'tiny-tide-2', 'tiny-tide-3'] as $path) {
             $html = self::page($path);
             self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/' . $path . '" />', $html);
             self::assertStringContainsString('class="game__button"', $html);
