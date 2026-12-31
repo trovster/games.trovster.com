@@ -11,7 +11,7 @@ logoPosition: left
 artwork: /img/games/tiny-tarmac-knee-down/artwork.webp
 image: /img/games/tiny-tarmac-knee-down/og-image.jpg
 colours:
-    background: "#4a2616"
+    background: "#12382c"
     text: "#fff6e4"
     accent: "#ff9b8a"
 tracks:

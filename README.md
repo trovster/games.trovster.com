@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `parcels.mjs`, which takes the parcels out of Night Sort, and `series-artwork.mjs`, which draws the picture at the top of each series page. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `parcels.mjs`, which takes the parcels out of Night Sort, `series-artwork.mjs`, which draws the picture at the top of each series page, and `prints.py`, which makes Tiny Tarmac's 3D prints and their drawings. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -92,6 +92,16 @@ The picture under The World on the pages of the originals and the odd jobs, list
 ```sh
 node scripts/worlds.mjs tiny-tarmac-farm   # without a name, all of them
 ```
+
+### Tiny Tarmac's 3D prints
+
+`/tiny-tarmac/prints/` has models to download and print. The Tiny Tarmac page links to it, under a shorter copy of Big Red's sheet. `source/tiny-tarmac/prints.blade.php` has the words, and `scripts/prints.py` makes everything else: the models in `source/models/prints/`, the line drawings in `source/img/tiny-tarmac/prints/`, and the three measured views in `resources/images/prints/`. `kits.json` lists what's in each kit, where each part goes, and how far it moves when the kit comes apart in `resources/js/prints.js`. The script stops if a part can't be printed or doesn't fit with the others. After changing a model (Big Red comes from the game's `print/big-red` folder beside this one):
+
+```bash
+uv run scripts/prints.py cottage town   # without a name, all of them
+```
+
+The page's printing times and weights are from slicing every part in Bambu Studio, for an A1 with 0.16 mm layers, three walls and 12% infill, so they need changing by hand. `FIT`, near the top of the script, is the gap between parts that go together.
 
 ### The Dog & Duffer's sign
 

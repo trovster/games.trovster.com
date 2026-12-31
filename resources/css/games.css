@@ -1594,7 +1594,7 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 
 /* A series lists each game with the same alternating layout as Tiny Tarmac's originals. */
 .series-list {
-    padding-block: 0 4rem;
+    padding-block: 0 2rem;
 
     .games__universe { margin-block-start: 1.25rem; }
 }
@@ -1771,6 +1771,8 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         max-inline-size: 72rem;
         margin-inline: auto;
         padding: 2rem 1.5rem 3rem;
+
+        &:has(> .series__navigation) { padding-block-end: 2rem; } /* as on the games' pages */
     }
 
     /* Their colours run to both sides of the page, from the middle of the road or the track above. */
@@ -1779,11 +1781,11 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
     }
 
     #flat-out,
-    #off-the-circuit {
+    #off-the-circuit,
+    #two-wheels {
         --game-background: var(--flat-out-background);
     }
 
-    #two-wheels { --game-background: #4a2616; }
     #tiny-tide { --game-background: #0f4254; }
     #tiny-turbulence { --game-background: #2b3a78; }
 
@@ -2005,4 +2007,314 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
             white-space: nowrap;
         }
     }
+}
+
+/* Tiny Tarmac's 3D prints: each kit is a sheet of paper on the tarmac, with a drawing that comes apart (js/prints.js), its parts, and three views of it with its measurements. */
+.prints,
+.tiny-prints {
+    --paper: #fff6e4;
+    --ink: #26272d;
+    --rule: rgb(38 39 45 / 0.25);
+}
+
+.prints {
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding: 1.5rem 1.5rem 2rem;
+
+    .games__summary { margin-block-end: 2rem; font-size: clamp(1.125rem, 2vw, 1.25rem); }
+}
+
+.prints__register {
+    margin-block: 3rem 0;
+
+    ol {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(max(8.5rem, (100% - 5rem) / 6), 1fr)); /* six at most */
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: grid;
+        grid-template-rows: 7rem auto;
+        gap: 0.5rem;
+        block-size: 100%;
+        padding: 0.75rem;
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+        transition: rotate 0.2s var(--game-ease), scale 0.2s var(--game-ease);
+
+        &:is(:hover, :focus-visible) { rotate: -2deg; scale: 1.04; }
+        &:focus-visible { outline: 2px solid var(--game-accent); outline-offset: 0.2rem; }
+    }
+
+    img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: contain;
+    }
+}
+
+.print {
+    margin-block-start: 5rem;
+    scroll-margin-block-start: 2rem;
+}
+
+.print--town { margin-block-start: 0; }
+
+.print__header {
+    display: grid;
+    gap: 1rem 3rem;
+    margin-block-end: 1.5rem;
+    font-size: 1.125rem;
+
+    p:not(.tagline) { max-inline-size: 60ch; margin-block: 0.5rem 0; }
+
+    @media (min-width: 48rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, max-content);
+        align-items: end;
+    }
+}
+
+.print__downloads p { max-inline-size: 18rem; font-size: 1rem; }
+
+/* The frame is drawn just inside the edge, as on a real one. */
+.print__paper {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    outline: 2px solid var(--ink);
+    outline-offset: -0.75rem;
+
+    a { color: inherit; }
+
+    @media (min-width: 60rem) {
+        grid-template-columns: minmax(0, 1fr) 19rem;
+        grid-template-rows: auto 1fr; /* a long list of parts leaves its space under the slider */
+
+        .print__stage { grid-area: 1 / 1; }
+        .print__slider { grid-area: 2 / 1; }
+        .print__parts { grid-area: 1 / 2 / span 2; }
+        .print__views, .print__note, .print__details { grid-column: 1 / -1; }
+        .print--town & { grid-template-columns: minmax(0, 1fr); }
+    }
+}
+
+.print__stage {
+    position: relative;
+    aspect-ratio: 1;
+
+    @media (min-width: 40rem) { aspect-ratio: 4 / 3; }
+    .print--town & { @media (min-width: 60rem) { aspect-ratio: 16 / 9; } }
+
+    .print[data-ready] & {
+        cursor: grab;
+        touch-action: pan-y; /* across turns it, and up and down still scroll the page */
+        user-select: none;
+        -webkit-touch-callout: none;
+
+        &:active { cursor: grabbing; }
+        img { visibility: hidden; }
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: -0.5rem;
+    }
+
+    img, canvas {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+    }
+
+    img { padding: 2.5rem; object-fit: contain; }
+}
+
+.print__slider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    inline-size: min(100% - 3rem, 26rem);
+    margin: 0 auto 1.5rem;
+    font-weight: 700;
+    visibility: hidden;
+
+    .print[data-ready] & { visibility: visible; }
+
+    input {
+        flex: 1;
+        min-inline-size: 0;
+        block-size: 2.75rem;
+        margin: 0;
+        accent-color: #df3b30;
+        cursor: ew-resize;
+    }
+}
+
+.print__parts {
+    border-block-start: 2px solid var(--ink);
+
+    @media (min-width: 60rem) {
+        border-block-start: 0;
+        border-inline-start: 2px solid var(--ink);
+    }
+
+    table {
+        inline-size: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        line-height: 1.25;
+    }
+
+    caption {
+        padding: 1rem 1rem 0.5rem;
+        font: italic 900 1.25rem/1.2 Barlow, system-ui, sans-serif;
+        text-align: start;
+    }
+
+    th, td {
+        padding: 0.45rem 0.5rem;
+        border-block-end: 1px solid var(--rule);
+        text-align: start;
+        vertical-align: middle;
+    }
+
+    tr > :first-child { inline-size: 3.25rem; padding-inline-start: 1rem; }
+    tr > :last-child { padding-inline-end: 1rem; }
+    tr > :nth-child(3) { text-align: center; }
+    thead th { font-size: 0.875rem; font-weight: 400; }
+    tbody th { font-weight: 700; }
+    tbody tr:is(:hover, :focus-within) { background: rgb(255 190 61 / 0.35); }
+    a { display: inline-block; padding-block: 0.4rem; }
+
+    small {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 400;
+    }
+}
+
+.print__number {
+    display: grid;
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.print__colour {
+    display: inline-block;
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-end: 0.15em;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: linear-gradient(var(--second) 50%, var(--colour) 50%);
+    vertical-align: -0.05em;
+}
+
+/* To the same scale as each other: scripts/prints.py works out how wide each is, side by side or, on a phone, one above the other. */
+.print__views {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-evenly;
+    gap: 1rem 0;
+    padding: 1.5rem;
+    border-block-start: 2px solid var(--ink);
+
+    figure {
+        inline-size: 100%;
+        margin: 0;
+
+        @media (min-width: 40rem) { inline-size: var(--sheet); }
+    }
+
+    figcaption { font-size: 0.875rem; font-weight: 700; text-align: center; }
+
+    svg {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        margin-inline: auto;
+        fill: none;
+        stroke: var(--ink);
+        stroke-linecap: round;
+
+        @media (max-width: 39.99rem) { inline-size: var(--phone); }
+    }
+
+    path { vector-effect: non-scaling-stroke; }
+    g { stroke: #c22a22; }
+    text { fill: #c22a22; stroke: none; font-weight: 600; text-anchor: middle; }
+}
+
+.print__note {
+    margin: 0;
+    padding: 1rem 1.5rem;
+    border-block-start: 2px solid var(--ink);
+}
+
+.print__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+    border-block-start: 2px solid var(--ink);
+    background: var(--ink);
+
+    @media (min-width: 40rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 60rem) { grid-template-columns: repeat(3, auto) repeat(3, 1fr); }
+
+    div { padding: 0.5rem 1rem 0.6rem; background: var(--paper); }
+    dt { font-size: 0.875rem; }
+    dd { margin: 0; font-weight: 700; line-height: 1.3; }
+}
+
+.prints__notes {
+    margin-block-start: 5rem;
+
+    ul {
+        display: grid;
+        gap: 1rem 3rem;
+        margin: 1.5rem 0 4rem;
+        padding: 0;
+        font-size: 1.125rem;
+        list-style: none;
+
+        @media (min-width: 48rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .game__navigation { padding-inline: 0; }
+}
+
+/* Big Red's sheet, on the Tiny Tarmac page: only the three views and what it says along the bottom. */
+.tiny-prints {
+    margin-block-start: 3rem;
+
+    .print__views { border: 0; }
+}
+
+.tiny-prints__introduction {
+    max-inline-size: 65ch; /* as the words above */
+    margin-block-start: 1.5rem;
+    font-size: 1.125rem;
+
+    p:not(.tagline) { margin-block: 0.5rem 1.25rem; text-wrap: pretty; }
 }

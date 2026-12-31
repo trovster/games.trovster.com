@@ -33,6 +33,7 @@ export default defineConfig(({ command, mode }) => {
         'resources/js/filter.js',
         'resources/js/newspapers.js',
         'resources/js/paper-craft.js',
+        'resources/js/prints.js',
         'resources/js/screenshots.js',
         'resources/js/series-hero.js',
         'resources/js/tiny-tarmac.js',

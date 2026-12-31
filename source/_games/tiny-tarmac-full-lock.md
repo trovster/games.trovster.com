@@ -11,7 +11,7 @@ logoPosition: left
 artwork: /img/games/tiny-tarmac-full-lock/artwork.webp
 image: /img/games/tiny-tarmac-full-lock/og-image.jpg
 colours:
-    background: "#4a2616"
+    background: "#12382c"
     text: "#fff6e4"
     accent: "#a5e08c"
 tracks:

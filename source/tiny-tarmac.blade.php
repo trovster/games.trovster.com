@@ -35,7 +35,7 @@
             ['originals', 'The Originals', 'One wobbly red truck, too many boxes, and a town full of lampposts. This is where it all began.', $originals, '#6f231d', '#df3b30'],
             ['odd-jobs', 'Odd Jobs', 'The same truck, with stranger loads: sheep, elephants, dinosaurs, and a delivery to the moon.', $oddJobs, '#4f3f22', '#ffbe3d'],
             ['arcade', 'The Arcade', 'Puzzles from the rest of the job. Pack the truck, sort the parcels, and build the bridge.', $arcade, '#2a2350', '#8f7fe8'],
-            ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and over other people’s cars.', $flatOut->concat($offCircuit), '#12382c', '#3fae7a'],
+            ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and over other people’s cars.', $flatOut->concat($offCircuit)->concat($twoWheels), '#12382c', '#3fae7a'],
             ['tiny-tide', 'Tiny Tide', 'The deliveries go to sea: a little red boat, a cluster of islands, and no brakes at all.', $tinyTide, '#0f4254', '#3bb3c4'],
             ['tiny-turbulence', 'Tiny Turbulence', 'And then they take off: a little red plane, five parcels too many, and wind with ideas of its own.', collect(), '#2b3a78', '#8fa3ee'],
         ] as [$anchor, $name, $about, $items, $colour, $line])
@@ -48,6 +48,33 @@
         </li>
         @endforeach
     </ul>
+
+    {{-- The first sheet of tiny-tarmac/prints.blade.php, without its parts, and a test checks that they say the same. The town in kits.json is all of the dioramas together, and not a kit. --}}
+    @php($kits = json_decode((string) file_get_contents('source/models/prints/kits.json'), true)['kits'])
+    <div class="tiny-prints">
+        <div class="print__paper">
+            <div class="print__views">
+                {!! file_get_contents('resources/images/prints/big-red.html') !!}
+            </div>
+            <dl class="print__details">
+                <div><dt>Drawing</dt><dd>1 of {{ count($kits) - 1 }}</dd></div>
+                <div><dt>Kind</dt><dd>Model</dd></div>
+                <div><dt>Scale</dt><dd>1:50</dd></div>
+                <div><dt>Size</dt><dd>{{ implode(' × ', $kits['big-red']['size']) }} mm</dd></div>
+                <div><dt>Printing</dt><dd>About 6½ hours</dd></div>
+                <div><dt>Plastic</dt><dd>164 g</dd></div>
+            </dl>
+        </div>
+        <div class="tiny-prints__introduction">
+            <h3 class="title">The Prints</h3>
+            <p class="tagline">Some assembly required.</p>
+            <p>
+                Big Red, the lamppost and most of a very small town, in {{ count($kits) - 1 }} kits to download and
+                3D print. Each has a drawing that comes apart, so you can see what goes where.
+            </p>
+            <a href="{{ url('tiny-tarmac/prints') }}" class="print__button game__button">See the 3D prints <x-icon name="arrow-right-02" /></a>
+        </div>
+    </div>
 </section>
 
 {{-- js/truck.js draws what's on each of these: the truck, which drives to the other end of the road and back, the parcels on the belt, and the cars on the race track. --}}
@@ -162,7 +189,7 @@
     </div>
 </section>
 
-{{-- Flat Out's other games, in its colour and counted with it, until there are enough of them for a section each. --}}
+{{-- Off the Circuit and Two Wheels are Flat Out's other games, in its colour and counted with it, so neither has a card at the top. --}}
 <section id="off-the-circuit" class="games" aria-labelledby="off-the-circuit-title">
     <h2 id="off-the-circuit-title" class="title">Off the Circuit</h2>
     <p class="tagline">Not a lap between them.</p>
@@ -180,7 +207,6 @@
     @endforeach
 </section>
 
-{{-- Two Wheels has no card at the top either. --}}
 <section id="two-wheels" class="games" aria-labelledby="two-wheels-title">
     <h2 id="two-wheels-title" class="title">Two Wheels</h2>
     <p class="tagline">Half the tyres. Twice the wobble.</p>

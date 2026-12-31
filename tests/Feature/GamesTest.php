@@ -144,7 +144,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function seriesAndGamePagesHaveTheSameBackToTopControl(): void
     {
-        foreach (['/paper-craft', '/dog-and-duffer', '/sewniverse', '/tiny-tarmac', '/tiny-tarmac/1'] as $path) {
+        foreach (['/paper-craft', '/dog-and-duffer', '/sewniverse', '/tiny-tarmac', '/tiny-tarmac/1', '/tiny-tarmac/prints'] as $path) {
             $html = self::page($path);
             self::assertSame(1, substr_count($html, 'class="games__top" aria-label="Back to top"'), $path);
         }
@@ -300,7 +300,13 @@ final class GamesTest extends TestCase
         foreach (['Odd Jobs', 'The Arcade', 'Flat Out', 'Loose Ends', 'Off the Circuit', '<h3>Beyond the Map</h3>', '<h3>Quick Off the Mark</h3>', '<h3>Crush Hour</h3>', 'Two Wheels', '<h3>Knee Down</h3>', '<h3>Big Air</h3>', '<h3>Full Lock</h3>'] as $heading) {
             self::assertStringContainsString($heading, $html);
         }
-        self::assertStringNotContainsString('href="#two-wheels"', $html); // no card at the top
+        self::assertStringNotContainsString('href="#two-wheels"', $html); // no card at the top: it's part of Flat Out
+
+        // Every game is counted on one of the cards at the top.
+        preg_match_all('/<small>(\d+) games<\/small>/', $html, $counts);
+        self::assertSame(['4', '10', '4', '12', '3'], $counts[1]);
+        self::assertStringContainsString('Now there are ' . array_sum($counts[1]) . ' games', $html);
+
         self::assertSame(2, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
         self::assertSame(1, substr_count($html, 'data-cars="https://games.trovster.com/models/flat-out.glb"'));
         self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/parcels.glb"'));
