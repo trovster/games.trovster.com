@@ -76,7 +76,7 @@
                 @if ($slug === 'big-red')
                 <a href="{{ $file('Big-Red-A1-Kit.3mf') }}" class="print__button game__button" download><x-icon name="download-01" /> Download the kit</a>
                 <p>
-                    Or all in one piece, with supports:
+                    Or all in one piece, with supports:<br />
                     <a href="{{ $file('Big-Red-A1.3mf') }}" download>one colour</a>,
                     <a href="{{ $file('Big-Red-A1-AMS.3mf') }}" download>four colours</a> or
                     <a href="{{ $file('Big-Red.stl') }}" download>STL</a>.

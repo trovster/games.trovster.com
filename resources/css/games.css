@@ -2109,12 +2109,12 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
     p:not(.tagline) { max-inline-size: 60ch; margin-block: 0.5rem 0; }
 
     @media (min-width: 48rem) {
-        grid-template-columns: minmax(0, 1fr) minmax(15rem, max-content);
+        grid-template-columns: minmax(0, 1fr) auto; /* as wide as the button, with or without words under it */
         align-items: end;
     }
 }
 
-.print__downloads p { max-inline-size: 18rem; font-size: 1rem; }
+.print__downloads p { font-size: 1rem; }
 
 /* The frame is drawn just inside the edge, as on a real one. */
 .print__paper {
