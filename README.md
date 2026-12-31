@@ -127,7 +127,7 @@ node scripts/press-kit.mjs night-shift logos   # without a name, all of them
 node scripts/press-kit.mjs night-shift --draft=/tmp/look   # to look first, small, without saving it
 ```
 
-The films aren't made here. They were exported from `brag-output/`, which isn't in the repository.
+The films aren't made here. They were exported from `brag-output/`, which isn't in the repository. The one of the series is also the trailer at the top of the Tiny Tarmac page. They play in `resources/views/partials/film.blade.php`, with controls from `resources/js/film.js`.
 
 ### The Dog & Duffer's sign
 

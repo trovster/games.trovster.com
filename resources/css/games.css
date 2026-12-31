@@ -1232,6 +1232,7 @@ main:has(.paper-toys, .felt-rocket) {
 }
 
 .game__button {
+    cursor: pointer; /* some of them are buttons, not links */
     padding: 0.75rem 1.25rem;
     border: 0.25rem solid var(--game-accent);
     background-color: var(--game-accent);
@@ -1447,7 +1448,7 @@ main:has(.paper-toys, .felt-rocket) {
         background-color: rgb(0 0 0 / 0.85);
     }
 
-    > :is(img, video) {
+    > :is(img, .film) {
         inline-size: 100%;
         block-size: auto;
         border: 0.25rem solid var(--game-accent);
@@ -1457,7 +1458,7 @@ main:has(.paper-toys, .felt-rocket) {
     /* The screenshot scales up into the popover and back down; display and overlay keep it showing until it has. */
     &,
     &::backdrop,
-    > :is(img, video) {
+    > :is(img, .film) {
         transition:
             opacity 0.3s var(--game-ease),
             scale 0.3s var(--game-ease),
@@ -1470,7 +1471,7 @@ main:has(.paper-toys, .felt-rocket) {
         opacity: 0;
     }
 
-    > :is(img, video) {
+    > :is(img, .film) {
         scale: 0.5;
     }
 
@@ -1480,7 +1481,7 @@ main:has(.paper-toys, .felt-rocket) {
             opacity: 1;
         }
 
-        > :is(img, video) {
+        > :is(img, .film) {
             scale: 1;
         }
 
@@ -1490,7 +1491,7 @@ main:has(.paper-toys, .felt-rocket) {
                 opacity: 0;
             }
 
-            > :is(img, video) {
+            > :is(img, .film) {
                 scale: 0.5;
             }
         }
@@ -1515,6 +1516,109 @@ main:has(.paper-toys, .felt-rocket) {
 /* A world has no arrows beside it or name under it, so it can be larger. */
 .game__lightbox--track:not(:has(> .game__lightbox-title)) {
     inline-size: min(calc(100% - 2rem), calc((100vh - 2rem) * 5 / 3));
+}
+
+/* A film has its controls under it, and no arrows beside it. */
+.game__lightbox--film {
+    inline-size: min(calc(100% - 2rem), calc((100dvh - 6.25rem) * 16 / 9));
+
+    @media (min-width: 48rem) and (min-height: 30rem) {
+        inline-size: min(calc(100% - 4rem), calc((100dvh - 8.25rem) * 16 / 9), 96rem);
+    }
+}
+
+.film {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    background-color: var(--game-background);
+    color: var(--game-text);
+
+    &:focus { outline: none; }
+    &:fullscreen { border: 0; }
+
+    video {
+        inline-size: 100%;
+        block-size: 100%;
+        background-color: #000;
+        cursor: pointer;
+    }
+
+    /* These two have both of their icons. */
+    &:not([data-playing]) [data-film="play"] .icon + .icon,
+    &[data-playing] [data-film="play"] .icon:first-child,
+    [data-film="mute"][aria-pressed="false"] .icon + .icon,
+    [data-film="mute"][aria-pressed="true"] .icon:first-child { display: none; }
+}
+
+.film__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+
+    &[hidden],
+    [hidden] { display: none; }
+
+    .popover__button {
+        rotate: none; /* there's no room to tilt */
+
+        &:focus-visible { outline: 2px solid var(--game-text); outline-offset: 0.125rem; }
+    }
+
+    [data-film="play"] {
+        border-color: var(--game-accent);
+        background-color: var(--game-accent);
+        color: var(--game-background);
+
+        path { fill: currentColor; }
+    }
+}
+
+.film__time {
+    min-inline-size: 5.75rem; /* so that the road doesn't change length while it's loading */
+    margin-inline-end: auto;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The road, yellow as far as Big Red has got. It has a row of its own on a phone. */
+.film__seek {
+    flex: 1 0 100%;
+    order: -1;
+    min-inline-size: 0;
+    block-size: 2.75rem;
+    margin: 0;
+    appearance: none;
+    background:
+        repeating-linear-gradient(90deg, #f3ead6 0 0.75rem, transparent 0 1.5rem) 0 50% / 100% 2px no-repeat,
+        linear-gradient(90deg, var(--game-accent) var(--played, 0%), #4a4b55 0) 0 50% / 100% 0.875rem no-repeat;
+    cursor: pointer;
+
+    @media (min-width: 40rem) {
+        flex: 1;
+        order: 0;
+    }
+
+    &:focus-visible { outline: 2px solid currentColor; }
+    &::-moz-range-track { background: none; }
+
+    /* A browser ignores a whole rule if it doesn't know one of these, so they can't share it. */
+    &::-webkit-slider-thumb {
+        appearance: none;
+        inline-size: 2.75rem;
+        block-size: 1.75rem;
+        background: url("../images/big-red-side.webp") 50% 50% / contain no-repeat;
+        translate: 0 -0.5rem; /* its wheels are on the road */
+    }
+
+    &::-moz-range-thumb {
+        inline-size: 2.75rem;
+        block-size: 1.75rem;
+        border: 0;
+        background: url("../images/big-red-side.webp") 50% 50% / contain no-repeat;
+        translate: 0 -0.5rem;
+    }
 }
 
 .game__lightbox-title {
@@ -1557,6 +1661,9 @@ main:has(.paper-toys, .felt-rocket) {
     scrollbar-gutter: stable;
     overscroll-behavior-x: none;
 }
+
+/* Nothing scrolls behind a film that fills the screen, and the space for the scrollbar would show beside it. */
+:root:has(.film:fullscreen) { scrollbar-gutter: auto; }
 
 /* Safari on iOS fills the space around its toolbars with the page's background, not the backdrop, which left a band at the top and bottom. No transition: it only reads the colour as the popover opens. */
 @supports (-webkit-touch-callout: none) {
@@ -2491,6 +2598,11 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
     }
 
     .tiny-prints__introduction { margin-block-start: 0; }
+}
+
+.tiny-trailer {
+    margin-block-end: 3rem;
+    scroll-margin-block-start: 2rem;
 }
 
 /* Big Red's sheet, on the Tiny Tarmac page: only the three views and what it says along the bottom. */

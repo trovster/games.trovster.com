@@ -31,6 +31,26 @@
         </div>
     </div>
 
+    {{-- The press kit's film of the series. Only its first picture loads until it's played. --}}
+    <div id="trailer" class="tiny-press tiny-trailer">
+        {{-- The same as the button beside it, so the keyboard skips it. --}}
+        <button type="button" class="game__thumbnail press__play" popovertarget="film-series" tabindex="-1" aria-hidden="true">
+            <img src="{{ url('img/tiny-tarmac/press-kit/film-series.webp') }}" alt="" width="1200" height="675" loading="lazy" />
+            <x-icon name="play-square" />
+        </button>
+        <div class="tiny-prints__introduction">
+            <h3 class="title">The Trailer</h3>
+            <p class="tagline">Some boxes were harmed.</p>
+            <p>
+                Big Red’s first three games in thirty seconds: a town, a desert, and a field that belongs to somebody
+                else. Turn the sound up for the engines, or down for the crunching. There are more films in
+                <a href="#press-kit">the press kit</a>.
+            </p>
+            <button type="button" class="print__button game__button" popovertarget="film-series" aria-haspopup="dialog">Play the trailer <x-icon name="play" /></button>
+        </div>
+        @include('partials.film', ['slug' => 'series', 'seconds' => 30, 'label' => 'The Tiny Tarmac trailer'])
+    </div>
+
     <ul class="tiny-sections">
         @foreach ([
             ['originals', 'The Originals', 'One wobbly red truck, too many boxes, and a town full of lampposts. This is where it all began.', $originals, '#6f231d', '#df3b30'],
@@ -311,6 +331,7 @@
 @push('scripts')
     <script type="module" src="{{ \App\Support\Asset::vite('resources/js/truck.js') }}"></script>
     <script type="module" src="{{ \App\Support\Asset::vite('resources/js/characters.js') }}"></script>
+    <script type="module" src="{{ \App\Support\Asset::vite('resources/js/film.js') }}"></script>
 @endpush
 
 </x-layout>

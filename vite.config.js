@@ -30,6 +30,7 @@ export default defineConfig(({ command, mode }) => {
         'resources/js/characters.js',
         'resources/js/dog-and-duffer.js',
         'resources/js/favicon.js',
+        'resources/js/film.js',
         'resources/js/filter.js',
         'resources/js/newspapers.js',
         'resources/js/paper-craft.js',

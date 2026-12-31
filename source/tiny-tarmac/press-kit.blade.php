@@ -166,9 +166,7 @@
                     <img src="{{ $preview("film-{$slug}") }}" width="1200" height="675" alt="" loading="lazy" />
                     <x-icon name="play-square" />
                 </button>
-                <dialog id="film-{{ $slug }}" popover="auto" class="game__lightbox" aria-modal="true" aria-label="{{ $name }}, a {{ $seconds }}-second film">
-                    <video src="{{ $file($wide) }}" poster="{{ $preview("film-{$slug}") }}" width="1920" height="1080" preload="none" controls playsinline autofocus></video>
-                </dialog>
+                @include('partials.film', ['label' => "{$name}, a {$seconds}-second film"])
                 <h3>{{ $name }}</h3>
                 <p>{{ $about }}</p>
                 <p class="press__files">
@@ -208,5 +206,5 @@
         </nav>
     </section>
 </div>
-<script type="module" src="{{ \App\Support\Asset::vite('resources/js/screenshots.js') }}"></script>
+<script type="module" src="{{ \App\Support\Asset::vite('resources/js/film.js') }}"></script>
 </x-layout>

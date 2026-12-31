@@ -31,10 +31,25 @@ final class PressKitTest extends TestCase
 
         foreach (['series', '1', '2', '3'] as $film) {
             self::assertStringContainsString("popovertarget=\"film-{$film}\"", $html);
-            self::assertMatchesRegularExpression("#<dialog id=\"film-{$film}\" popover=\"auto\" class=\"game__lightbox\"[^>]*>\s*<video src=\"[^\"]+/tiny-tarmac-{$film}-long\.mp4\"#", $html);
+            self::assertMatchesRegularExpression("#<dialog id=\"film-{$film}\" popover=\"auto\" class=\"game__lightbox game__lightbox--film\"[^>]*>\s*<div class=\"film\"[^>]*>\s*<video src=\"https://games\.trovster\.com/press-kit/tiny-tarmac/films/tiny-tarmac-{$film}-long\.mp4\"#", $html);
+            self::assertFileExists(self::buildPath("press-kit/tiny-tarmac/films/tiny-tarmac-{$film}-long.mp4"));
         }
 
-        self::assertMatchesRegularExpression('#/assets/build/assets/screenshots-[^"]+\.js"#', $html); // plays them, and stops them
+        self::assertMatchesRegularExpression('#/assets/build/assets/film-[^"]+\.js"#', $html); // plays them, and stops them
+    }
+
+    /** It's 16 MB, so it isn't downloaded until somebody plays it. */
+    #[Test]
+    public function theTinyTarmacPageHasTheTrailer(): void
+    {
+        $html = self::page('/tiny-tarmac');
+
+        self::assertSame(1, preg_match('#series-introduction.*?<div id="trailer".*?(<video[^>]*>).*?<ul class="tiny-sections">#s', $html, $trailer));
+        self::assertStringContainsString('/tiny-tarmac-series-long.mp4"', $trailer[1]);
+        self::assertStringContainsString('preload="none"', $trailer[1]);
+        self::assertStringNotContainsString('autoplay', $trailer[1]);
+        self::assertSame(2, substr_count($html, 'popovertarget="film-series"') - substr_count($html, 'popovertargetaction="hide"'));
+        self::assertMatchesRegularExpression('#/assets/build/assets/film-[^"]+\.js"#', $html);
     }
 
     #[Test]
@@ -65,7 +80,7 @@ final class PressKitTest extends TestCase
     {
         $pages = [
             '/' => ['paper-craft', 'tiny-tarmac', 'dog-and-duffer', 'sewniverse', 'more-games'],
-            '/tiny-tarmac' => ['prints', 'originals', 'odd-jobs', 'arcade', 'flat-out', 'off-the-circuit', 'two-wheels', 'tiny-tide', 'tiny-turbulence', 'press-kit'],
+            '/tiny-tarmac' => ['trailer', 'prints', 'originals', 'odd-jobs', 'arcade', 'flat-out', 'off-the-circuit', 'two-wheels', 'tiny-tide', 'tiny-turbulence', 'press-kit'],
             '/tiny-tarmac/press-kit' => ['logos', 'big-red', 'artwork', 'films', 'wallpapers'],
         ];
 
