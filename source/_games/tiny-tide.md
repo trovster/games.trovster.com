@@ -15,6 +15,10 @@ colours:
     background: "#0f4254"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tide/world.webp
+    outline: "2% 70%, 4% 60%, 17% 8%, 18% 6%, 21% 3%, 32% 3%, 53% 6%, 87% 11%, 91% 12%, 95% 16%, 96% 18%, 97% 42%, 98% 80%, 98% 84%, 97% 90%, 96% 95%, 92% 99%, 86% 99%, 70% 96%, 28% 88%, 8% 84%, 5% 82%, 4% 80%, 3% 76%"
+    alt: "All seven islands from above: the sorting office on Stampsay, the houses and church on Mullet, sheep in a field on Ewist, the lighthouse on Lampay, and the rocks of Eggsay, with tents on Camp Coll and Wee Coll."
 screenshots:
     - image: /img/games/tiny-tide/screenshot-1.webp
       alt: "The Tiny Tide opening screen: a red boat full of parcels sets off from a wooden jetty, above the five shifts, four of them still locked."

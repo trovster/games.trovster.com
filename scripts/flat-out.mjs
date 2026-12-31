@@ -1,6 +1,6 @@
 // Takes the cars and the tracks out of Tiny Tarmac's Flat Out games, the strips, stages and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels:
 //   node scripts/flat-out.mjs cars                  one car from each game, as source/models/flat-out.glb, for resources/js/truck.js
-//   node scripts/flat-out.mjs tracks [game] [id]    a picture of every track, as source/img/games/tiny-tarmac-<game>/track-<id>.webp, with a smaller copy, and its outline in the game's Markdown file
+//   node scripts/flat-out.mjs tracks [game] [id]    a picture of every track, as source/img/games/tiny-tarmac-<game>/track-<id>.webp, with smaller copies for its srcset, and its outline in the game's Markdown file
 // Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
 // npm i --no-save playwright-core
 import { chromium } from 'playwright-core'
@@ -212,14 +212,14 @@ const takeTrack = async ({ world: [file, name], index, strip, open, arena }) => 
     pen.imageSmoothingQuality = 'high'; pen.drawImage(renderer.domElement, 0, 0, width, height)
     return out.toDataURL('image/webp', 0.86).split(',')[1]
   }
-  const image = picture(WIDTH, HEIGHT), small = picture(WIDTH / 2, HEIGHT / 2)
+  const images = Object.fromEntries([400, 800, 1200, WIDTH].map(width => [width === WIDTH ? '' : `-${width}`, picture(width, width * HEIGHT / WIDTH)]))
   renderer.dispose(); renderer.forceContextLoss()
 
   // Round the outside of it, in whole per cent of the picture, so that the page knows where the mouse is over the land.
   const dots = rim.flatMap(([x, z], i) => [[x, tops[i].y, z], [x, -DEEP, z]]).map(p => { const v = new THREE.Vector3(...p).project(camera); return [Math.round(50 + v.x * 50), Math.round(50 - v.y * 50)] }).sort((a, b) => a[0] - b[0] || a[1] - b[1])
   const half = list => { const hull = []; for (const p of list) { while (hull.length > 1) { const [a, b] = hull.slice(-2); if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break; hull.pop() } hull.push(p) } return hull.slice(0, -1) }
   const outline = [...half(dots), ...half(dots.reverse())].map(([x, y]) => `${x}% ${y}%`).join(', ')
-  return { id: def.id, name: def.name, image, small, outline }
+  return { id: def.id, name: def.name, images, outline }
 }
 
 /** Puts one glb for each car into a single file, side by side, so that the page only fetches one. */
@@ -244,12 +244,11 @@ try {
       const ids = await page.evaluate(async ([strip, whole, arena]) => (arena ? (await import('/src/game/Arenas.ts')).ARENAS : strip ? (await import('/src/game/Strips.ts')).STRIPS : whole ? (await import('/src/game/Stages.ts')).STAGES : (await import('/src/game/Tracks.ts')).TRACKS).map(t => t.id), [strip, whole, arena])
       for (const [index, each] of ids.entries()) {
         if (id && each !== id) continue
-        const { name, image, small, outline } = await page.evaluate(takeTrack, { world, index, strip, open: whole, arena })
-        const file = Buffer.from(image, 'base64'), path = join(root, `source/img/games/tiny-tarmac-${game}/track-${each}`), about = join(root, `source/_games/tiny-tarmac-${game}.md`)
-        writeFileSync(`${path}.webp`, file)
-        writeFileSync(`${path}-800.webp`, Buffer.from(small, 'base64'))
+        const { name, images, outline } = await page.evaluate(takeTrack, { world, index, strip, open: whole, arena })
+        const path = join(root, `source/img/games/tiny-tarmac-${game}/track-${each}`), about = join(root, `source/_games/tiny-tarmac-${game}.md`)
+        for (const [size, image] of Object.entries(images)) writeFileSync(`${path}${size}.webp`, Buffer.from(image, 'base64'))
         writeFileSync(about, readFileSync(about, 'utf8').replace(new RegExp(`(/track-${each}\\.webp\\n)( +outline: .*\\n)?`), `$1      outline: "${outline}"\n`))
-        console.log(`${game}: ${name}, ${Math.round(file.length / 1024)} KB`)
+        console.log(`${game}: ${name}, ${Math.round(images[''].length * 0.75 / 1024)} KB`)
       }
     }))
   } else console.log('node scripts/flat-out.mjs cars | tracks [game] [id]')

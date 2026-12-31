@@ -9,6 +9,17 @@ use PHPUnit\Framework\Attributes\Test;
 
 final class GamesTest extends TestCase
 {
+    private static function assertSrcsetIsBuilt(string $srcset): void
+    {
+        foreach (explode(', ', $srcset) as $candidate) {
+            [$url, $width] = explode(' ', $candidate);
+            $size = getimagesize(self::buildPath((string) parse_url($url, PHP_URL_PATH)));
+
+            self::assertIsArray($size, $url);
+            self::assertSame((int) $width, $size[0], $url);
+        }
+    }
+
     #[Test]
     public function indexShowsTheGamesAsCardsInOrder(): void
     {
@@ -367,14 +378,13 @@ final class GamesTest extends TestCase
     {
         foreach (['kerb-appeal' => 'track', 'heavy-traffic' => 'track', 'mud-scramble' => 'track', 'open-wheels' => 'track', 'silent-running' => 'track', 'loose-ends' => 'track', 'beyond-the-map' => 'stage', 'quick-off-the-mark' => 'strip', 'crush-hour' => 'arena', 'knee-down' => 'track', 'big-air' => 'track', 'full-lock' => 'track'] as $game => $name) {
             $html = self::page('/tiny-tarmac/' . $game);
-            preg_match_all('/<img src="https:\/\/games\.trovster\.com(\/img\/games\/tiny-tarmac-' . $game . '\/track-[a-z-]+\.webp)" alt="[^"]+, seen from above"/', $html, $matches);
+            preg_match_all('/<img src="https:\/\/games\.trovster\.com(\/img\/games\/tiny-tarmac-' . $game . '\/track-[a-z-]+\.webp)"\s+srcset="[^"]+" sizes="[^"]+"\s+alt="[^"]+, seen from above"/', $html, $matches);
 
             self::assertCount(6, array_unique($matches[1]));
             self::assertSame(6, substr_count($html, 'class="game__track project__screenshot-trigger"'));
             self::assertSame(6, substr_count($html, 'aria-label="Next ' . $name . '"'));
             foreach ($matches[1] as $image) {
                 self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image);
-                self::assertFileExists(dirname(__DIR__, 2) . '/source' . str_replace('.webp', '-800.webp', $image));
             }
             self::assertLessThan(strpos($html, 'id="game-screenshots"'), strpos($html, 'id="game-tracks"'));
         }
@@ -396,7 +406,6 @@ final class GamesTest extends TestCase
             self::assertStringContainsString('--track-outline: polygon(', $html);
             self::assertStringNotContainsString('game__lightbox-title', $html);
             self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image);
-            self::assertFileExists(dirname(__DIR__, 2) . '/source' . str_replace('.webp', '-1200.webp', $image));
             self::assertLessThan(strpos($html, 'id="game-screenshots"'), strpos($html, 'id="game-world"'));
         }
 
@@ -419,8 +428,56 @@ final class GamesTest extends TestCase
             self::assertStringContainsString('<span class="game__track-name">' . $world . '</span>', $html);
             self::assertStringContainsString('popovertarget="game-track-' . ($index + 1) . '"', $html);
             self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image . '.webp');
-            self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image . '-800.webp');
         }
+    }
+
+    /** The islands, the harbour, and each course of the one that's a race. */
+    #[Test]
+    public function tinyTidesShowTheirMaps(): void
+    {
+        foreach (['tiny-tide', 'tiny-tide-3'] as $game) {
+            $html = self::page('/' . $game);
+
+            self::assertStringContainsString('<h2 id="game-world" class="section-title">The World</h2>', $html);
+            self::assertSame(2, substr_count($html, '<img src="https://games.trovster.com/img/games/' . $game . '/world.webp"'));
+        }
+
+        $html = self::page('/tiny-tide-2');
+
+        self::assertStringContainsString('<h2 id="game-tracks" class="section-title">Courses</h2>', $html);
+        self::assertSame(6, substr_count($html, 'aria-label="Next course"'));
+
+        foreach (['Regatta Bay', 'Pot Luck', 'Skerry Go Round', 'Choppy Channel', 'Night Boat', 'Ice Breaker'] as $course) {
+            self::assertStringContainsString('<span class="game__track-name">' . $course . '</span>', $html);
+        }
+    }
+
+    /** Phones and thumbnails get smaller files: only a full-screen map, or a world as wide as the page, is ever the full size. */
+    #[Test]
+    public function mapsComeInEachWidthOfTheirSrcset(): void
+    {
+        $maps = 0;
+
+        foreach ([...glob(self::buildPath('*/index.html')) ?: [], ...glob(self::buildPath('*/*/index.html')) ?: []] as $page) {
+            $html = (string) file_get_contents($page);
+            preg_match_all('/<(span class="game__track-picture"|dialog[^>]+game__lightbox--track[^>]+)>\s*<img ([^>]+)>/', $html, $matches, PREG_SET_ORDER);
+            self::assertCount(2 * substr_count($html, 'class="game__track project__screenshot-trigger"'), $matches, $page);
+            $maps += count($matches);
+
+            foreach ($matches as [, $around, $attributes]) {
+                self::assertSame(1, preg_match('/srcset="([^"]+)" sizes="[^"]+"/', $attributes, $srcset), $page);
+                self::assertSrcsetIsBuilt($srcset[1]);
+
+                $widths = match (true) {
+                    str_contains($attributes, '/world.webp') => '800w, 1200w, 2400w',
+                    str_starts_with($around, 'span') => '400w, 800w',
+                    default => '800w, 1200w, 1600w',
+                };
+                self::assertSame($widths, preg_replace('/https:\S+ /', '', $srcset[1]), $page);
+            }
+        }
+
+        self::assertGreaterThan(0, $maps);
     }
 
     /** Decodes the code on every game's page, so one that opens the wrong address fails here. */
@@ -489,13 +546,7 @@ final class GamesTest extends TestCase
         self::assertCount(77, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
-            foreach (explode(', ', $srcset) as $candidate) {
-                [$url, $width] = explode(' ', $candidate);
-                $size = getimagesize(self::buildPath((string) parse_url($url, PHP_URL_PATH)));
-
-                self::assertIsArray($size, $url);
-                self::assertSame((int) $width, $size[0], $url);
-            }
+            self::assertSrcsetIsBuilt($srcset);
         }
     }
 

@@ -15,6 +15,26 @@ colours:
     background: "#0f4254"
     text: "#fff6e4"
     accent: "#ffbe3d"
+tracksTitle: Courses
+tracks:
+    - name: "Regatta Bay"
+      image: /img/games/tiny-tide-2/world-regatta.webp
+      outline: "1% 67%, 2% 62%, 15% 9%, 17% 5%, 18% 4%, 22% 3%, 24% 3%, 86% 13%, 91% 14%, 93% 15%, 96% 18%, 97% 21%, 98% 46%, 99% 77%, 99% 84%, 98% 89%, 97% 93%, 96% 95%, 94% 97%, 92% 98%, 87% 98%, 81% 97%, 44% 90%, 18% 85%, 8% 83%, 6% 82%, 3% 79%, 2% 76%, 1% 70%"
+    - name: "Pot Luck"
+      image: /img/games/tiny-tide-2/world-pots.webp
+      outline: "1% 66%, 12% 22%, 15% 11%, 16% 8%, 20% 4%, 28% 4%, 45% 6%, 90% 13%, 94% 15%, 96% 17%, 97% 20%, 98% 39%, 99% 73%, 99% 85%, 98% 90%, 97% 93%, 96% 95%, 94% 97%, 89% 98%, 31% 87%, 10% 83%, 7% 82%, 5% 81%, 3% 79%, 2% 76%, 1% 69%"
+    - name: "Skerry Go Round"
+      image: /img/games/tiny-tide-2/world-skerry.webp
+      outline: "1% 66%, 10% 28%, 12% 20%, 16% 8%, 20% 4%, 28% 4%, 56% 8%, 90% 13%, 94% 15%, 96% 17%, 97% 20%, 98% 32%, 99% 73%, 99% 85%, 98% 90%, 97% 93%, 96% 95%, 94% 97%, 89% 98%, 31% 87%, 10% 83%, 7% 82%, 5% 81%, 3% 79%, 2% 76%, 1% 69%"
+    - name: "Choppy Channel"
+      image: /img/games/tiny-tide-2/world-choppy.webp
+      outline: "1% 66%, 12% 22%, 15% 11%, 16% 8%, 20% 4%, 28% 4%, 54% 6%, 66% 8%, 90% 13%, 94% 15%, 96% 17%, 97% 20%, 98% 39%, 99% 73%, 99% 85%, 98% 90%, 97% 93%, 96% 95%, 94% 97%, 89% 98%, 31% 87%, 10% 83%, 7% 82%, 5% 81%, 3% 79%, 2% 76%, 1% 69%"
+    - name: "Night Boat"
+      image: /img/games/tiny-tide-2/world-night.webp
+      outline: "1% 66%, 2% 61%, 4% 53%, 12% 22%, 15% 11%, 16% 8%, 19% 5%, 21% 4%, 27% 4%, 59% 8%, 89% 13%, 92% 14%, 96% 18%, 97% 20%, 98% 45%, 99% 72%, 99% 83%, 98% 88%, 97% 92%, 95% 96%, 93% 97%, 85% 97%, 37% 88%, 16% 84%, 11% 83%, 7% 82%, 5% 81%, 4% 80%, 3% 78%, 2% 75%, 1% 69%"
+    - name: "Ice Breaker"
+      image: /img/games/tiny-tide-2/world-ice.webp
+      outline: "1% 66%, 5% 48%, 10% 28%, 15% 11%, 16% 8%, 20% 4%, 28% 4%, 61% 8%, 90% 13%, 94% 15%, 96% 17%, 97% 20%, 98% 33%, 99% 73%, 99% 85%, 98% 90%, 97% 93%, 96% 95%, 94% 97%, 89% 98%, 31% 87%, 10% 83%, 7% 82%, 5% 81%, 3% 79%, 2% 76%, 1% 69%"
 screenshots:
     - image: /img/games/tiny-tide-2/screenshot-1.webp
       alt: "The Tiny Tide 2 opening screen: six speedboats going round a bend, a map of each of the six courses, and a choice of Polite, Pushy or Rude rivals."

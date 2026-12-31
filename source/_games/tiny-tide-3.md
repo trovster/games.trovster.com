@@ -15,6 +15,10 @@ colours:
     background: "#0f4254"
     text: "#fff6e4"
     accent: "#ffbe3d"
+world:
+    image: /img/games/tiny-tide-3/world.webp
+    outline: "1% 64%, 3% 55%, 11% 23%, 15% 8%, 17% 6%, 21% 4%, 24% 4%, 67% 11%, 90% 15%, 94% 17%, 96% 19%, 97% 22%, 98% 38%, 99% 73%, 99% 84%, 98% 90%, 97% 93%, 94% 96%, 92% 97%, 88% 97%, 82% 96%, 8% 82%, 6% 81%, 4% 79%, 3% 77%, 2% 74%, 1% 68%"
+    alt: "The whole harbour from above: Port Haul down one side, the cranes and containers of Box Quay, the cruise terminal, the lifeboat station on Little Haul, and the gap in the breakwater, with Gull Rock and the Snag out at sea."
 screenshots:
     - image: /img/games/tiny-tide-3/screenshot-1.webp
       alt: "The Tiny Tide 3 opening screen: a red tug with a container ship in tow, above the five shifts, four of them still locked."

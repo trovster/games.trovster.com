@@ -60,10 +60,10 @@
                         aria-haspopup="dialog"
                         aria-controls="game-track-{{ $loop->iteration }}"
                         popovertarget="game-track-{{ $loop->iteration }}">
-                        <span class="game__track-picture"><img src="{{ url(\Illuminate\Support\Str::replaceLast('.', '-800.', $track['image'])) }}" alt="" loading="lazy" width="800" height="480" /></span>
+                        <span class="game__track-picture"><img src="{{ url(\Illuminate\Support\Str::replaceLast('.', '-800.', $track['image'])) }}" srcset="{{ $page->srcset($track['image'], [400, 800]) }}" sizes="(min-width: 72rem) 22rem, (min-width: 57rem) calc(33.3vw - 2rem), (min-width: 38.5rem) calc(50vw - 2.25rem), calc(100vw - 3rem)" alt="" loading="lazy" width="800" height="480" /></span>
                         <span class="game__track-name">{{ $track['name'] }}</span>
                     </button>
-                    @include('partials.lightbox', ['gallery' => 'game-track', 'label' => $track['name'], 'step' => ['Worlds' => 'world', 'Stages' => 'stage', 'Strips' => 'strip', 'Arenas' => 'arena'][$page->tracksTitle ?? ''] ?? 'track', 'title' => $track['name'], 'image' => $track['image'], 'alt' => "{$track['name']}, seen from above", 'width' => 1600, 'height' => 960])
+                    @include('partials.lightbox', ['gallery' => 'game-track', 'label' => $track['name'], 'step' => ['Worlds' => 'world', 'Stages' => 'stage', 'Strips' => 'strip', 'Arenas' => 'arena', 'Courses' => 'course'][$page->tracksTitle ?? ''] ?? 'track', 'title' => $track['name'], 'image' => $track['image'], 'srcset' => $page->srcset($track['image'], [800, 1200], 1600), 'sizes' => '(min-width: 48rem) min(100vw - 12rem, (100vh - 10rem) * 5 / 3, 96rem), min(100vw - 2rem, (100vh - 8rem) * 5 / 3)', 'alt' => "{$track['name']}, seen from above", 'width' => 1600, 'height' => 960])
                 </li>
                 @endforeach
             </ul>
@@ -83,9 +83,9 @@
                 aria-haspopup="dialog"
                 aria-controls="game-world-1"
                 popovertarget="game-world-1">
-                <span class="game__track-picture"><img src="{{ url($world['image']) }}" srcset="{{ url(\Illuminate\Support\Str::replaceLast('.', '-1200.', $world['image'])) }} 1200w, {{ url($world['image']) }} 2400w" sizes="min(100vw - 3rem, 69rem)" alt="{{ $world['alt'] }}" loading="lazy" width="2400" height="1440" /></span>
+                <span class="game__track-picture"><img src="{{ url($world['image']) }}" srcset="{{ $page->srcset($world['image'], [800, 1200], 2400) }}" sizes="min(100vw - 3rem, 69rem)" alt="{{ $world['alt'] }}" loading="lazy" width="2400" height="1440" /></span>
             </button>
-            @include('partials.lightbox', ['gallery' => 'game-world', 'label' => 'The World', 'step' => 'world', 'image' => $world['image'], 'alt' => $world['alt'], 'width' => 2400, 'height' => 1440])
+            @include('partials.lightbox', ['gallery' => 'game-world', 'label' => 'The World', 'step' => 'world', 'image' => $world['image'], 'srcset' => $page->srcset($world['image'], [800, 1200], 2400), 'sizes' => 'min(100vw - 2rem, (100vh - 2rem) * 5 / 3)', 'alt' => $world['alt'], 'width' => 2400, 'height' => 1440])
             @endforeach
         </section>
         @endif

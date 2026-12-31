@@ -8,6 +8,7 @@ use App\Support\Summary;
 use chillerlan\QRCode\Output\QROutputInterface;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use TightenCo\Jigsaw\PageVariable;
 
@@ -64,11 +65,12 @@ return [
             'subtitle' => static fn (PageVariable $game): string => $game->summary,
             'shortIntroduction' => static fn (PageVariable $game): string => Str::before($game->getContent(), '</p>') . '</p>',
             'style' => static fn (PageVariable $game): string => trim(GameStyle::fromColours($game->colours) . ' ' . GameStyle::logoScale($game->logoScale)),
-            /* The cards' artwork: the 600 and 1200 pixel copies beside the 2400 pixel `artwork.webp`, e.g. `artwork-600.webp`. */
-            'artworkSrcset' => static fn (PageVariable $game): string => collect([600, 1200])
-                ->map(static fn (int $width): string => url(Str::replaceLast('.', "-{$width}.", $game->artwork)) . " {$width}w")
-                ->push(url($game->artwork) . ' 2400w')
+            /* The smaller copies beside a picture, e.g. `artwork-600.webp` beside `artwork.webp`, and the picture itself if its own width is given. */
+            'srcset' => static fn (PageVariable $game, string $image, array $widths, ?int $full = null): string => collect($widths)
+                ->map(static fn (int $width): string => url(Str::replaceLast('.', "-{$width}.", $image)) . " {$width}w")
+                ->when($full !== null, static fn (Collection $copies): Collection => $copies->push(url($image) . " {$full}w"))
                 ->implode(', '),
+            'artworkSrcset' => static fn (PageVariable $game): string => $game->srcset($game->artwork, [600, 1200], 2400),
             'screenshotList' => static fn (PageVariable $game): array => Screenshots::normalise($game->screenshots),
             /* A PNG data URI that opens the game, a tenth of the size of the library's SVG. In the button's colours, so `background` must be darker than `accent` to scan. */
             'qrCode' => static fn (PageVariable $game): string => new QRCode(new QROptions([

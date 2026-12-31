@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `parcels.mjs`, which takes the parcels out of Night Sort, `series-artwork.mjs`, which draws the picture at the top of each series page, and `prints.py`, which makes Tiny Tarmac's 3D prints and their drawings. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, and of the Tiny Tides' islands and courses, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `parcels.mjs`, which takes the parcels out of Night Sort, `series-artwork.mjs`, which draws the picture at the top of each series page, and `prints.py`, which makes Tiny Tarmac's 3D prints and their drawings. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -78,16 +78,16 @@ node scripts/characters.mjs pictures https://games.trovster.test/tiny-tarmac/
 
 ### Flat Out's cars and tracks
 
-On the race track before the Flat Out games, the truck waits behind a car from each of them, in the games' order; it stays away from narrow screens. The cars come from `source/models/flat-out.glb`. The pictures of the tracks on those games' pages, listed under `tracks` in their Markdown files, are of the tracks themselves, built by each game's own code. The script writes each track's `outline` there too, so that only the track itself answers to the mouse. The games that are Off the Circuit, and Two Wheels, don't have a car on the race track, and `tracksTitle` says what theirs are called: `Stages` for Beyond the Map, `Strips` for Quick Off the Mark, `Arenas` for Crush Hour. After changing a car or a track (`playwright-core` is installed without saving, and the games' folders are beside this one):
+On the race track before the Flat Out games, the truck waits behind a car from each of them, in the games' order; it stays away from narrow screens. The cars come from `source/models/flat-out.glb`. The pictures of the tracks on those games' pages, listed under `tracks` in their Markdown files, are of the tracks themselves, built by each game's own code. The script writes each track's `outline` there too, so that only the track itself answers to the mouse. Each picture is 1600 pixels wide, with 400, 800 and 1200 pixel copies beside it (`track-high-street-400.webp`): the thumbnails use the first two, and the full-screen view uses whichever fits the screen. The games that are Off the Circuit, and Two Wheels, don't have a car on the race track, and `tracksTitle` says what theirs are called: `Stages` for Beyond the Map, `Strips` for Quick Off the Mark, `Arenas` for Crush Hour. After changing a car or a track (`playwright-core` is installed without saving, and the games' folders are beside this one):
 
 ```sh
 node scripts/flat-out.mjs cars
 node scripts/flat-out.mjs tracks loose-ends   # without a name, all of them
 ```
 
-### Tiny Tarmac's worlds
+### Tiny Tarmac's worlds, and the Tiny Tides'
 
-The picture under The World on the pages of the originals and the odd jobs, listed under `world` in their Markdown files, is of the game's first mission, built by the game's own code. The script writes its `outline` there too. Escape has three, so they are listed under `tracks`, with `tracksTitle: Worlds`. After changing a world (with the same setup as the tracks above):
+The picture under The World on the pages of the originals and the odd jobs, listed under `world` in their Markdown files, is of the game's first mission, built by the game's own code. The script writes its `outline` there too. It's 2400 pixels wide, with 800 and 1200 pixel copies. Escape has three, so they are listed under `tracks`, with `tracksTitle: Worlds`, in the same sizes as the tracks above. Tiny Tide and Tiny Tide 3 have a world each, and Tiny Tide 2's six courses are listed like Escape's worlds, with `tracksTitle: Courses`; the pale band that shows where each course goes isn't in the game. A game that is already running with `npm run dev` has to be stopped first. After changing a world (with the same setup as the tracks above):
 
 ```sh
 node scripts/worlds.mjs tiny-tarmac-farm   # without a name, all of them
