@@ -56,13 +56,13 @@ tracks:
       outline: "1% 65%, 10% 29%, 15% 10%, 16% 7%, 19% 4%, 22% 3%, 24% 3%, 52% 7%, 86% 12%, 91% 13%, 93% 14%, 96% 17%, 97% 19%, 98% 36%, 99% 70%, 99% 85%, 98% 91%, 96% 95%, 95% 96%, 93% 97%, 85% 97%, 53% 91%, 16% 84%, 11% 83%, 7% 82%, 5% 81%, 3% 79%, 2% 76%, 1% 70%"
 screenshots:
     - image: /img/games/tiny-turbulence-2/screenshot-1.webp
-      alt: "The Tiny Turbulence 2 opening screen: the little red plane and its rivals fly over a river and a yellow field between giant smoking cones, beside a map of each of the six courses and a choice of Polite, Pushy or Rude rivals."
+      alt: "The Tiny Turbulence 2 opening screen: the little red plane and its rivals fly between giant smoking cones, over a yellow field and a river, beside a map of each of the six courses and a choice of Polite, Pushy or Rude rivals."
     - image: /img/games/tiny-turbulence-2/screenshot-2.webp
       alt: "The hangar: Two for One, a yellow biplane with number 22 on it, on a turntable, above pictures of all four planes and eight colours of paint."
     - image: /img/games/tiny-turbulence-2/screenshot-3.webp
       alt: "Hedge End: six planes take off together from a striped grass strip, between two crowds and the first pair of giant cones."
     - image: /img/games/tiny-turbulence-2/screenshot-4.webp
-      alt: "Much Flapping: third place in the airliner, through a flock of geese beside the lake, with two planes in front."
+      alt: "Much Flapping: fifth place in the airliner, in a queue of planes flying through a flock of geese beside the lake."
     - image: /img/games/tiny-turbulence-2/screenshot-5.webp
       alt: "Little Drifting: second place at sunset in the biplane, with a striped hot air balloon drifting over the course ahead."
     - image: /img/games/tiny-turbulence-2/screenshot-6.webp

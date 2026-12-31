@@ -50,14 +50,14 @@ tracks:
       outline: "2% 55%, 8% 33%, 10% 26%, 11% 23%, 13% 20%, 14% 19%, 18% 17%, 25% 17%, 53% 21%, 87% 26%, 90% 27%, 92% 28%, 94% 30%, 96% 33%, 97% 36%, 98% 56%, 98% 75%, 97% 80%, 96% 82%, 93% 85%, 91% 86%, 84% 86%, 67% 83%, 22% 75%, 11% 73%, 8% 72%, 6% 71%, 4% 69%, 3% 67%, 2% 62%"
     - name: "Long Way Home"
       image: /img/games/tiny-tarmac-loose-ends/track-long-way-home.webp
-      outline: "2% 67%, 4% 59%, 8% 44%, 15% 18%, 17% 11%, 18% 9%, 20% 7%, 31% 7%, 88% 15%, 92% 16%, 94% 17%, 95% 18%, 96% 20%, 97% 36%, 98% 65%, 98% 90%, 97% 93%, 95% 95%, 86% 95%, 9% 81%, 6% 80%, 4% 79%, 3% 78%, 2% 75%"
+      outline: "2% 67%, 4% 59%, 9% 40%, 15% 18%, 17% 11%, 18% 9%, 20% 7%, 31% 7%, 88% 15%, 92% 16%, 94% 17%, 95% 18%, 96% 20%, 97% 36%, 98% 65%, 98% 90%, 97% 93%, 95% 95%, 86% 95%, 9% 81%, 6% 80%, 4% 79%, 3% 78%, 2% 75%"
 screenshots:
     - image: /img/games/tiny-tarmac-loose-ends/screenshot-1.webp
       alt: "The Tiny Tarmac: Loose Ends opening screen: six tracks to choose from, polite, pushy or rude rivals, and a race along the beach going on behind."
     - image: /img/games/tiny-tarmac-loose-ends/screenshot-2.webp
       alt: "The garage: Crumpet, a small round red car with a white roof, a spare wheel on top and the number 37, on a red and white turntable, with its speed, grip and colours, and all four cars along the bottom."
     - image: /img/games/tiny-tarmac-loose-ends/screenshot-3.webp
-      alt: "Bucket and Spade at midday: six cars splashing through the sea towards a left-hand bend, past parasols and an ice cream van."
+      alt: "Bucket and Spade at midday: six cars splashing through a stream towards a left-hand bend, with foam along both sides and a red and white hut on the beach."
     - image: /img/games/tiny-tarmac-loose-ends/screenshot-4.webp
       alt: "Stick in the Mud in the rain: a blue car caked in mud, chasing muddy rivals round a right-hand bend, past a tractor and a pen of pigs."
     - image: /img/games/tiny-tarmac-loose-ends/screenshot-5.webp
