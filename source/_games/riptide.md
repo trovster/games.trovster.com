@@ -1,6 +1,6 @@
 ---
 title: Riptide
-tagline: "Ride four waterslides above a tropical lagoon."
+tagline: "Ride eight waterslides above a tropical lagoon."
 categories: [Relaxing, Arcade]
 summary: "A First-Person Waterslide Ride."
 url: https://riptide.games.trovster.com
@@ -14,33 +14,37 @@ colours:
     accent: "#ccff4d"
 screenshots:
     - image: /img/games/riptide/screenshot-1.webp
-      alt: "The Riptide opening screen: the turquoise tunnel of Tidal Twist above the lagoon, with its length, drop and top speed, Start ride, and the four slides to choose from."
+      alt: "The Riptide opening screen: the turquoise tunnel of Tidal Twist above the lagoon, with its length, drop and top speed, Start ride, and the eight slides to choose from."
     - image: /img/games/riptide/screenshot-2.webp
-      alt: "Tidal Twist: inside a tunnel at 40 km/h, with rings of light all the way to the daylight at the end."
+      alt: "Tidal Twist: leaning into a bend at 32 km/h, with spray flying off the water and the next glowing tunnel ahead."
     - image: /img/games/riptide/screenshot-3.webp
-      alt: "Flash Flood: racing along the red slide at 77 km/h towards the next tunnel, with the island on the left."
+      alt: "Flash Flood: the last drop of the red slide at 54 km/h, with the pool and its rows of palm trees below."
     - image: /img/games/riptide/screenshot-4.webp
-      alt: "Flash Flood: the last drop at 81 km/h, with the pool and its rows of palm trees below."
+      alt: "Free Fall: plunging down the yellow slide at 60 km/h, with the pool and its striped umbrellas straight below."
     - image: /img/games/riptide/screenshot-5.webp
-      alt: "Free Fall: tipping over the edge of the yellow slide at 18 km/h, with the pool far below and the island across the sea."
+      alt: "Lagoon Drift: floating round a gentle bend of the green slide at 11 km/h, under the palm trees."
     - image: /img/games/riptide/screenshot-6.webp
-      alt: "Free Fall: plunging towards the lagoon at 87 km/h, with the pool and its striped umbrellas straight down."
+      alt: "Black Hole: in the dark at 28 km/h, with pink, yellow and blue neon rings reflected in the water and daylight at the end."
     - image: /img/games/riptide/screenshot-7.webp
-      alt: "Lagoon Drift: floating round a gentle bend of the green slide at 17 km/h, under the palm trees."
+      alt: "Whirlpool: circling the blue and yellow bowl at 18 km/h, with the water pouring down the drain in the middle."
     - image: /img/games/riptide/screenshot-8.webp
-      alt: "Splashdown: under the water in the pool, with bubbles rising between two lines of floats."
+      alt: "Triple Dip: in the yellow lane at 44 km/h, between the pink and blue lanes, at the foot of the second drop."
     - image: /img/games/riptide/screenshot-9.webp
-      alt: "The result of a ride on Free Fall: 4.93 seconds, with a top speed of 116 km/h, and Ride again or Choose slide."
+      alt: "Trapdoor: the countdown reaches one and the floor of the capsule slides open above a glowing shaft, with the pool far below."
 enabled: true
 order: 78
 ---
-Sit down, let go and slide. Ride four waterslides through the palm trees, all the
+Sit down, let go and slide. Ride eight waterslides through the palm trees, all the
 way down to a splash in the pool.
 
 - **Tidal Twist:** tunnels full of light, with open bends between them.
-- **Flash Flood:** two steep drops and two tunnels, at up to 89 km/h.
-- **Free Fall:** straight over the edge. It drops 61 metres in five seconds, and reaches 116 km/h.
+- **Flash Flood:** two steep drops and two tunnels, at up to 58 km/h.
+- **Free Fall:** straight over the edge. It drops 40 metres in five seconds, and reaches 75 km/h.
 - **Lagoon Drift:** a slow float round the green bends, with time to look at the view.
+- **Black Hole:** into the dark, then out through neon rings, rails and spirals.
+- **Whirlpool:** blue and yellow bends into a giant bowl, then round and down the drain.
+- **Triple Dip:** three drops in a row, in the pink, yellow or blue lane.
+- **Trapdoor:** a glass capsule, a three-second countdown, and then the floor opens.
 - **Look around:** drag to turn your head, and let go to face forwards again.
 
 The settings turn down the detail or the camera movement, and hide the speed and
