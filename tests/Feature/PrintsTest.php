@@ -44,9 +44,9 @@ final class PrintsTest extends TestCase
         self::assertStringContainsString('<meta property="og:image" content="https://games.trovster.com/img/tiny-tarmac/prints/og-image.jpg" />', self::page('/tiny-tarmac/prints'));
         self::assertSame([1200, 630], array_slice(getimagesize(self::buildPath('img/tiny-tarmac/prints/og-image.jpg')) ?: [], 0, 2));
 
-        // It's a picture of Big Red's sheet, so it has to say the same.
-        preg_match('/<dt>Drawing<\/dt><dd>(.*?)<\/dd>/', self::page('/tiny-tarmac/prints'), $drawing);
-        self::assertStringContainsString('<dt>Drawing</dt><dd>' . str_replace(' of ', '/', $drawing[1]) . '</dd>', (string) file_get_contents('resources/images/prints-og.html'));
+        // It says how many drawings there are, in words, so change both of these together.
+        self::assertSame(11, substr_count(self::page('/tiny-tarmac/prints'), '<dt>Drawing</dt>'));
+        self::assertStringContainsString('<dt>Drawings</dt><dd>Eleven</dd>', (string) file_get_contents('resources/images/prints-og.html'));
     }
 
     /** With Big Red's sheet, which says the same along the bottom as the one on their own page. */
