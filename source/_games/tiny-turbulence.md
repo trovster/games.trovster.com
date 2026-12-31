@@ -35,7 +35,7 @@ screenshots:
     - image: /img/games/tiny-turbulence/screenshot-7.webp
       alt: "Storm: a tornado spins past in the rain, close to the plane and its four parcels, with Windy Bottom 60 metres away."
     - image: /img/games/tiny-turbulence/screenshot-8.webp
-      alt: "Christmas: Father Christmas and his reindeer cut across in front of the plane, over snowy fields on the way to Nether Climbing."
+      alt: "Christmas: Father Christmas and his nine reindeer cut across in front of the plane as it leaves Upper Draught Airport with five presents on board."
     - image: /img/games/tiny-turbulence/screenshot-9.webp
       alt: "The results for Morning: First class!, with all three stars, no parcels dropped, and Crosswind open to play next."
 enabled: true
