@@ -321,15 +321,25 @@ final class GamesTest extends TestCase
         self::assertSame(2, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
         self::assertSame(1, substr_count($html, 'data-cars="https://games.trovster.com/models/flat-out.glb"'));
         self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/parcels.glb"'));
-        self::assertFileExists(self::buildPath('models/parcels.glb'));
-        self::assertStringContainsString('data-character="truck" data-name="Big Red"', $html);
+        self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/boats.glb"'));
+        self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/plane.glb"'));
+        foreach (['truck', 'flat-out', 'parcels', 'boats', 'plane'] as $model) {
+            self::assertFileExists(self::buildPath("models/{$model}.glb"));
+        }
+        self::assertMatchesRegularExpression('/data-character="truck" data-name="Big Red"[^>]* data-spin/', $html);
         self::assertStringContainsString('data-models="https://games.trovster.com/models"', $html);
         self::assertFileExists(self::buildPath('img/characters/truck.webp'));
 
-        // The introduction links to each group, with a divider of its own before the Originals, the Arcade and Flat Out.
+        // Flat Out's introduction has a word about each of its races.
+        self::assertSame(1, preg_match('/<section id="flat-out".*?<div class="games__grid">/s', $html, $introduction));
+        foreach (['Kerb Appeal', 'Open Wheels', 'Silent Running', 'Heavy Traffic', 'Mud Scramble', 'Loose Ends'] as $race) {
+            self::assertMatchesRegularExpression('/<p>[^<]*' . str_replace(' ', '\s+', $race) . '/', $introduction[0]);
+        }
+
+        // The introduction links to each group, with a divider of its own before all but Odd Jobs.
         preg_match_all('/<a href="#([a-z-]+)" style="--section|class="(truck[a-z -]*)"|<section id="([a-z-]+)"/', $html, $matches);
         self::assertSame(
-            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'tiny-tide', 'tiny-turbulence', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit', 'two-wheels', 'tiny-tide', 'tiny-turbulence'],
+            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'tiny-tide', 'tiny-turbulence', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit', 'two-wheels', 'truck truck--boats', 'tiny-tide', 'truck truck--plane', 'tiny-turbulence'],
             array_map(fn (int $i): string => $matches[1][$i] . $matches[2][$i] . $matches[3][$i], array_keys($matches[0])),
         );
     }
@@ -364,7 +374,7 @@ final class GamesTest extends TestCase
         self::assertStringNotContainsString('href="https://games.trovster.com/tiny-turbulence"', self::page('/'));
 
         $html = self::page('/tiny-turbulence');
-        self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac" class="game__back"', $html);
+        self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac#tiny-turbulence" class="game__back"', $html);
         self::assertStringContainsString('href="https://tiny-turbulence.games.trovster.com"', $html);
         self::assertSame(9, substr_count($html, 'class="game__thumbnail project__screenshot-trigger"'));
         self::assertStringContainsString('<h2 id="game-world" class="section-title">The World</h2>', $html);

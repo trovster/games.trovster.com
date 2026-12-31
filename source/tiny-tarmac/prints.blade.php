@@ -19,9 +19,10 @@
     $dioramas = ['street', 'loading-bay', 'cottage'];
     $file = static fn (string $name): string => url("models/prints/{$name}");
 @endphp
-<x-layout :$page title="3D Prints | Tiny Tarmac" description="Big Red, a parcel, some trees, the town and the lamppost, as low-poly models to download and 3D print. Take each one apart first, and see how it goes together." image="img/tiny-tarmac/og-image.jpg" large-image style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
+<x-layout :$page title="3D Prints | Tiny Tarmac" description="Big Red, a parcel, some trees, the town and the lamppost, as low-poly models to download and 3D print. Take each one apart first, and see how it goes together." image="img/tiny-tarmac/prints/og-image.jpg" large-image style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
 <div class="prints" data-prints="{{ url('models/prints') }}">
     <section class="prints__introduction" aria-labelledby="prints-title">
+        <img src="{{ url('img/tiny-tarmac/prints/logo.webp') }}" alt="" width="1100" height="564" class="prints__logo" />
         <h1 id="prints-title" class="title">Tiny Tarmac: The Prints</h1>
         <p class="tagline">Some assembly required.</p>
         <div class="games__summary">

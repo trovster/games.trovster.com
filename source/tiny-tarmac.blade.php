@@ -11,11 +11,11 @@
     <div class="series-introduction" data-models="{{ url('models') }}">
         <div>
             <h2 id="tiny-tarmac-title" class="title">Tiny Tarmac</h2>
-            <p class="tagline">It all started with one lamppost.</p>
+            <p class="tagline">It all started with a big red truck &amp; a lamppost.</p>
             <div class="games__summary">
                 <p>
-                    There was one truck, one small town, and one game about not hitting things. Then the truck found
-                    other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
+                    There was one truck, called Big Red, one small town, and one game about not hitting things. Then
+                    Big Red found other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
                     Now there are {{ $tarmacGames->count() + $tinyTide->count() + $tinyTurbulence->count() }} games, in six sections, some of them at sea and one of them in the air.
                 </p>
                 <p>
@@ -25,8 +25,8 @@
             </div>
         </div>
 
-        {{-- js/characters.js swaps the picture for the truck itself, which you can turn, like the Sewniverse's characters. --}}
-        <div class="characters__stage big-red" data-character="truck" data-name="Big Red" data-front="-0.7">
+        {{-- js/characters.js swaps the picture for the truck itself, which you can turn, like the Sewniverse's characters. It spins when it comes into view, to show that it can. --}}
+        <div class="characters__stage big-red" data-character="truck" data-name="Big Red" data-front="-0.7" data-spin>
             <img src="{{ url('img/characters/truck.webp') }}" alt="Big Red, a big red truck with five parcels piled on the back." width="560" height="560" draggable="false" />
         </div>
     </div>
@@ -78,7 +78,7 @@
     </div>
 </section>
 
-{{-- js/truck.js draws what's on each of these: the truck, which drives to the other end of the road and back, the parcels on the belt, and the cars on the race track. --}}
+{{-- js/truck.js draws what's on each of these: the truck, which drives to the other end of the road and back, the parcels on the belt, the cars on the race track, the boats and the plane. --}}
 <button type="button" class="truck" data-model="{{ url('models/truck.glb') }}" aria-label="Send the truck to the other end of the road">
     <canvas></canvas>
 </button>
@@ -171,8 +171,10 @@
             behind a barrier and the only thing to deliver is an apology.
         </p>
         <p>
-            Kerb Appeal is first off the line: six sports cars, and a city that’s shut for the afternoon. Put two
-            wheels on the kerbs to fill your boost.
+            Put two wheels on the kerbs in Kerb Appeal, with the city shut for the afternoon, or leave the braking
+            as late as you dare in Open Wheels. Creep up on everybody in Silent Running, all electric and all at
+            night, or take Big Red racing in Heavy Traffic, and try to keep all the wheels on the road. Mud
+            Scramble sends six cars into a corner with room for two, and Loose Ends takes every bend sideways.
         </p>
         <p>
             Choose your rivals before you start. Polite ones wait for you, pushy ones use a gap, and rude ones make
@@ -225,6 +227,10 @@
     @endforeach
 </section>
 
+<button type="button" class="truck truck--boats" data-model="{{ url('models/boats.glb') }}" aria-label="Send the boats out to sea">
+    <canvas></canvas>
+</button>
+
 <section id="tiny-tide" class="games" aria-labelledby="tiny-tide-title">
     <h2 id="tiny-tide-title" class="title">Tiny Tide</h2>
     <p class="tagline">Mind the buoy.</p>
@@ -249,13 +255,17 @@
     @endforeach
 </section>
 
+<button type="button" class="truck truck--plane" data-model="{{ url('models/plane.glb') }}" aria-label="Send the plane round the airfield">
+    <canvas></canvas>
+</button>
+
 <section id="tiny-turbulence" class="games" aria-labelledby="tiny-turbulence-title">
     <h2 id="tiny-turbulence-title" class="title">Tiny Turbulence</h2>
     <p class="tagline">Mind the windsock.</p>
     <div class="games__summary">
         <p>
             Some parcels are in a hurry. The plane is as overloaded as the truck ever was, and this time there’s
-            nowhere to pull over.
+            nowhere to pull over. <strong>Watch out for the drone in the striped jersey…</strong>
         </p>
     </div>
 

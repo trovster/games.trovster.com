@@ -4,6 +4,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 const circle = Math.PI * 2
 const sway = 0.07 // how far a push swings what hangs on a thread
 const pace = 3.6 // and how fast
+const ease = 4.5 // how quickly it gets to where it's sent
 const characters = new Map()
 const moving = new Set()
 
@@ -37,7 +38,8 @@ const step = (character, seconds) => {
     character.yaw += character.speed * seconds
     character.speed *= Math.exp(-seconds * 3.2)
   } else {
-    character.yaw += (character.goal - character.yaw) * (1 - Math.exp(-seconds * 4.5))
+    character.ease = Math.min(ease, character.ease + seconds * 1.2)
+    character.yaw += (character.goal - character.yaw) * (1 - Math.exp(-seconds * character.ease))
   }
 
   const done = character.goal === null ? Math.abs(character.speed) < 0.02 : Math.abs(character.goal - character.yaw) < 0.002
@@ -78,8 +80,9 @@ const move = character => {
   moving.add(character)
 }
 
-const turnTo = (character, goal) => {
+const turnTo = (character, goal, from = ease) => {
   character.goal = goal
+  character.ease = from
 
   if (calm.matches) {
     character.yaw = goal
@@ -89,7 +92,8 @@ const turnTo = (character, goal) => {
   }
 }
 
-const faceFront = character => turnTo(character, Math.round((character.yaw - character.front) / circle) * circle + character.front)
+const front = character => Math.round((character.yaw - character.front) / circle) * circle + character.front
+const faceFront = character => turnTo(character, front(character))
 
 // What hangs on a thread swings, and everyone else turns to face you. It's the same swing however often it's pushed, so that it never leaves its picture.
 const tap = (character, way) => {
@@ -165,6 +169,19 @@ const listen = character => {
   })
 }
 
+// Once round, gently, whenever it comes into view, to show that it turns. It stops doing it once somebody has turned it themselves.
+const spin = character => {
+  const { element } = character
+  const seen = new IntersectionObserver(([{ intersectionRatio }]) => {
+    if (intersectionRatio >= 0.75 && !calm.matches) {
+      turnTo(character, front(character) + circle, 0)
+    }
+  }, { threshold: 0.75 })
+
+  seen.observe(element)
+  ;['pointerdown', 'keydown'].forEach(type => element.addEventListener(type, () => seen.disconnect(), { once: true }))
+}
+
 const resize = character => {
   const size = Math.round(character.element.clientWidth * Math.min(2, devicePixelRatio))
 
@@ -190,6 +207,10 @@ const show = async character => {
   element.dataset.ready = ''
   listen(character)
   sizes.observe(element)
+
+  if ('spin' in element.dataset) {
+    spin(character)
+  }
 }
 
 const sizes = new ResizeObserver(entries => entries.forEach(({ target }) => resize(characters.get(target))))
@@ -205,7 +226,7 @@ const views = new IntersectionObserver(entries => entries.forEach(({ target, isI
 
 list.querySelectorAll('[data-character]').forEach(element => {
   const front = Number(element.dataset.front ?? 0) // which way it faces to begin with
-  characters.set(element, { element, front, yaw: front, speed: 0, goal: null, swing: 0, push: 0, held: false, visible: false, loading: false })
+  characters.set(element, { element, front, yaw: front, speed: 0, goal: null, ease, swing: 0, push: 0, held: false, visible: false, loading: false })
   views.observe(element)
 })
 

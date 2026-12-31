@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- The share image for Tiny Tarmac's 3D prints, 1200 × 630: one of the page's sheets of paper, with Big Red in pieces. scripts/prints-og.mjs takes its picture. -->
+<html lang="en-GB">
+<meta charset="utf-8" />
+<style>
+    @font-face { font-family: Barlow; font-style: italic; font-weight: 900; src: url("../fonts/barlow-latin-900-italic.woff2"); }
+    @font-face { font-family: Barlow; font-weight: 600; src: url("../fonts/barlow-latin-600-normal.woff2"); }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+        display: grid;
+        place-items: center;
+        inline-size: 1200px;
+        block-size: 630px;
+        overflow: hidden;
+        background: #26272d;
+        color: #26272d;
+        font: 600 27px/1.2 Barlow;
+    }
+
+    main {
+        position: relative;
+        inline-size: 1152px;
+        block-size: 582px;
+        background: #fff6e4;
+        outline: 3px solid;
+        outline-offset: -17px;
+    }
+
+    .logo { position: absolute; inset: 58px auto auto 58px; inline-size: 570px; }
+    .tagline { position: absolute; inset: 378px auto auto 58px; color: #c3291f; font: italic 900 48px/1.1 Barlow; }
+    .drawing { position: absolute; inset: 32px 60px auto auto; block-size: 518px; stroke-width: 2px; }
+
+    dl { position: absolute; inset: auto auto 17px 17px; display: flex; border: solid; border-width: 3px 3px 0 0; }
+    dl div { padding: 9px 30px 11px; }
+    dl div + div { border-inline-start: 3px solid; }
+    dt { font-size: 18px; opacity: 0.7; }
+</style>
+<main>
+    <img class="logo" src="prints-logo.webp" alt="" />
+    <p class="tagline">Some assembly required.</p>
+    <img class="drawing" src="../../source/img/tiny-tarmac/prints/big-red-apart.svg" alt="" />
+    <dl>
+        <div><dt>Drawing</dt><dd>1/11</dd></div>
+        <div><dt>Kind</dt><dd>Model</dd></div>
+        <div><dt>Scale</dt><dd>1:50</dd></div>
+    </dl>
+</main>

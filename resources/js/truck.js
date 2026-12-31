@@ -2,6 +2,8 @@
 // Before the Arcade is Night Sort's conveyor belt, with its parcels (source/models/parcels.glb, by scripts/parcels.mjs): a click runs it.
 // It's on the race track before Flat Out too, without its boxes, behind a car from each of those games (source/models/flat-out.glb, by scripts/flat-out.mjs):
 // a click sends them all over the finish line, off the screen, and back on from the other side.
+// Before Tiny Tide are its red boat and tug, and before Tiny Turbulence is its plane, on one of its grass strips
+// (source/models/boats.glb and plane.glb, by scripts/boats-and-plane.mjs): a click sends the boats off and back in the same way, and the plane takes off, and comes back to land.
 // It is the truck from the game (source/models/truck.glb), drawn in 3D once it's nearly in view, and not at all without WebGL.
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -40,6 +42,7 @@ const build = async stage => {
   return {
     three,
     scene,
+    renderer,
     load: async url => (await new GLTFLoader().loadAsync(url)).scene,
     draw: () => renderer.render(scene, camera),
     fit: () => {
@@ -48,11 +51,49 @@ const build = async stage => {
       renderer.setSize(w, h, false)
       Object.assign(camera, { left: -half, right: half })
       camera.updateProjectionMatrix()
-      Object.assign(sun.shadow.camera, { left: -half - 16, right: half + 16, top: 20, bottom: -20, near: 1, far: 80 })
+      Object.assign(sun.shadow.camera, { left: -half - 16, right: half + 16, top: half * 0.7 + 16, bottom: -half * 0.7 - 16, near: 1 - half / 2, far: 80 + half / 2 }) // the sun is to one side, so the ends of the road are nearer to it and further from it
       sun.shadow.camera.updateProjectionMatrix()
       return half
     }
   }
+}
+
+/**
+ * Everything goes off the right of the screen, and once the last of it has gone, comes back on from the left to where it was. The last of it waits at `from`.
+ * Each has its place, `x`, how long after the click it moves, `late`, how long it takes to the quickest's 1, `slow`, and `go`, which puts it somewhere.
+ */
+const lap = (all, from, half, draw, done) => {
+  const off = half + 6.5, away = off - from, quickest = 500 + away * 9 // the edge of the screen, and room for the truck and its shadow
+  const gone = Math.max(...all.map(({ late, slow }) => late + quickest * slow)), home = gone + Math.max(...all.map(({ late, slow }) => late + 900 * slow))
+  const began = performance.now()
+
+  const frame = now => {
+    const time = now - began
+    for (const { x, late, slow, go } of all) {
+      const out = Math.max(0, Math.min(1, (time - late) / quickest / slow)), back = Math.max(0, Math.min(1, (time - gone - late) / 900 / slow))
+      go(time < gone ? x + away * out ** 2 : x - (x + off) * (1 - back) ** 3, time < gone ? out : 1 - back, time)
+    }
+    draw()
+    time < home ? requestAnimationFrame(frame) : done()
+  }
+
+  requestAnimationFrame(frame)
+}
+
+/** A click sets it off, unless it's already going, or less movement is wanted. */
+const onClick = (stage, run, done) => {
+  let moving = false
+  stage.addEventListener('click', () => {
+    if (moving || calm.matches) return
+    moving = true
+    stage.setAttribute('aria-busy', 'true')
+    run(() => {
+      moving = false
+      stage.removeAttribute('aria-busy')
+      done()
+    })
+  })
+  return () => moving
 }
 
 /** Night Sort's belt. The parcels wait on it, and go once round: what leaves on the right comes back on the left. */
@@ -130,6 +171,152 @@ const belt = async stage => {
   stage.classList.add('truck--ready')
 }
 
+/** Gives everything in a model a shadow. Some of its shapes have no underside, so both sides of them cast it. */
+const solid = model => model.traverse(object => {
+  if (object.isMesh) {
+    object.castShadow = object.receiveShadow = true
+    object.material.shadowSide = 2
+  }
+})
+
+/** Tiny Tide's red boat, and the tug from Tiny Tide 3 in front of it. */
+const regatta = async stage => {
+  const { three: { BufferAttribute, BufferGeometry, Group, Mesh, MeshBasicMaterial, Plane, Vector3 }, scene, renderer, load, draw, fit } = await build(stage)
+  const [red, tug] = (await load(stage.dataset.model)).children[0].children
+  const shores = [-1, 1].map(side => new Plane(new Vector3(0, 0, side), 2.9)) // where css/games.css draws them
+  renderer.clippingPlanes = [new Plane(new Vector3(0, 1, 0), 0)] // what's under the water doesn't show
+  renderer.localClippingEnabled = true
+
+  // The foam behind a boat, `wide` where it leaves the stern: a churned middle and two arms, which all fade.
+  const foam = (wide, stern) => {
+    const strips = [[0, 0.55, 0, 0.35, 0.5], [-0.85, 0.12, -1.9, 0.25, 0.8], [0.85, 0.12, 1.9, 0.25, 0.8]] // from the middle, and how wide, at each end, and how strong
+    const corners = strips.flatMap(([x, w, u, v]) => [[x - w, 0], [x + w, 0], [u + v, -1], [x - w, 0], [u + v, -1], [u - v, -1]])
+    const shape = new BufferGeometry()
+    shape.setAttribute('position', new BufferAttribute(new Float32Array(corners.flatMap(([x, z]) => [x * wide, 0, z])), 3))
+    shape.setAttribute('color', new BufferAttribute(new Float32Array(corners.flatMap(([, z], i) => [1, 1, 1, z ? 0 : strips[Math.floor(i / 6)][4]])), 4))
+    const mesh = new Mesh(shape, new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: 2, clippingPlanes: shores }))
+    mesh.position.set(0, 0.06, stern)
+    return mesh
+  }
+
+  // The one in front is quicker, so that they never meet.
+  const boats = [
+    { model: tug, size: 0.62, z: -0.4, late: 0, slow: 1.7, wake: foam(2.2, -5.2) },
+    { model: red, size: 0.8, z: 0.4, late: 240, slow: 1.95, wake: foam(1.7, -4.4) }
+  ].map(({ model, size, z, late, slow, wake }, i) => {
+    const boat = new Group()
+    boat.add(model, wake)
+    boat.scale.setScalar(size)
+    boat.rotation.y = Math.PI / 2
+    boat.position.z = z
+    solid(model)
+    scene.add(boat)
+    return {
+      late, slow,
+      // `speed` is from 0 to 1: the bow comes up with it, the boat rolls about, and the foam gets longer.
+      go: (x, speed = 0, time = 0) => {
+        const quick = Math.min(1, speed * 1.6)
+        boat.position.x = x
+        model.rotation.set(-0.09 * quick, 0, Math.sin(time / 170 + i * 2) * 0.05 * quick)
+        wake.visible = quick > 0.01
+        wake.scale.z = 0.01 + quick * 13
+        wake.material.opacity = quick
+      }
+    }
+  })
+
+  const resize = () => {
+    const half = fit(), last = -half + Math.min(edge, 3.9 + half * 0.08)
+    boats[0].x = last + 10
+    boats[1].x = last
+    if (!moving()) {
+      boats.forEach(({ go, x }) => go(x))
+      draw()
+    }
+  }
+
+  const moving = onClick(stage, done => lap(boats, boats[1].x, fit(), draw, done), () => resize())
+  new ResizeObserver(resize).observe(stage)
+  resize()
+  stage.classList.add('truck--ready')
+}
+
+/** Tiny Turbulence's plane. It waits in the middle of the strip, takes off over the right of the screen, and comes back in from the left to land where it was. */
+const flight = async stage => {
+  const { three: { BoxGeometry, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, PlaneGeometry }, scene, load, draw, fit } = await build(stage)
+  const plane = (await load(stage.dataset.model)).children[0], prop = plane.getObjectByName('prop'), disc = plane.getObjectByName('disc')
+  const tail = 0.147 // how far its nose points up with its tail on the grass, as in the game
+  const high = 4.2 // as high as it gets before it's off the screen
+  const smooth = (from, to, t) => { const s = Math.max(0, Math.min(1, (t - from) / (to - from))); return s * s * (3 - 2 * s) }
+  const small = 0.5 // the plane and its strip, so that all of the strip fits
+  const strip = new Group(), flat = new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), block = new BoxGeometry(1, 1, 1).translate(0, 0.5, 0)
+  const [light, dark, white] = ['#b4d673', '#a2c763', '#fffdf2'].map(color => new MeshBasicMaterial({ color })), chalk = new MeshLambertMaterial({ color: '#fffdf2' })
+  let half = 0
+
+  // The strip is the game's, from its World.ts, in metres: mown in bands, with five bars at both ends, a dashed line down the middle and white blocks along the edges. Here it's as long as the page is wide.
+  const mow = () => {
+    const wide = 16, end = half / small - Math.min(8, 1 + half * 0.19), bands = Math.round(end / 4), blocks = Math.round(end / 5)
+    const put = (shape, look, w, d, x, z, y = 0, h = 1) => { const mesh = new Mesh(shape, look); mesh.scale.set(w, h, d); mesh.position.set(x, y, z); strip.add(mesh); return mesh }
+    strip.clear()
+    for (let i = 0; i < bands; i++) put(flat, i % 2 ? light : dark, end * 2 / bands, wide, -end + (i + 0.5) * end * 2 / bands, 0)
+    for (const side of [-1, 1]) {
+      for (let i = -2; i <= 2; i++) put(flat, white, 5, 1.3, side * (end - 4), i * 2.7, 0.005)
+      for (let i = 0; i <= blocks; i++) put(block, chalk, 2, 0.5, -end + i * end * 2 / blocks, side * (wide / 2 + 0.5), 0, 0.36).castShadow = true
+    }
+    for (let i = 0, x = 0; x + 2.5 < end - 11; x = ++i * 14) for (const side of i ? [-1, 1] : [1]) put(flat, white, 5, 0.5, side * x, 0, 0.005)
+  }
+
+  strip.scale.setScalar(small)
+  scene.add(strip)
+  plane.scale.setScalar(small)
+  plane.rotation.order = 'YXZ'
+  plane.rotation.y = Math.PI / 2
+  solid(plane)
+  disc.castShadow = false
+  scene.add(plane)
+
+  const place = (x, y, pitch, power = 0, roll = 0) => {
+    plane.position.set(x, y, 0)
+    plane.rotation.x = -pitch
+    plane.rotation.z = roll
+    disc.visible = power > 0.02
+    disc.material.opacity = power * 0.26
+    draw()
+  }
+
+  const fly = done => {
+    const away = half + 7, out = 1300 + away * 36, wait = 500, began = performance.now()
+    let last = began
+
+    const frame = now => {
+      const time = now - began, gone = Math.min(1, time / out), back = Math.max(0, Math.min(1, (time - out - wait) / out)), power = back ? 1 - smooth(0.8, 1, back) : smooth(0, 0.12, gone)
+      prop.rotation.z += power * 34 * Math.min(0.05, (now - last) / 1000)
+      last = now
+      if (back) {
+        // Down, nose up just before the grass, and the tail last.
+        place(-away * (1 - back) ** 2, high * (1 - smooth(0, 0.6, back)), tail * smooth(0.36, 0.62, back) - 0.12 * smooth(0, 0.15, back) * (1 - smooth(0.25, 0.45, back)), power, Math.sin(back * 16) * 0.07 * (1 - smooth(0.4, 0.6, back)))
+      } else {
+        // The tail comes up first, and then the nose.
+        place(away * gone ** 2, high * smooth(0.42, 1, gone), tail * (1 - smooth(0.12, 0.34, gone)) + 0.3 * smooth(0.36, 0.52, gone) * (1 - 0.5 * smooth(0.75, 1, gone)), power, Math.sin(gone * 14) * 0.05 * smooth(0.45, 0.7, gone))
+      }
+      time < out * 2 + wait ? requestAnimationFrame(frame) : done()
+    }
+
+    requestAnimationFrame(frame)
+  }
+
+  const resize = () => {
+    half = fit()
+    mow()
+    if (!moving()) place(0, 0, tail)
+  }
+
+  const moving = onClick(stage, fly, () => resize())
+  new ResizeObserver(resize).observe(stage)
+  resize()
+  stage.classList.add('truck--ready')
+}
+
 const start = async stage => {
   const race = stage.matches('.truck--race')
   const { three: { Box3 }, scene, load, draw, fit } = await build(stage)
@@ -149,7 +336,7 @@ const start = async stage => {
     car,
     z: i % 2 ? 1.25 : -1.25,
     tyres: car.children.slice(1).map(w => ({ tyre: w.children[0], radius: w.position.y })),
-    late: [240, 330, 120, 170, 0, 60][i], // how long after the click each one moves, and how long it takes to get off the screen, to the quickest's 1: in each lane the ones in front are quicker, so that nobody drives through anybody
+    late: [240, 330, 120, 170, 0, 60][i], // in each lane the ones in front are quicker, so that nobody drives through anybody
     slow: [1.08, 1.18, 1.04, 1.06, 1, 1.02][i]
   })) : []
   cars.forEach(({ car, z }) => {
@@ -219,26 +406,6 @@ const start = async stage => {
     requestAnimationFrame(frame)
   }
 
-  // Everything on the race track goes off one side of the screen, and once the last of it has gone, comes back on from the other to where it was.
-  const lap = done => {
-    const off = x1 + edge + 6.5, away = off - x0, quickest = 500 + away * 9 // the edge of the screen, and room for the truck and its shadow
-    const all = [...cars, { car: truck, x: x0, late: 400, slow: 1.2, tyres: tyres.map(tyre => ({ tyre, radius: wheel })) }]
-    const gone = Math.max(...all.map(({ late, slow }) => late + quickest * slow)), began = performance.now()
-
-    const frame = now => {
-      const time = now - began
-      for (const { car, x, late, slow, tyres } of all) {
-        const out = Math.max(0, Math.min(1, (time - late) / quickest / slow)), back = Math.max(0, Math.min(1, (time - gone - late) / 900 / slow))
-        car.position.x = time < gone ? x + away * out ** 2 : x - (x + off) * (1 - back) ** 3
-        for (const { tyre, radius } of tyres) tyre.rotation.x = car.position.x / radius
-      }
-      draw()
-      time < gone + 400 + 900 * 1.2 ? requestAnimationFrame(frame) : done()
-    }
-
-    requestAnimationFrame(frame)
-  }
-
   const go = () => {
     if (moving) return
     moving = true
@@ -259,7 +426,8 @@ const start = async stage => {
     }
 
     if (race) {
-      lap(finish)
+      const all = [...cars, { car: truck, x: x0, late: 400, slow: 1.2, tyres: tyres.map(tyre => ({ tyre, radius: wheel })) }]
+      lap(all.map(({ car, tyres, ...rest }) => ({ ...rest, go: x => { car.position.x = x; for (const { tyre, radius } of tyres) tyre.rotation.x = x / radius } })), x0, x1 + edge, draw, finish)
       return
     }
 
@@ -276,7 +444,7 @@ const start = async stage => {
 document.querySelectorAll('.truck').forEach(stage => {
   new IntersectionObserver(([entry], observer) => {
     if (entry.isIntersecting) {
-      const set = stage.matches('.truck--belt') ? belt : start
+      const set = stage.matches('.truck--belt') ? belt : stage.matches('.truck--boats') ? regatta : stage.matches('.truck--plane') ? flight : start
       observer.disconnect()
       set(stage).catch(() => stage.remove()) // no WebGL, or nothing to put on it: no road either
     }

@@ -1764,6 +1764,8 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 .tiny-landing {
     --arcade-background: #2a2350;
     --flat-out-background: #12382c;
+    --tide-background: #0f4254;
+    --turbulence-background: #2b3a78;
     overflow: clip;
     @media (min-width: 87.5rem) { .games > :not(.games__lists) { margin-inline: 0; } }
     /* Home page: a list of games, with their icons first. */
@@ -1786,8 +1788,8 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         --game-background: var(--flat-out-background);
     }
 
-    #tiny-tide { --game-background: #0f4254; }
-    #tiny-turbulence { --game-background: #2b3a78; }
+    #tiny-tide { --game-background: var(--tide-background); }
+    #tiny-turbulence { --game-background: var(--turbulence-background); }
 
     #off-the-circuit .games__icons, #two-wheels .games__icons { margin-block-end: 2rem; } /* the other sections have some words in between */
 
@@ -1820,15 +1822,14 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
             grid-template-rows: auto 1fr auto;
             gap: 0.5rem;
             block-size: 100%;
-            padding: 1.25rem;
+            padding: 1.6rem 1.25rem 1.25rem;
             border-radius: 0.5rem;
-            border-block-start: 0.35rem solid var(--section-line);
-            background: var(--section-background);
+            background: linear-gradient(var(--section-line) 0.35rem, transparent 0) var(--section-background); /* a border would bend round the corners */
             color: var(--game-text);
             text-decoration: none;
             transition: background-color 0.2s var(--game-ease);
 
-            &:hover { background: color-mix(in srgb, var(--section-background), #fff 9%); }
+            &:hover { background-color: color-mix(in srgb, var(--section-background), #fff 9%); }
             &:focus-visible { outline: 2px solid var(--game-text); outline-offset: 0.2rem; }
         }
 
@@ -1930,6 +1931,29 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         }
     }
 
+    /* The same, before Tiny Tide, as the sea, with sand along both sides. */
+    .truck--boats {
+        --truck-above: var(--flat-out-background);
+        --truck-below: var(--tide-background);
+
+        &::before {
+            background: url("../images/water.svg") 50% 50% / auto 100% repeat-x;
+            box-shadow: 0 3px 0 #a98a57, 0 7px 16px rgb(0 0 0 / 0.34);
+        }
+    }
+
+    /* And before Tiny Turbulence, as the grass round one of its strips. js/truck.js draws the strip itself, as wide as this but for the edges. */
+    .truck--plane {
+        --truck-above: var(--tide-background);
+        --truck-below: var(--turbulence-background);
+
+        &::before {
+            inset-block: 13.5%;
+            background: #86aa4e;
+            box-shadow: 0 3px 0 #5b7a35, 0 7px 16px rgb(0 0 0 / 0.34);
+        }
+    }
+
     /* Tiny Tarmac cards use a darker border and align their logos to the left. */
     .game-card {
         --game-card-border: color-mix(in srgb, var(--game-background), #000 45%);
@@ -2023,6 +2047,13 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
     padding: 1.5rem 1.5rem 2rem;
 
     .games__summary { margin-block-end: 2rem; font-size: clamp(1.125rem, 2vw, 1.25rem); }
+}
+
+.prints__logo {
+    display: block;
+    inline-size: min(100%, 26rem);
+    block-size: auto;
+    margin-block-end: 2rem;
 }
 
 .prints__register {
