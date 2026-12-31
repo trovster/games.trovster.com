@@ -30,6 +30,7 @@ const GAMES = {
   'tiny-tarmac-moon': { land: [-150, -110, 150, 110], edge: 0x9a958e },
   'tiny-tarmac-movie': { land: [-15, -15, 265, 185] },
   'tiny-tarmac-pizza': { land: [-15, -15, 445, 240], level: 1 },
+  'tiny-tarmac-moving-house': { land: [-15, -15, 445, 240], level: 1 },
   'tiny-tarmac-snow': { land: [-15, -15, 265, 205], edge: 0xe4e8f2 },
   'tiny-tide': { land: [16, 6, 422, 322] },
   'tiny-tide-2': { worlds: ['regatta', 'pots', 'skerry', 'choppy', 'night', 'ice'].map((name, level) => ({ name, level, land: [0, 0, 470, 340] })) },

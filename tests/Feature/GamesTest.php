@@ -465,7 +465,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function originalsAndOddJobsShowTheirWorld(): void
     {
-        foreach (['1', '2', '3', 'airport', 'circus', 'construction', 'dinosaur-park', 'farm', 'garbage', 'harbour', 'moon', 'movie', 'pizza', 'snow'] as $game) {
+        foreach (['1', '2', '3', 'airport', 'circus', 'construction', 'dinosaur-park', 'farm', 'garbage', 'harbour', 'moon', 'movie', 'moving-house', 'pizza', 'snow'] as $game) {
             $html = self::page('/tiny-tarmac/' . $game);
             $image = '/img/games/tiny-tarmac' . ($game === '1' ? '' : '-' . $game) . '/world.webp';
 
