@@ -37,7 +37,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-full-lock/screenshot-1.webp
       alt: "The Full Lock opening screen: the logo, six ovals to choose from, polite, pushy or rude rivals, and a race on orange dirt behind."
     - image: /img/games/tiny-tarmac-full-lock/screenshot-2.webp
-      alt: "The garage: Shovel, an orange speedway bike with the number 7, and its rider on a red and white turntable. Flo, Gaffer and Nonna the scooter are along the bottom."
+      alt: "The garage: Shovel, an orange speedway bike with the number 7, on a red and white turntable. Flo, Gaffer and Nonna the scooter are along the bottom."
     - image: /img/games/tiny-tarmac-full-lock/screenshot-3.webp
       alt: "Cabbage Patch at sunset, on the last lap: four muddy bikes sliding round a bend beside rows of cabbages, on a track that now says Ploughed."
     - image: /img/games/tiny-tarmac-full-lock/screenshot-4.webp

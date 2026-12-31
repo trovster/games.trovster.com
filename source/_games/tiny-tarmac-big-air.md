@@ -37,7 +37,7 @@ screenshots:
     - image: /img/games/tiny-tarmac-big-air/screenshot-1.webp
       alt: "The Big Air opening screen: the logo, six tracks to choose from with their jumps marked in red, polite, pushy or rude rivals, and a dirt track behind."
     - image: /img/games/tiny-tarmac-big-air/screenshot-2.webp
-      alt: "The garage: Pogo, a blue motocross bike with the number 22, and its rider on a red and white turntable. Skylark, Biscuit and Walrus are along the bottom."
+      alt: "The garage: Pogo, a blue motocross bike with the number 22, on a red and white turntable. Skylark, Biscuit and Walrus are along the bottom."
     - image: /img/games/tiny-tarmac-big-air/screenshot-3.webp
       alt: "Molehill, a farm in the morning: all six bikes in the air at once over the first jump, beside a field of sheep, with Mind your head painted on the track."
     - image: /img/games/tiny-tarmac-big-air/screenshot-4.webp

@@ -39,15 +39,15 @@ screenshots:
     - image: /img/games/tiny-tarmac-knee-down/screenshot-2.webp
       alt: "The garage: Suki, a coral superbike with the number 46, on a red and white turntable, with its speed, grip and colours. Norman, Vera the scooter and Enzo are along the bottom."
     - image: /img/games/tiny-tarmac-knee-down/screenshot-3.webp
-      alt: "Seagull Point in the morning: six motorbikes leaning into the first bend past a blue and white kerb, with the coral one on the outside in fourth."
+      alt: "Seagull Point in the morning: six motorbikes on the way into the first bend past a blue and white kerb, with the coral one on the outside in fourth."
     - image: /img/games/tiny-tarmac-knee-down/screenshot-4.webp
-      alt: "The Plughole: a green motorbike in fifth, leaning over on the inside of a corner in golden hills, with the leaders on the kerb ahead."
+      alt: "The Plughole: a green motorbike in fourth, leaning into a corner in golden hills, with the leaders on the kerb ahead and the boost over half full."
     - image: /img/games/tiny-tarmac-knee-down/screenshot-5.webp
-      alt: "Dutch Courage, in the rain: six bikes trailing spray through a bend, past people under umbrellas and a field of tulips."
+      alt: "Dutch Courage, in the rain: a pale blue scooter leads, side by side with a pink bike and a purple one, past people under umbrellas."
     - image: /img/games/tiny-tarmac-knee-down/screenshot-6.webp
-      alt: "Olive Hills at sunset: a red motorbike in fourth takes the inside of a bend, over a green and white kerb, with Lean on me painted on the road ahead."
+      alt: "Olive Hills at sunset: a red motorbike in second, side by side with a white one, leaves a bend past a green and white kerb."
     - image: /img/games/tiny-tarmac-knee-down/screenshot-7.webp
-      alt: "Mind the Sheep: a coral motorbike in second, right behind a white one, between straw bales, with sheep in the field beside them and the nerve gauge full."
+      alt: "Mind the Sheep: a coral motorbike pulls out to pass a pink one, between stone walls and straw bales, with sheep in the field ahead and the boost nearly full."
     - image: /img/games/tiny-tarmac-knee-down/screenshot-8.webp
       alt: "After Hours, at night: six bikes lean through a bend side by side in the light of their headlamps, with the city behind the barriers."
     - image: /img/games/tiny-tarmac-knee-down/screenshot-9.webp
@@ -55,8 +55,8 @@ screenshots:
 enabled: true
 order: 71
 ---
-Lean into corners, tuck in on straights and don’t grab the brakes mid-bend. Put a knee on
-the road and your nerve fills up. Lie flat on the tank and it’s spent on going faster
+Lean into corners, boost down the straights and don’t grab the brakes mid-bend. Put a
+knee on the road and your boost fills up. Use it to lie flat on the tank and go faster
 than you should.
 
 - **Six circuits:** beside a beach in the morning, down a corkscrew in the hills, past windmills in the rain, over a viaduct at sunset, between stone walls on an island, and through the city at night. Finish in the top three to open the next one.
