@@ -148,6 +148,26 @@ document.addEventListener('touchend', event => {
   popover.querySelector(`[data-project-screenshot="${x < 0 ? 'next' : 'previous'}"]`)?.click()
 })
 
+// Films play while their popover is open. Before the toggle, as Safari only allows sound during the press itself.
+document.querySelectorAll('.game__lightbox > video').forEach(film => {
+  const popover = film.parentElement
+
+  popover.addEventListener('beforetoggle', event => {
+    if (event.newState === 'open') {
+      film.play().catch(() => {}) // it has its own play button
+    } else {
+      film.pause()
+    }
+  })
+
+  // Tabbing past the last of the film's controls would carry on behind it.
+  popover.addEventListener('focusout', event => {
+    if (event.relatedTarget && !popover.contains(event.relatedTarget)) {
+      popover.hidePopover()
+    }
+  })
+})
+
 // A tap outside a popover closes it before its click fires, so the click would land on whatever is underneath.
 let pressedWithPopover = null
 

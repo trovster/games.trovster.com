@@ -71,7 +71,7 @@ final class PrintsTest extends TestCase
     #[Test]
     public function theTinyTarmacPageLinksToThePrints(): void
     {
-        self::assertSame(1, preg_match('/<div class="tiny-prints">.*?<\/section>/s', self::page('/tiny-tarmac'), $prints));
+        self::assertSame(1, preg_match('/<div id="prints" class="tiny-prints">.*?<\/section>/s', self::page('/tiny-tarmac'), $prints));
         self::assertStringContainsString('<a href="https://games.trovster.com/tiny-tarmac/prints"', $prints[0]);
         self::assertSame(3, substr_count($prints[0], '<figcaption>'));
         $details = static fn (string $html): array => preg_match_all('/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/', $html, $found) > 0 ? array_combine($found[1], $found[2]) : [];

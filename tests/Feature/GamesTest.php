@@ -152,10 +152,29 @@ final class GamesTest extends TestCase
         }
     }
 
+    /** The introduction's numbers add up, and each series' box has the same number of games as its page. */
+    #[Test]
+    public function homeCountsTheGames(): void
+    {
+        $home = self::page('/');
+        $total = 0;
+
+        foreach (['paper-craft', 'tiny-tarmac', 'dog-and-duffer', 'sewniverse'] as $slug) {
+            $count = substr_count(self::page('/' . $slug), $slug === 'tiny-tarmac' ? 'class="game-card"' : '<article class="series-game">');
+            self::assertSame(1, preg_match('/id="' . $slug . '" class="series-feature.*?class="series-feature__count">(\d+) games</s', $home, $matches), $slug);
+            self::assertSame($count, (int) $matches[1], $slug);
+            $total += $count;
+        }
+
+        $others = substr_count($home, 'class="game-card"');
+        self::assertSame(1, preg_match('/There are now (\d+) of them\..*?with\s+(\d+) games between them.*?The other (\d+) are one-off/s', $home, $matches));
+        self::assertSame([$total + $others, $total, $others], array_map(intval(...), array_slice($matches, 1)));
+    }
+
     #[Test]
     public function seriesAndGamePagesHaveTheSameBackToTopControl(): void
     {
-        foreach (['/paper-craft', '/dog-and-duffer', '/sewniverse', '/tiny-tarmac', '/tiny-tarmac/1', '/tiny-tarmac/prints'] as $path) {
+        foreach (['/paper-craft', '/dog-and-duffer', '/sewniverse', '/tiny-tarmac', '/tiny-tarmac/1', '/tiny-tarmac/prints', '/tiny-tarmac/press-kit'] as $path) {
             $html = self::page($path);
             self::assertSame(1, substr_count($html, 'class="games__top" aria-label="Back to top"'), $path);
         }
@@ -318,7 +337,7 @@ final class GamesTest extends TestCase
         self::assertSame(['4', '10', '4', '12', '3', '2'], $counts[1]);
         self::assertStringContainsString('Now there are ' . array_sum($counts[1]) . ' games', $html);
 
-        self::assertSame(2, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
+        self::assertSame(3, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
         self::assertSame(1, substr_count($html, 'data-cars="https://games.trovster.com/models/flat-out.glb"'));
         self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/parcels.glb"'));
         self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/boats.glb"'));
@@ -339,7 +358,7 @@ final class GamesTest extends TestCase
         // The introduction links to each group, with a divider of its own before all but Odd Jobs.
         preg_match_all('/<a href="#([a-z-]+)" style="--section|class="(truck[a-z -]*)"|<section id="([a-z-]+)"/', $html, $matches);
         self::assertSame(
-            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'tiny-tide', 'tiny-turbulence', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit', 'two-wheels', 'truck truck--boats', 'tiny-tide', 'truck truck--plane', 'tiny-turbulence'],
+            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'tiny-tide', 'tiny-turbulence', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit', 'two-wheels', 'truck truck--boats', 'tiny-tide', 'truck truck--plane', 'tiny-turbulence', 'truck', 'press-kit'],
             array_map(fn (int $i): string => $matches[1][$i] . $matches[2][$i] . $matches[3][$i], array_keys($matches[0])),
         );
     }

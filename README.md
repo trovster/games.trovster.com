@@ -26,7 +26,7 @@ Run `npm run build` to compile the production assets and generate the static sit
 | `source/` | The pages, images and favicons that are published. `source/_games/` keeps its underscore: Jigsaw reads a collection from `source/_{name}` and never publishes an underscored folder. |
 | `resources/views/` | Blade layouts and component views. |
 | `resources/{css,js,fonts,icons,images}/` | Built by Vite, or read at build time. |
-| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, of the Tiny Tides' islands and courses, and of Tiny Turbulence's county, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `vehicles.mjs`, which takes the vehicles out of the games where you choose one, `parcels.mjs`, which takes the parcels out of Night Sort, `boats-and-plane.mjs`, which takes the boats out of the Tiny Tides and the plane out of Tiny Turbulence, `series-artwork.mjs`, which draws the picture at the top of each series page, `prints.py`, which makes Tiny Tarmac's 3D prints and their drawings, and `prints-og.mjs`, which draws their share image. |
+| `scripts/` | `characters.mjs`, which takes the Sewniverse's characters out of their games, `truck.mjs` and `tiny-tarmac-lettering.mjs`, which take Tiny Tarmac's truck and lettering out of its game, `flat-out.mjs`, which takes the cars and tracks out of the Flat Out games, and the stages, strips and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels, `pub-sign-pieces.py` and `pub-sign.mjs`, which draw the Dog & Duffer's sign, `worlds.mjs`, which takes a picture of the world in each of Tiny Tarmac’s originals and odd jobs, of the Tiny Tides' islands and courses, and of Tiny Turbulence's county, `paper-craft-logo.py` and `sewniverse-logo.py`, which draw those logos, `vehicles.mjs`, which takes the vehicles out of the games where you choose one, `parcels.mjs`, which takes the parcels out of Night Sort, `boats-and-plane.mjs`, which takes the boats out of the Tiny Tides and the plane out of Tiny Turbulence, `series-artwork.mjs`, which draws the picture at the top of each series page, `prints.py`, which makes Tiny Tarmac's 3D prints and their drawings, `prints-og.mjs`, which draws their share image, and `press-kit.mjs`, which draws Tiny Tarmac's press kit. |
 | `src/` | PHP: class-based components in `src/View/Components/` (`Icon.php` is `<x-icon>`, registered in `bootstrap.php`), helpers in `src/Support/`, and the share-image listener. |
 
 ## Content
@@ -66,7 +66,7 @@ The newspapers are always visible below the Paper Craft games. Each game's newsp
 
 ### Tiny Tarmac's dividers
 
-The truck is before the Originals, Night Sort's conveyor belt is before the Arcade, the race track is before Flat Out, the boats are before Tiny Tide, and the plane is before Tiny Turbulence. The truck comes from `source/models/truck.glb`, the parcels on the belt from `source/models/parcels.glb`, the boats from `source/models/boats.glb` (the red boat from Tiny Tide and the tug from Tiny Tide 3), and the plane from `source/models/plane.glb`. The sea and its sand are `resources/images/water.svg`, and the plane's strip is drawn to the game's measurements. `resources/js/truck.js` draws them once they are nearly in view, and animates them when clicked. The series logo, `source/img/tiny-tarmac/lettering.webp`, is the game's logo without its truck, lamppost and tagline. The prints' logo is the same with a yellow plate, and `resources/images/prints-logo.webp` is that without its white edge, for light backgrounds. All of them come from the games, so after changing the truck, the logo, the parcels, the boats or the plane (`playwright-core` is installed without saving, and the games' folders are beside this one):
+The truck is before the Originals, Night Sort's conveyor belt is before the Arcade, the race track is before Flat Out, the boats are before Tiny Tide, and the plane is before Tiny Turbulence. The truck comes from `source/models/truck.glb`, the parcels on the belt from `source/models/parcels.glb`, the boats from `source/models/boats.glb` (the red boat from Tiny Tide and the tug from Tiny Tide 3), and the plane from `source/models/plane.glb`. The sea and its sand are `resources/images/water.svg`, and the plane's strip is drawn to the game's measurements. `resources/js/truck.js` draws them once they are nearly in view, and animates them when clicked. The series logo, `source/img/tiny-tarmac/lettering.webp`, is the game's logo without its truck, lamppost and tagline. The prints' logo and the press kit's are the same with a yellow plate, and `resources/images/prints-logo.webp` is that without its white edge, for light backgrounds. All of them come from the games, so after changing the truck, the logo, the parcels, the boats or the plane (`playwright-core` is installed without saving, and the games' folders are beside this one):
 
 ```sh
 node scripts/truck.mjs
@@ -115,6 +115,19 @@ The page's share image is `resources/images/prints-og.html`, and says how many d
 ```sh
 node scripts/prints-og.mjs
 ```
+
+### Tiny Tarmac's press kit
+
+`/tiny-tarmac/press-kit/` has logos, artwork, wallpapers and films to download, and the bottom of the Tiny Tarmac page links to it. The words are in `source/tiny-tarmac/press-kit.blade.php`, the downloads in `source/press-kit/tiny-tarmac/`, and the page's smaller copies of them in `source/img/tiny-tarmac/press-kit/`. `src/Listeners/GeneratePressKit.php` puts everything but the films in one zip at build time.
+
+`scripts/press-kit.mjs` draws all of the pictures, in scenes made by the games' own code, and the page's share image. The logos are the games' own, and the SVGs have their lettering turned into shapes. After changing a logo, the truck or a scene (`playwright-core` is installed without saving, `uv` and ImageMagick are needed too, and the games' folders are beside this one):
+
+```bash
+node scripts/press-kit.mjs night-shift logos   # without a name, all of them
+node scripts/press-kit.mjs night-shift --draft=/tmp/look   # to look first, small, without saving it
+```
+
+The films aren't made here. They were exported from `brag-output/`, which isn't in the repository.
 
 ### The Dog & Duffer's sign
 

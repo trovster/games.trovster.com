@@ -52,7 +52,7 @@
 
     {{-- The first sheet of tiny-tarmac/prints.blade.php, without its parts, and a test checks that they say the same. The town in kits.json is all of the dioramas together, and not a kit. --}}
     @php($kits = json_decode((string) file_get_contents('source/models/prints/kits.json'), true)['kits'])
-    <div class="tiny-prints">
+    <div id="prints" class="tiny-prints">
         <div class="print__paper">
             <div class="print__views">
                 {!! file_get_contents('resources/images/prints/big-red.html') !!}
@@ -283,6 +283,26 @@
         </div>
     </article>
     @endforeach
+</section>
+
+{{-- js/truck.js draws what's on each of these: the truck, which drives to the other end of the road and back, the parcels on the belt, the cars on the race track, the boats and the plane. --}}
+<button type="button" class="truck" data-model="{{ url('models/truck.glb') }}" aria-label="Send the truck to the other end of the road">
+    <canvas></canvas>
+</button>
+
+<section id="press-kit" class="games" aria-labelledby="press-kit-title">
+    <div class="tiny-press">
+        <div class="tiny-prints__introduction">
+            <h2 id="press-kit-title" class="title">The Press Kit</h2>
+            <p class="tagline">For the front page, or your phone.</p>
+            <p>
+                The logos, the artwork, the films, and Big Red ready to cut out, for anybody writing about the games.
+                There are wallpapers too, for anybody who isn’t.
+            </p>
+            <a href="{{ url('tiny-tarmac/press-kit') }}" class="print__button game__button">See the press kit <x-icon name="arrow-right-02" /></a>
+        </div>
+        @include('partials.wallpaper', ['slug' => 'big-red', 'alt' => 'Two of the wallpapers: Big Red on a road across a bright yellow background, on a computer and on a phone.'])
+    </div>
 
     @include('partials.series-navigation')
 </section>
