@@ -86,9 +86,9 @@ node scripts/flat-out.mjs cars
 node scripts/flat-out.mjs tracks loose-ends   # without a name, all of them
 ```
 
-### Tiny Tarmac's worlds, the Tiny Tides' and Tiny Turbulence's
+### Tiny Tarmac's worlds, the Tiny Tides' and the Tiny Turbulences'
 
-The picture under The World on the pages of the originals and the odd jobs, listed under `world` in their Markdown files, is of the game's first mission, built by the game's own code. The script writes its `outline` there too. It's 2400 pixels wide, with 800 and 1200 pixel copies. Escape has three, so they are listed under `tracks`, with `tracksTitle: Worlds`, in the same sizes as the tracks above. Tiny Tide and Tiny Tide 3 have a world each, and Tiny Tide 2's six courses are listed like Escape's worlds, with `tracksTitle: Courses`; the pale band that shows where each course goes isn't in the game. Tiny Turbulence has one too, without the plane, the clouds, the birds or the arrow to the next strip. A game that is already running with `npm run dev` has to be stopped first. After changing a world (with the same setup as the tracks above):
+The picture under The World on the pages of the originals and the odd jobs, listed under `world` in their Markdown files, is of the game's first mission, built by the game's own code. The script writes its `outline` there too. It's 2400 pixels wide, with 800 and 1200 pixel copies. Escape has three, so they are listed under `tracks`, with `tracksTitle: Worlds`, in the same sizes as the tracks above. Tiny Tide and Tiny Tide 3 have a world each, and the six courses of Tiny Tide 2 and Tiny Turbulence 2 are listed like Escape's worlds, with `tracksTitle: Courses`; the pale band that shows where each course goes isn't in the game. Tiny Turbulence has one too, without the plane, the clouds, the birds or the arrow to the next strip. A game that is already running with `npm run dev` has to be stopped first. After changing a world (with the same setup as the tracks above):
 
 ```sh
 node scripts/worlds.mjs tiny-tarmac-farm   # without a name, all of them

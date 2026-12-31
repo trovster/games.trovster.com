@@ -131,7 +131,7 @@
             $page->sewniverse === true => ['sewniverse', 'The Sewniverse'],
             str_starts_with($page->getFilename(), 'tiny-tarmac') => ['tiny-tarmac', 'Tiny Tarmac'],
             $page->tinyTide === true => ['tiny-tarmac#tiny-tide', 'Tiny Tide'],
-            $page->tinyTurbulence === true => ['tiny-tarmac#tiny-turbulence', 'Tiny Tarmac'],
+            $page->tinyTurbulence === true => ['tiny-tarmac#tiny-turbulence', 'Tiny Turbulence'],
             default => null,
         })
         <nav class="game__navigation" aria-label="Game navigation">
