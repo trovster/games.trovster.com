@@ -1,5 +1,6 @@
 @php($tarmacGames = $games->filter(fn ($game) => str_starts_with($game->getFilename(), 'tiny-tarmac')))
 @php($tinyTide = $games->filter(fn ($game) => $game->tinyTide === true))
+@php($tinyTurbulence = $games->filter(fn ($game) => $game->tinyTurbulence === true))
 <x-layout :$page title="Tiny Tarmac | Games by Trevor Morris" description="One wobbly red truck, a town full of lampposts, and small roads. Deliveries, odd jobs, puzzles and racing, all in one little world. Free to play in the browser." image="img/tiny-tarmac/og-image.jpg" large-image style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
 <div class="tiny-landing">
 
@@ -15,7 +16,7 @@
                 <p>
                     There was one truck, one small town, and one game about not hitting things. Then the truck found
                     other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
-                    Now there are {{ $tarmacGames->count() + $tinyTide->count() }} games, in six sections, some of them at sea, with a plane on the way.
+                    Now there are {{ $tarmacGames->count() + $tinyTide->count() + $tinyTurbulence->count() }} games, in six sections, some of them at sea and one of them in the air.
                 </p>
                 <p>
                     They all share the same small roads, so start anywhere.
@@ -37,13 +38,13 @@
             ['arcade', 'The Arcade', 'Puzzles from the rest of the job. Pack the truck, sort the parcels, and build the bridge.', $arcade, '#2a2350', '#8f7fe8'],
             ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and over other people’s cars.', $flatOut->concat($offCircuit)->concat($twoWheels), '#12382c', '#3fae7a'],
             ['tiny-tide', 'Tiny Tide', 'The deliveries go to sea: a little red boat, a cluster of islands, and no brakes at all.', $tinyTide, '#0f4254', '#3bb3c4'],
-            ['tiny-turbulence', 'Tiny Turbulence', 'And then they take off: a little red plane, five parcels too many, and wind with ideas of its own.', collect(), '#2b3a78', '#8fa3ee'],
+            ['tiny-turbulence', 'Tiny Turbulence', 'And then they take off: a little red plane, five parcels too many, and wind with ideas of its own.', $tinyTurbulence, '#2b3a78', '#8fa3ee'],
         ] as [$anchor, $name, $about, $items, $colour, $line])
         <li>
             <a href="#{{ $anchor }}" style="--section-background: {{ $colour }}; --section-line: {{ $line }}">
                 <strong>{{ $name }}</strong>
                 <span>{{ $about }}</span>
-                <small>{{ $items->isEmpty() ? 'Coming soon' : $items->count() . ' ' . \Illuminate\Support\Str::plural('game', $items) }}</small>
+                <small>{{ $items->count() }} {{ \Illuminate\Support\Str::plural('game', $items) }}</small>
             </a>
         </li>
         @endforeach
@@ -248,35 +249,29 @@
     @endforeach
 </section>
 
-{{-- These aren't out yet, so their cards have nowhere to link to. Once a game is, give it a page in _games/ like the rest. --}}
-@foreach ([
-    ['tiny-turbulence', 'Tiny Turbulence', 'Mind the windsock.', 'Some parcels are in a hurry. The plane is as overloaded as the truck ever was, and this time there’s nowhere to pull over.', '#2b3a78', [
-        ['tiny-turbulence', 'Tiny Turbulence', 'An Overloaded Flying Game.', 'Collect five parcels from little grass airstrips, and watch the windsock before you land. There are birds, drones and the odd tornado up there too.'],
-    ]],
-] as [$slug, $name, $tagline, $about, $colour, $soon])
-<section id="{{ $slug }}" class="games" aria-labelledby="{{ $slug }}-title">
-    <h2 id="{{ $slug }}-title" class="title">{{ $name }}</h2>
-    <p class="tagline">{{ $tagline }}</p>
+<section id="tiny-turbulence" class="games" aria-labelledby="tiny-turbulence-title">
+    <h2 id="tiny-turbulence-title" class="title">Tiny Turbulence</h2>
+    <p class="tagline">Mind the windsock.</p>
     <div class="games__summary">
-        <p>{{ $about }}</p>
+        <p>
+            Some parcels are in a hurry. The plane is as overloaded as the truck ever was, and this time there’s
+            nowhere to pull over.
+        </p>
     </div>
 
-    @foreach ($soon as [$game, $title, $summary, $introduction])
+    @foreach ($tinyTurbulence as $game)
     <article class="series-game">
-        @include('partials.tarmac-race-card', ['race' => ['title' => $title, 'colour' => $colour, 'logo' => "img/games/{$game}/logo.webp", 'horizon' => "img/games/{$slug}/horizon.svg"]])
+        @include('partials.tarmac-game-card')
         <div class="series-game__introduction">
-            <h3>{{ $title }}</h3>
-            <p class="series-game__summary">{{ $summary }}</p>
-            <p>{{ $introduction }}</p>
+            <h3>{{ $game->name() }}</h3>
+            <p class="series-game__summary">{{ $game->subtitle() }}</p>
+            {!! $game->shortIntroduction() !!}
         </div>
     </article>
     @endforeach
 
-    @if ($loop->last)
     @include('partials.series-navigation')
-    @endif
 </section>
-@endforeach
 </div>
 
 @push('scripts')

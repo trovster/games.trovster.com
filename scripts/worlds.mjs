@@ -1,4 +1,4 @@
-// Takes a picture of the world in each of Tiny Tarmac's originals and odd jobs, and in the Tiny Tides:
+// Takes a picture of the world in each of Tiny Tarmac's originals and odd jobs, and in the Tiny Tides and Tiny Turbulence:
 //   node scripts/worlds.mjs [game…]    as source/img/games/<game>/world.webp, with smaller copies for its srcset, and its outline in the game's Markdown file
 // A game with several worlds has them under Worlds (or Courses) instead, laid out like the Flat Out games' tracks: world-<name>.webp.
 // Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
@@ -33,11 +33,12 @@ const GAMES = {
   'tiny-tide': { land: [16, 6, 422, 322] },
   'tiny-tide-2': { worlds: ['regatta', 'pots', 'skerry', 'choppy', 'night', 'ice'].map((name, level) => ({ name, level, land: [0, 0, 470, 340] })) },
   'tiny-tide-3': { land: [-4, -18, 512, 342] },
+  'tiny-turbulence': { land: [0, 0, 640, 480], shapes: '/src/view/Shapes.ts' },
 }
 
 // Runs in the page, with the game open. Builds the world again with the game's own code, cuts a piece of the land out, and takes a picture from above.
 const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0, low, bright = 1, sizes }) => {
-  const [WIDTH, HEIGHT] = sizes.at(-1), THREE = await import((await (await fetch(sea ? '/src/sea/Light.ts' : '/src/game/Mood.ts')).text()).match(/"(\/node_modules\/\.vite\/deps\/three\.js[^"]*)"/)[1])
+  const [WIDTH, HEIGHT] = sizes.at(-1), THREE = await import((await (await fetch(shapes)).text()).match(/"(\/node_modules\/\.vite\/deps\/three\.js[^"]*)"/)[1])
   const { Batch, Grid } = await import(shapes), { game } = window
   const INSET = 7
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, hx = (x1 - x0) / 2, hz = (z1 - z0) / 2, SCALE = Math.max(1, hx / 140), DEEP = 15 * SCALE, R = 24 * SCALE
@@ -54,6 +55,7 @@ const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0,
     const first = ground; ground = false
     return (first && this.outside ? [this, this.outside] : [this]).flatMap(grid => meshes.apply(grid, options))
   }
+  if (!sea && game.world) Object.defineProperty(game, 'scenery', { get: () => game.world }) // what Tiny Turbulence calls it
   const before = game.scenery
   if (sea) { game.world.dispose(); game.world = undefined; if (game.ui.choice) game.ui.choice.course = level } // Tiny Tide 2 keeps the course it has, and picks the next from its menu
   game.start(level)
@@ -79,6 +81,7 @@ const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0,
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap
   scene.background = null; scene.fog = null
   if (game.pointers) game.pointers.root.visible = false
+  if (game.red) for (const o of [game.red.root, game.way, game.puffs.mesh, ...game.flocks.map(f => f.mesh), game.world.clouds.mesh, game.world.breeze.mesh]) o.visible = false // whatever is in the air over Tiny Turbulence, so that every strip can be seen
   scene.updateMatrixWorld(true)
   // Rain and snow would only be specks from up here.
   for (const o of [...scene.children, ...game.scenery.root.children]) if (o !== game.scenery.root && new THREE.Box3().setFromObject(o).max.y > 60) o.visible = false
@@ -101,7 +104,7 @@ const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0,
   renderer.clippingPlanes = corners.map(([x, z], i) => { const [u, w] = corners[(i + 1) % corners.length], l = Math.hypot(u - x, w - z); return new THREE.Plane(new THREE.Vector3((z - w) / l, 0, (u - x) / l), -((z - w) * x + (u - x) * z) / l + 0.02) })
   // The sea has its own shader, which those cuts miss, so it gets the land's shape instead.
   game.scenery.root.traverse(o => { if (o.isMesh && (o.material.isShaderMaterial || o.material.isShadowMaterial) && new THREE.Box3().setFromObject(o).max.x > x1) o.geometry = new THREE.ShapeGeometry(new THREE.Shape(corners.map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2).translate(0, o.getWorldPosition(spot).y, 0).applyMatrix4(o.matrixWorld.clone().invert()) })
-  const back = sea ? new THREE.Color(mood.deep).lerp(new THREE.Color(mood.shallow), 0.35).multiplyScalar(1.6) : new THREE.Color(mood.back), floor = []
+  const back = sea ? new THREE.Color(mood.deep).lerp(new THREE.Color(mood.shallow), 0.35).multiplyScalar(1.6) : new THREE.Color(mood.back ?? mood.far), floor = []
   if (sea) game.scenery.root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o.geometry.attributes.color?.itemSize === 3) floor.push(o) }) // the quays are with the buildings
   else floor.push(...game.scenery.root.children.filter(o => o.isMesh && !o.isInstancedMesh && o.visible))
   const ray = new THREE.Raycaster(), down = new THREE.Vector3(0, -1, 0), rim = []
@@ -175,7 +178,7 @@ const take = async game => {
     await page.waitForFunction(() => window.game, null, { timeout: 60000 })
     await page.evaluate(() => document.fonts.ready.then(() => {}))
     const sizes = (world.name ? [400, 800, 1200, 1600] : [800, 1200, 2400]).map(width => [width, width * 0.6]), name = world.name ? `world-${world.name}` : 'world', path = join(root, `source/img/games/${game}/${name}`)
-    const sea = game.startsWith('tiny-tide'), { images, outline } = await page.evaluate(takeWorld, { ...world, sizes, sea, shapes: sea ? '/src/sea/Shapes.ts' : game === 'tiny-tarmac' ? '/src/town/Shapes.ts' : '/src/world/Shapes.ts' })
+    const sea = game.startsWith('tiny-tide'), { images, outline } = await page.evaluate(takeWorld, { shapes: sea ? '/src/sea/Shapes.ts' : game === 'tiny-tarmac' ? '/src/town/Shapes.ts' : '/src/world/Shapes.ts', ...world, sizes, sea })
     const files = images.map(image => Buffer.from(image, 'base64'))
     files.forEach((file, i) => writeFileSync(`${path}${i < files.length - 1 ? `-${sizes[i][0]}` : ''}.webp`, file)) // the largest has no number
     writeFileSync(about, readFileSync(about, 'utf8').replace(new RegExp(`( *)(image: .*/${name}\\.webp\\n)( +outline: .*\\n)?`), `$1$2$1outline: "${outline}"\n`))
