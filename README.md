@@ -37,6 +37,12 @@ Each series has its own landing page at `/paper-craft/`, `/tiny-tarmac/`, `/dog-
 
 The artwork is 2400 × 1200, with 600 and 1200 pixel wide copies beside it for the srcset on the home page cards and the game page hero (`artwork-600.webp`, `artwork-1200.webp`): `magick artwork.webp -resize 600x -quality 80 artwork-600.webp`.
 
+The Tiny racing games have the dots from their title screens down the left of their artwork, in the same colour. `scripts/dots.mjs` adds them to the `brand/artwork.webp` in each game's folder, and makes all three sizes, so run it instead of copying a new one over (`playwright-core` is installed without saving, and the games' folders are beside this one):
+
+```sh
+node scripts/dots.mjs tiny-tarmac-kerb-appeal   # without a name, all of them
+```
+
 The home page's share image, `og-image.webp`, is drawn at build time by `src/Listeners/GenerateOgImage.php`. It shows no particular game, so new ones don't date it. Its tiles, `resources/images/tiles.svg`, are also the pattern at the top and bottom of the home page, where they repeat every eight across and two down. After editing them, export `og-tiles.svg`, which tilts and crops them, over `og-tiles.webp` at 700 × 630 on a transparent background, from a browser: ImageMagick tilts them the wrong way.
 
 `docs/series-logos.md` says where each series logo comes from, and how to draw it again.

@@ -37,7 +37,7 @@ tracks:
       outline: "1% 65%, 10% 29%, 15% 10%, 16% 7%, 19% 4%, 22% 3%, 24% 3%, 52% 7%, 86% 12%, 91% 13%, 93% 14%, 96% 17%, 97% 19%, 98% 36%, 99% 70%, 99% 85%, 98% 91%, 96% 95%, 95% 96%, 93% 97%, 85% 97%, 53% 91%, 16% 84%, 11% 83%, 7% 82%, 5% 81%, 3% 79%, 2% 76%, 1% 70%"
 screenshots:
     - image: /img/games/tiny-turbulence-2/screenshot-1.webp
-      alt: "The Tiny Turbulence 2 opening screen: a red plane and a biplane fly over a yellow field past a giant smoking cone, beside a map of each of the six courses and a choice of Polite, Pushy or Rude rivals."
+      alt: "The Tiny Turbulence 2 opening screen: the little red plane and its rivals fly over a river and a yellow field between giant smoking cones, beside a map of each of the six courses and a choice of Polite, Pushy or Rude rivals."
     - image: /img/games/tiny-turbulence-2/screenshot-2.webp
       alt: "The hangar: Two for One, a yellow biplane with number 22 on it, on a turntable, above pictures of all four planes and eight colours of paint."
     - image: /img/games/tiny-turbulence-2/screenshot-3.webp
@@ -62,8 +62,9 @@ beside five regulars, bank round giant windsocks that trail coloured smoke, and
 be first back to the flag. Nobody has to land.
 
 - **Stay on course:** red cones and red smoke on your left, blue on your right, with balloons along both edges. Go too wide and the wind slows you down and blows you back in.
-- **Fly close:** the nearer you pass to a cone, the faster your boost fills. Tuck in behind another plane and it fills too.
-- **Keys:** the arrow keys or WASD to fly, B to boost, Space to slow down, and R to go back to the middle.
+- **Fly close:** the nearer you pass to a cone, the faster your boost fills.
+- **Mind the turbulence:** the air right behind another plane is rough and slow, so pull out to one side to pass.
+- **Keys:** the arrow keys or WASD to fly, B to boost, Space to slow down, and R to go back to the middle. H, or a tap on the ground, sounds the horn and scatters the sheep below.
 - **Planes:** Airmail, the red one from the first game; Two for One, a biplane that turns on a sixpence; Noise Complaint, a fighter jet; and Seat 34B, an airliner that moves over for nobody.
 - **Paint:** eight colours, and any number from 00 to 99.
 - **Courses:** Hedge End, Much Flapping among the geese, Little Drifting at sunset, Windy Bottom with its tornado, Great Stalling in the dark, and Nether Climbing in the snow. Finish in the top three to open the next.
