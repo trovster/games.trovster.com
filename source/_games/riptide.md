@@ -22,7 +22,7 @@ screenshots:
     - image: /img/games/riptide/screenshot-4.webp
       alt: "Flash Flood: the last drop at 81 km/h, with the pool and its rows of palm trees below."
     - image: /img/games/riptide/screenshot-5.webp
-      alt: "Choosing Free Fall: the top of the yellow slide, which goes straight over the edge. It is 83 metres long, with a 61 metre drop."
+      alt: "Free Fall: tipping over the edge of the yellow slide at 18 km/h, with the pool far below and the island across the sea."
     - image: /img/games/riptide/screenshot-6.webp
       alt: "Free Fall: plunging towards the lagoon at 87 km/h, with the pool and its striped umbrellas straight down."
     - image: /img/games/riptide/screenshot-7.webp
