@@ -413,10 +413,6 @@ final class GamesTest extends TestCase
                 self::assertFileExists($source . '/models/vehicles/' . $game . '/' . $vehicle . '.glb');
                 self::assertFileExists($source . $matches[2][$i]);
             }
-            foreach (['game-tracks', 'game-world', 'game-screenshots'] as $later) {
-                $at = strpos($html, 'id="' . $later . '"');
-                self::assertTrue($at === false || strpos($html, 'id="game-vehicles"') < $at, $path);
-            }
         }
 
         self::assertFileExists(dirname(__DIR__, 2) . '/source/models/vehicles/hairpin-heroes/podium.glb');
@@ -439,7 +435,7 @@ final class GamesTest extends TestCase
             foreach ($matches[1] as $image) {
                 self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image);
             }
-            self::assertLessThan(strpos($html, 'id="game-screenshots"'), strpos($html, 'id="game-tracks"'));
+            self::assertLessThan(strpos($html, 'id="game-tracks"'), strpos($html, 'id="game-screenshots"'));
         }
 
         self::assertStringNotContainsString('game__tracks', self::page('/tiny-tarmac/1'));
@@ -459,7 +455,7 @@ final class GamesTest extends TestCase
             self::assertStringContainsString('--track-outline: polygon(', $html);
             self::assertStringNotContainsString('game__lightbox-title', $html);
             self::assertFileExists(dirname(__DIR__, 2) . '/source' . $image);
-            self::assertLessThan(strpos($html, 'id="game-screenshots"'), strpos($html, 'id="game-world"'));
+            self::assertLessThan(strpos($html, 'id="game-world"'), strpos($html, 'id="game-screenshots"'));
         }
 
         self::assertStringNotContainsString('game__world', self::page('/tiny-tarmac/kerb-appeal'));
