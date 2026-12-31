@@ -1,7 +1,7 @@
 ---
 title: Nearly Home
 tagline: "Not far to go… but beware!"
-categories: [Arcade]
+categories: [Arcade, Scary]
 summary: "A Spooky Silhouette Walking Game."
 url: https://nearly-home.games.trovster.com
 repository: https://github.com/trovster/nearly-home
