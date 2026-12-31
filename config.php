@@ -55,6 +55,7 @@ return [
                 $game->tinyTarmacArcade === true => '#arcade',
                 $game->tinyTarmacFlatOut === true => '#flat-out',
                 $game->tinyTarmacOffCircuit === true => '#off-the-circuit',
+                $game->tinyTarmacTwoWheels === true => '#two-wheels',
                 $game->name() !== $game->title && $game->tinyTarmacOriginal !== true => '#odd-jobs',
                 default => '',
             },

@@ -92,7 +92,7 @@ final class GamesTest extends TestCase
         $home = self::page('/');
         $series = [
             'paper-craft' => ['Paper Craft', ['whoosh', 'crumple-zone', 'flick', 'drift', 'lantern', 'paper-zoo']],
-            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'escape', 'airport', 'movie', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'dinosaur-park', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'open-wheels', 'silent-running', 'heavy-traffic', 'mud-scramble', 'loose-ends', 'beyond-the-map', 'quick-off-the-mark', 'crush-hour']],
+            'tiny-tarmac' => ['Tiny Tarmac', ['1', '2', '3', 'escape', 'airport', 'movie', 'circus', 'harbour', 'farm', 'snow', 'construction', 'garbage', 'moon', 'dinosaur-park', 'stack-and-send', 'night-sort', 'weak-bridge', 'return-to-sender', 'kerb-appeal', 'open-wheels', 'silent-running', 'heavy-traffic', 'mud-scramble', 'loose-ends', 'beyond-the-map', 'quick-off-the-mark', 'crush-hour', 'knee-down', 'big-air', 'full-lock']],
             'dog-and-duffer' => ['The Dog &amp; Duffer', ['puck-around', 'pot-luck', 'shove-it', 'table-manners', 'nine-lives', 'board-stupid']],
             'sewniverse' => ['The Sewniverse', ['rocket-hop', 'bobble-up', 'cosmic-stitch', 'patch-dash', 'button-fling']],
         ];
@@ -179,6 +179,11 @@ final class GamesTest extends TestCase
     {
         foreach (['kerb-appeal', 'heavy-traffic', 'mud-scramble', 'quick-off-the-mark', 'open-wheels', 'loose-ends', 'beyond-the-map', 'silent-running', 'crush-hour'] as $game) {
             self::assertSame([1200, 706], array_slice((array) getimagesize(dirname(__DIR__, 2) . "/source/img/games/tiny-tarmac-{$game}/logo.webp"), 0, 2), $game);
+        }
+
+        // Two Wheels' are a little taller, because the riders are.
+        foreach (['knee-down', 'big-air', 'full-lock'] as $game) {
+            self::assertSame([1200, 759], array_slice((array) getimagesize(dirname(__DIR__, 2) . "/source/img/games/tiny-tarmac-{$game}/logo.webp"), 0, 2), $game);
         }
     }
 
@@ -286,13 +291,14 @@ final class GamesTest extends TestCase
         self::assertStringContainsString('class="game__logo game__logo--left"', $kerbAppeal);
         self::assertStringContainsString('<h2 class="title">Kerb Appeal</h2>', $kerbAppeal);
         self::assertStringContainsString('<p class="tagline">A Closed-Road City Racing Game.</p>', $kerbAppeal);
-        self::assertSame(11, substr_count($html, 'class="series-game"')); // four originals, three that are off the circuit, three at sea and one that is coming soon, each with its own words
-        foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends', '/beyond-the-map', '/escape', '/dinosaur-park', '/silent-running', '/crush-hour'] as $slug) {
+        self::assertSame(14, substr_count($html, 'class="series-game"')); // four originals, three that are off the circuit, three on two wheels, three at sea and one that is coming soon, each with its own words
+        foreach (['/1', '/2', '/3', '/airport', '/movie', '/weak-bridge', '/kerb-appeal', '/heavy-traffic', '/mud-scramble', '/quick-off-the-mark', '/open-wheels', '/loose-ends', '/beyond-the-map', '/escape', '/dinosaur-park', '/silent-running', '/crush-hour', '/knee-down', '/big-air', '/full-lock'] as $slug) {
             self::assertStringContainsString('href="https://games.trovster.com/tiny-tarmac' . $slug . '"', $html);
         }
-        foreach (['Odd Jobs', 'The Arcade', 'Flat Out', 'Loose Ends', 'Off the Circuit', '<h3>Beyond the Map</h3>', '<h3>Quick Off the Mark</h3>', '<h3>Crush Hour</h3>'] as $heading) {
+        foreach (['Odd Jobs', 'The Arcade', 'Flat Out', 'Loose Ends', 'Off the Circuit', '<h3>Beyond the Map</h3>', '<h3>Quick Off the Mark</h3>', '<h3>Crush Hour</h3>', 'Two Wheels', '<h3>Knee Down</h3>', '<h3>Big Air</h3>', '<h3>Full Lock</h3>'] as $heading) {
             self::assertStringContainsString($heading, $html);
         }
+        self::assertStringNotContainsString('href="#two-wheels"', $html); // no card at the top
         self::assertSame(2, substr_count($html, 'data-model="https://games.trovster.com/models/truck.glb"'));
         self::assertSame(1, substr_count($html, 'data-cars="https://games.trovster.com/models/flat-out.glb"'));
         self::assertSame(1, substr_count($html, 'data-model="https://games.trovster.com/models/parcels.glb"'));
@@ -304,7 +310,7 @@ final class GamesTest extends TestCase
         // The introduction links to each group, with a divider of its own before the Originals, the Arcade and Flat Out.
         preg_match_all('/<a href="#([a-z-]+)" style="--section|class="(truck[a-z -]*)"|<section id="([a-z-]+)"/', $html, $matches);
         self::assertSame(
-            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'tiny-tide', 'tiny-turbulence', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit', 'tiny-tide', 'tiny-turbulence'],
+            ['originals', 'odd-jobs', 'arcade', 'flat-out', 'tiny-tide', 'tiny-turbulence', 'truck', 'originals', 'odd-jobs', 'truck truck--belt', 'arcade', 'truck truck--race', 'flat-out', 'off-the-circuit', 'two-wheels', 'tiny-tide', 'tiny-turbulence'],
             array_map(fn (int $i): string => $matches[1][$i] . $matches[2][$i] . $matches[3][$i], array_keys($matches[0])),
         );
     }
@@ -351,7 +357,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function flatOutGamesShowTheirTracks(): void
     {
-        foreach (['kerb-appeal' => 'track', 'heavy-traffic' => 'track', 'mud-scramble' => 'track', 'open-wheels' => 'track', 'silent-running' => 'track', 'loose-ends' => 'track', 'beyond-the-map' => 'stage', 'quick-off-the-mark' => 'strip', 'crush-hour' => 'arena'] as $game => $name) {
+        foreach (['kerb-appeal' => 'track', 'heavy-traffic' => 'track', 'mud-scramble' => 'track', 'open-wheels' => 'track', 'silent-running' => 'track', 'loose-ends' => 'track', 'beyond-the-map' => 'stage', 'quick-off-the-mark' => 'strip', 'crush-hour' => 'arena', 'knee-down' => 'track', 'big-air' => 'track', 'full-lock' => 'track'] as $game => $name) {
             $html = self::page('/tiny-tarmac/' . $game);
             preg_match_all('/<img src="https:\/\/games\.trovster\.com(\/img\/games\/tiny-tarmac-' . $game . '\/track-[a-z-]+\.webp)" alt="[^"]+, seen from above"/', $html, $matches);
 
@@ -472,7 +478,7 @@ final class GamesTest extends TestCase
             $matches[1] = [...$matches[1], ...$pageMatches[1]];
         }
 
-        self::assertCount(72, $matches[1]);
+        self::assertCount(75, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             foreach (explode(', ', $srcset) as $candidate) {
@@ -515,7 +521,7 @@ final class GamesTest extends TestCase
     #[Test]
     public function onlyTheGamesAreBuiltAsPages(): void
     {
-        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble', 'tiny-tarmac/quick-off-the-mark', 'tiny-tarmac/open-wheels', 'tiny-tarmac/loose-ends', 'tiny-tarmac/beyond-the-map', 'tiny-tarmac/silent-running', 'tiny-tarmac/crush-hour', 'tiny-tarmac/dinosaur-park', 'tiny-tide', 'tiny-tide-2', 'tiny-tide-3'] as $path) {
+        foreach (['paper-craft/whoosh', 'dog-and-duffer/puck-around', 'sewniverse/rocket-hop', 'tiny-tarmac/1', 'tiny-tarmac/2', 'tiny-tarmac/3', 'tiny-tarmac/airport', 'tiny-tarmac/movie', 'tiny-tarmac/weak-bridge', 'tiny-tarmac/kerb-appeal', 'tiny-tarmac/heavy-traffic', 'tiny-tarmac/mud-scramble', 'tiny-tarmac/quick-off-the-mark', 'tiny-tarmac/open-wheels', 'tiny-tarmac/loose-ends', 'tiny-tarmac/beyond-the-map', 'tiny-tarmac/silent-running', 'tiny-tarmac/crush-hour', 'tiny-tarmac/knee-down', 'tiny-tarmac/big-air', 'tiny-tarmac/full-lock', 'tiny-tarmac/dinosaur-park', 'tiny-tide', 'tiny-tide-2', 'tiny-tide-3'] as $path) {
             $html = self::page($path);
             self::assertStringContainsString('<link rel="canonical" href="https://games.trovster.com/' . $path . '" />', $html);
             self::assertStringContainsString('class="game__button"', $html);

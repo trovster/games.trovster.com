@@ -3,7 +3,7 @@
 <x-layout :$page title="Tiny Tarmac | Games by Trevor Morris" description="One wobbly red truck, a town full of lampposts, and small roads. Deliveries, odd jobs, puzzles and racing, all in one little world. Free to play in the browser." image="img/tiny-tarmac/og-image.jpg" large-image style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
 <div class="tiny-landing">
 
-@php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut, '#off-the-circuit' => $offCircuit] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
+@php(['' => $originals, '#odd-jobs' => $oddJobs, '#arcade' => $arcade, '#flat-out' => $flatOut, '#off-the-circuit' => $offCircuit, '#two-wheels' => $twoWheels] = $tarmacGames->groupBy(fn ($game) => $game->anchor())->all())
 @include('partials.series-hero', ['slug' => 'tiny-tarmac', 'name' => 'Tiny Tarmac', 'logo' => 'img/tiny-tarmac/lettering.webp', 'heading' => 'h1'])
 
 <section class="games" aria-labelledby="tiny-tarmac-title">
@@ -15,7 +15,7 @@
                 <p>
                     There was one truck, one small town, and one game about not hitting things. Then the truck found
                     other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
-                    Now there are {{ $tarmacGames->count() + $tinyTide->count() }} games, in five sections, some of them at sea, with a plane on the way.
+                    Now there are {{ $tarmacGames->count() + $tinyTide->count() }} games, in six sections, some of them at sea, with a plane on the way.
                 </p>
                 <p>
                     They all share the same small roads, so start anywhere.
@@ -169,6 +169,24 @@
     @include('partials.game-icons', ['items' => $offCircuit, 'label' => 'Off the Circuit games'])
 
     @foreach ($offCircuit as $game)
+    <article class="series-game">
+        @include('partials.tarmac-game-card')
+        <div class="series-game__introduction">
+            <h3>{{ $game->name() }}</h3>
+            <p class="series-game__summary">{{ $game->subtitle() }}</p>
+            {!! $game->shortIntroduction() !!}
+        </div>
+    </article>
+    @endforeach
+</section>
+
+{{-- Two Wheels has no card at the top either. --}}
+<section id="two-wheels" class="games" aria-labelledby="two-wheels-title">
+    <h2 id="two-wheels-title" class="title">Two Wheels</h2>
+    <p class="tagline">Half the tyres. Twice the wobble.</p>
+    @include('partials.game-icons', ['items' => $twoWheels, 'label' => 'Two Wheels games'])
+
+    @foreach ($twoWheels as $game)
     <article class="series-game">
         @include('partials.tarmac-game-card')
         <div class="series-game__introduction">

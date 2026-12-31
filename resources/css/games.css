@@ -1783,14 +1783,16 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
         --game-background: var(--flat-out-background);
     }
 
+    #two-wheels { --game-background: #4a2616; }
     #tiny-tide { --game-background: #0f4254; }
     #tiny-turbulence { --game-background: #2b3a78; }
 
-    #off-the-circuit .games__icons { margin-block-end: 2rem; } /* the other sections have some words in between */
+    #off-the-circuit .games__icons, #two-wheels .games__icons { margin-block-end: 2rem; } /* the other sections have some words in between */
 
     #arcade,
     #flat-out,
     #off-the-circuit,
+    #two-wheels,
     #tiny-tide,
     #tiny-turbulence {
         max-inline-size: none;

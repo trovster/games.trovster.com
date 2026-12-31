@@ -1,4 +1,4 @@
-// Takes the cars and the tracks out of Tiny Tarmac's Flat Out games, and the strips, stages and arenas out of the ones that are Off the Circuit:
+// Takes the cars and the tracks out of Tiny Tarmac's Flat Out games, the strips, stages and arenas out of the ones that are Off the Circuit, and the tracks out of Two Wheels:
 //   node scripts/flat-out.mjs cars                  one car from each game, as source/models/flat-out.glb, for resources/js/truck.js
 //   node scripts/flat-out.mjs tracks [game] [id]    a picture of every track, as source/img/games/tiny-tarmac-<game>/track-<id>.webp, with a smaller copy, and its outline in the game's Markdown file
 // Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
@@ -22,6 +22,10 @@ const GAMES = {
   'beyond-the-map': { world: ['world/World', 'World'] },
   'quick-off-the-mark': { world: ['world/World', 'World'] },
   'crush-hour': { world: ['world/World', 'World'] },
+  // Two Wheels, which have no car.
+  'knee-down': { world: ['world/World', 'World'] },
+  'big-air': { world: ['venue/Venue', 'Venue'] },
+  'full-lock': { world: ['venue/Venue', 'Venue'] },
 }
 const FLAT_OUT = Object.fromEntries(Object.entries(GAMES).filter(([, { car }]) => car))
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
