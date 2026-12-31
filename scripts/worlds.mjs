@@ -1,4 +1,4 @@
-// Takes a picture of the world in each of Tiny Tarmac's originals and odd jobs, and in the Tiny Tides and Tiny Turbulence:
+// Takes a picture of the world in each of Tiny Tarmac's originals and odd jobs, and in the Tiny Tides and the Tiny Turbulences:
 //   node scripts/worlds.mjs [game…]    as source/img/games/<game>/world.webp, with smaller copies for its srcset, and its outline in the game's Markdown file
 // A game with several worlds has them under Worlds (or Courses) instead, laid out like the Flat Out games' tracks: world-<name>.webp.
 // Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
@@ -10,7 +10,7 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
-// `land` is the piece to cut out, as [west, north, east, south] in metres, `low` clears whatever is left above the ground along the edge, `bright` lights up a dark one, and `edge` is the colour along the top of the cut, where the ground doesn't have one to take.
+// `land` is the piece to cut out, as [west, north, east, south] in metres, `low` clears whatever is left above the ground along the edge, `bright` lights up a dark one, `edge` is the colour along the top of the cut, where the ground doesn't have one to take, and `way` is the colour of the course, where white wouldn't show up.
 const GAMES = {
   'tiny-tarmac': { land: [-20, -20, 220, 160] },
   'tiny-tarmac-2': { land: [-350, -235, 350, 235] },
@@ -34,10 +34,11 @@ const GAMES = {
   'tiny-tide-2': { worlds: ['regatta', 'pots', 'skerry', 'choppy', 'night', 'ice'].map((name, level) => ({ name, level, land: [0, 0, 470, 340] })) },
   'tiny-tide-3': { land: [-4, -18, 512, 342] },
   'tiny-turbulence': { land: [0, 0, 760, 540], shapes: '/src/view/Shapes.ts' },
+  'tiny-turbulence-2': { worlds: ['hedge', 'flapping', 'drifting', 'windy', 'stalling', 'climbing'].map((name, level) => ({ name, level, land: [0, 0, 800, 580], shapes: '/src/view/Shapes.ts', ...name === 'climbing' && { edge: 0xe4e8f2, way: 0x2b3a78 } })) },
 }
 
 // Runs in the page, with the game open. Builds the world again with the game's own code, cuts a piece of the land out, and takes a picture from above.
-const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0, low, bright = 1, sizes }) => {
+const takeWorld = async ({ land: [x0, z0, x1, z1], edge, way: line = 0xffffff, sea, shapes, level = 0, low, bright = 1, sizes }) => {
   const [WIDTH, HEIGHT] = sizes.at(-1), THREE = await import((await (await fetch(shapes)).text()).match(/"(\/node_modules\/\.vite\/deps\/three\.js[^"]*)"/)[1])
   const { Batch, Grid } = await import(shapes), { game } = window
   const INSET = 7
@@ -55,9 +56,9 @@ const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0,
     const first = ground; ground = false
     return (first && this.outside ? [this, this.outside] : [this]).flatMap(grid => meshes.apply(grid, options))
   }
-  if (!sea && game.world) Object.defineProperty(game, 'scenery', { get: () => game.world }) // what Tiny Turbulence calls it
+  if (!sea && game.world) Object.defineProperty(game, 'scenery', { get: () => game.world }) // what the Tiny Turbulences call it
   const before = game.scenery
-  if (sea) { game.world.dispose(); game.world = undefined; if (game.ui.choice) game.ui.choice.course = level } // Tiny Tide 2 keeps the course it has, and picks the next from its menu
+  if (sea || game.race) { game.world.dispose(); game.world = undefined; if (game.ui.choice) game.ui.choice.course = level } // the racing games keep the course they have, and pick the next from the menu
   game.start(level)
   if (sea) game.scenery = game.world
   if (game.scenery === before) { // the first game only builds its town once
@@ -82,6 +83,7 @@ const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0,
   scene.background = null; scene.fog = null
   if (game.pointers) game.pointers.root.visible = false
   if (game.red) for (const o of [game.red.root, game.way, game.puffs.mesh, ...game.flocks.map(f => f.mesh), game.world.clouds.mesh, game.world.breeze.mesh]) o.visible = false // whatever is in the air over Tiny Turbulence, so that every strip can be seen
+  if (game.planes) for (const o of [game.world.clouds.mesh, game.world.marks.breeze.mesh, game.puffs.mesh]) o.visible = false // and over Tiny Turbulence 2, whose planes are still on the grid
   scene.updateMatrixWorld(true)
   // Rain and snow would only be specks from up here.
   for (const o of [...scene.children, ...game.scenery.root.children]) if (o !== game.scenery.root && new THREE.Box3().setFromObject(o).max.y > 60) o.visible = false
@@ -90,9 +92,9 @@ const takeWorld = async ({ land: [x0, z0, x1, z1], edge, sea, shapes, level = 0,
 
   if (sea) game.scenery.root.traverse(o => { if (o.material?.depthTest === false) o.visible = false }) // the lighthouse's beam, which has straight edges from up here
   const track = game.race?.track
-  if (track) { // the marks along Tiny Tide 2's courses are too small to follow in a thumbnail
+  if (track) { // the marks along the courses are too small to follow in a thumbnail
     const side = d => [...track.points, track.points[0]].map((_, i) => { const p = track.beside(i * track.step, d * track.half); return [p.x, p.z] })
-    scene.add(new THREE.Mesh(new Batch().band(0xffffff, side(-1), side(1), 0.05).geometry(), new THREE.MeshBasicMaterial({ transparent: true, opacity: mood.glow > 0.5 ? 0.16 : 0.26, depthWrite: false })))
+    scene.add(new THREE.Mesh(new Batch().band(0xffffff, side(-1), side(1), 0.05).geometry(), new THREE.MeshBasicMaterial({ color: line, transparent: true, opacity: mood.glow > 0.5 ? 0.16 : 0.26, depthWrite: false })))
   }
 
   // Day or night, it has to show up on a dark page.

@@ -16,7 +16,7 @@
                 <p>
                     There was one truck, one small town, and one game about not hitting things. Then the truck found
                     other work, the depot needed a hand with the boxes, and somebody closed the roads for a race.
-                    Now there are {{ $tarmacGames->count() + $tinyTide->count() + $tinyTurbulence->count() }} games, in six sections, some of them at sea and one of them in the air.
+                    Now there are {{ $tarmacGames->count() + $tinyTide->count() + $tinyTurbulence->count() }} games, in six sections, some of them at sea and some in the air.
                 </p>
                 <p>
                     They all share the same small roads, so start anywhere.
@@ -38,7 +38,7 @@
             ['arcade', 'The Arcade', 'Puzzles from the rest of the job. Pack the truck, sort the parcels, and build the bridge.', $arcade, '#2a2350', '#8f7fe8'],
             ['flat-out', 'Flat Out', 'No boxes, and no brakes to speak of. Racing, on the road, in the mud and over other people’s cars.', $flatOut->concat($offCircuit)->concat($twoWheels), '#12382c', '#3fae7a'],
             ['tiny-tide', 'Tiny Tide', 'The deliveries go to sea: a little red boat, a cluster of islands, and no brakes at all.', $tinyTide, '#0f4254', '#3bb3c4'],
-            ['tiny-turbulence', 'Tiny Turbulence', 'And then they take off: a little red plane, five parcels too many, and wind with ideas of its own.', $tinyTurbulence, '#2b3a78', '#8fa3ee'],
+            ['tiny-turbulence', 'Tiny Turbulence', 'And then they take off: a little red plane, five parcels too many, and a race round some very large windsocks.', $tinyTurbulence, '#2b3a78', '#8fa3ee'],
         ] as [$anchor, $name, $about, $items, $colour, $line])
         <li>
             <a href="#{{ $anchor }}" style="--section-background: {{ $colour }}; --section-line: {{ $line }}">
@@ -252,10 +252,14 @@
 <section id="tiny-turbulence" class="games" aria-labelledby="tiny-turbulence-title">
     <h2 id="tiny-turbulence-title" class="title">Tiny Turbulence</h2>
     <p class="tagline">Mind the windsock.</p>
+    @include('partials.game-icons', ['items' => $tinyTurbulence, 'label' => 'Tiny Turbulence games'])
     <div class="games__summary">
         <p>
             Some parcels are in a hurry. The plane is as overloaded as the truck ever was, and this time there’s
             nowhere to pull over.
+        </p>
+        <p>
+            Once the post is done, there’s a race: six planes, six courses, and windsocks the size of a church.
         </p>
     </div>
 
