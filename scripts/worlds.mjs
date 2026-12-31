@@ -33,7 +33,7 @@ const GAMES = {
   'tiny-tide': { land: [16, 6, 422, 322] },
   'tiny-tide-2': { worlds: ['regatta', 'pots', 'skerry', 'choppy', 'night', 'ice'].map((name, level) => ({ name, level, land: [0, 0, 470, 340] })) },
   'tiny-tide-3': { land: [-4, -18, 512, 342] },
-  'tiny-turbulence': { land: [0, 0, 640, 480], shapes: '/src/view/Shapes.ts' },
+  'tiny-turbulence': { land: [0, 0, 760, 540], shapes: '/src/view/Shapes.ts' },
 }
 
 // Runs in the page, with the game open. Builds the world again with the game's own code, cuts a piece of the land out, and takes a picture from above.
