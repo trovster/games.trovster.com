@@ -1,6 +1,6 @@
 ---
 title: Riptide
-tagline: "Ride eight waterslides above a tropical lagoon."
+tagline: "Just make a splash!"
 categories: [Relaxing, Arcade]
 summary: "A First-Person Waterslide Ride."
 url: https://riptide.games.trovster.com
