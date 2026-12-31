@@ -46,6 +46,35 @@
             </aside>
         </div>
 
+        @if ($screenshots !== [])
+        {{-- The project__screenshot-* classes and data-project-screenshot are the hooks for screenshots.js. --}}
+        <section class="game__screenshots" aria-labelledby="game-screenshots">
+            <h2 id="game-screenshots" class="section-title">Screenshots</h2>
+
+            <div class="game__gallery">
+                @foreach ($screenshots as $screenshot)
+                @php($screenshotId = "game-screenshot-{$loop->iteration}")
+                <figure>
+                    <button
+                        type="button"
+                        class="game__thumbnail project__screenshot-trigger"
+                        aria-haspopup="dialog"
+                        aria-controls="{{ $screenshotId }}"
+                        popovertarget="{{ $screenshotId }}">
+                        <img src="{{ url($screenshot['image']) }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
+                    </button>
+
+                    @if ($screenshot['caption'] !== '')
+                    <figcaption>{{ $screenshot['caption'] }}</figcaption>
+                    @endif
+
+                    @include('partials.lightbox', ['gallery' => 'game-screenshot', 'label' => "Screenshot {$loop->iteration} of {$loop->count}", 'step' => 'screenshot', 'image' => $screenshot['image'], 'alt' => $screenshot['alt'], 'width' => 1600, 'height' => 900])
+                </figure>
+                @endforeach
+            </div>
+        </section>
+        @endif
+
         @if ($page->vehicles)
         @php($on = ['pool' => 'in a round pool', 'runway' => 'on a grass landing strip', 'deck' => 'on the deck of an aircraft carrier', 'road' => 'on a straight road'][$page->vehiclesStand ?? ''] ?? 'on a turntable')
         {{-- Made by scripts/vehicles.mjs from the game. js/characters.js swaps each picture for the vehicle itself, on the game's stand from js/stands.js. --}}
@@ -112,35 +141,6 @@
             </button>
             @include('partials.lightbox', ['gallery' => 'game-world', 'label' => 'The World', 'step' => 'world', 'image' => $world['image'], 'srcset' => $page->srcset($world['image'], [800, 1200], 2400), 'sizes' => 'min(100vw - 2rem, (100vh - 2rem) * 5 / 3)', 'alt' => $world['alt'], 'width' => 2400, 'height' => 1440])
             @endforeach
-        </section>
-        @endif
-
-        @if ($screenshots !== [])
-        {{-- The project__screenshot-* classes and data-project-screenshot are the hooks for screenshots.js. --}}
-        <section class="game__screenshots" aria-labelledby="game-screenshots">
-            <h2 id="game-screenshots" class="section-title">Screenshots</h2>
-
-            <div class="game__gallery">
-                @foreach ($screenshots as $screenshot)
-                @php($screenshotId = "game-screenshot-{$loop->iteration}")
-                <figure>
-                    <button
-                        type="button"
-                        class="game__thumbnail project__screenshot-trigger"
-                        aria-haspopup="dialog"
-                        aria-controls="{{ $screenshotId }}"
-                        popovertarget="{{ $screenshotId }}">
-                        <img src="{{ url($screenshot['image']) }}" alt="{{ $screenshot['alt'] }}" loading="lazy" width="1600" height="900" />
-                    </button>
-
-                    @if ($screenshot['caption'] !== '')
-                    <figcaption>{{ $screenshot['caption'] }}</figcaption>
-                    @endif
-
-                    @include('partials.lightbox', ['gallery' => 'game-screenshot', 'label' => "Screenshot {$loop->iteration} of {$loop->count}", 'step' => 'screenshot', 'image' => $screenshot['image'], 'alt' => $screenshot['alt'], 'width' => 1600, 'height' => 900])
-                </figure>
-                @endforeach
-            </div>
         </section>
         @endif
 
