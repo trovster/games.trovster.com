@@ -102,7 +102,7 @@ node scripts/worlds.mjs tiny-tarmac-farm   # without a name, all of them
 
 ### Tiny Tarmac's 3D prints
 
-`/tiny-tarmac/prints/` has models to download and print. The Tiny Tarmac page links to it, under a shorter copy of Big Red's sheet. `source/tiny-tarmac/prints.blade.php` has the words, and `scripts/prints.py` makes everything else: the models in `source/models/prints/`, the line drawings in `source/img/tiny-tarmac/prints/`, and the three measured views in `resources/images/prints/`. `kits.json` lists what's in each kit, where each part goes, and how far it moves when the kit comes apart in `resources/js/prints.js`. The script stops if a part can't be printed or doesn't fit with the others. After changing a model (Big Red comes from the game's `print/big-red` folder beside this one):
+`/tiny-tarmac/prints/` has models to download and print. The Tiny Tarmac page links to it, under a shorter copy of Big Red's sheet. `source/tiny-tarmac/prints.blade.php` has the words, and `scripts/prints.py` makes everything else: the models in `source/models/prints/`, the line drawings in `source/img/tiny-tarmac/prints/`, and the three measured views in `resources/images/prints/`. `kits.json` lists what's in each kit, where each part goes, and how far it moves when the kit comes apart in `resources/js/prints.js`. The script stops if a part can't be printed or doesn't fit with the others. Big Red comes from the game's `print/big-red` folder beside this one, and the script also makes `Big-Red-A1-AMS-Kit.3mf`, which is its kit with the paint and filaments of the four-colour truck. The same colours are in `kits.json`, as `paint`, for the page. After changing a model:
 
 ```bash
 uv run scripts/prints.py cottage town   # without a name, all of them

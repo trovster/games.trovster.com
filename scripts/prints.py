@@ -10,7 +10,7 @@ resources/images/prints/        its three views, with dimensions, for the page t
 Everything is in millimetres at Big Red's scale, 1:50, so a metre in the games is 20 mm here. Most sizes are the games' own.
 x goes right, y goes back and z goes up. Big Red is from ../games/tiny-tarmac/print/big-red. It stops if a part isn't solid, is
 too big for a small printer, has a piece that starts in mid-air, or runs into another when they're put together."""
-import json, math, random, sys, xml.etree.ElementTree as ET, zipfile
+import json, math, random, re, sys, xml.etree.ElementTree as ET, zipfile
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 from pathlib import Path
@@ -124,8 +124,10 @@ def triangles(solid):
 
 class Part:
     """One thing to print, in one colour. `solid` is as it lies on the bed, and `back` puts it back where it was drawn.
-    `change` is a second colour, and how high up it starts: a pause to change the filament, not a second nozzle."""
+    `change` is a second colour, and how high up it starts: a pause to change the filament, not a second nozzle.
+    `paint` is every colour it has in the game, as how many of its faces are each one, in the order they're in its STL."""
     every = {}
+    paint = None
 
     def __init__(self, name, title, colour, drawn, lay=None, change=None):
         turned = np.eye(4) if lay is None else lay
@@ -163,20 +165,68 @@ def move(pieces, at, lift=(0, 0, 0), scale=1, guest=None):
 
 
 # Big Red, as it is in the game's own folder.
-def big_red():
+FILAMENTS = {'red': '4', 'charcoal': '8', 'tan': '0C', 'cream': '1C'}  # the four-colour truck's, in order, and what Bambu Studio calls each one on a face
+PLATES = [('charcoal', place(z=24.8) @ onto('x', 180)), ('red', place(z=24.8)), ('tan', place(z=29.56))]  # the kit's: the chassis is wheels up
+
+
+def meshes(file):
+    """What's in a 3MF: each object's corners and faces, and the paint on each face."""
     space = {'m': 'http://schemas.microsoft.com/3dmanufacturing/core/2015/02'}
-    root = ET.fromstring(zipfile.ZipFile(BIG_RED / 'Big-Red-A1-Kit.3mf').read('3D/3dmodel.model'))
-    found = []
-    for o in root.findall('.//m:object', space):
-        points = [[float(v.get(k)) for k in 'xyz'] for v in o.findall('.//m:vertex', space)]
-        faces = [[int(t.get(k)) for k in ('v1', 'v2', 'v3')] for t in o.findall('.//m:triangle', space)]
-        found.append(Manifold(Mesh(np.array(points, np.float32), np.array(faces, np.uint32))))
-    chassis, body, parcels = found
-    over = onto('x', 180)
-    over[2, 3] = 24.8
-    return [Piece(Part('big-red-chassis', 'Chassis', 'charcoal', chassis.transform(over[:3]), onto('x', 180))),
-            Piece(Part('big-red-body', 'Cab and flatbed', 'red', body), place(z=24.8), (0, 0, 42)),
-            Piece(Part('big-red-parcels', 'Parcels and deck', 'tan', parcels), place(z=29.56), (0, 0, 88))]
+    for o in ET.fromstring(zipfile.ZipFile(BIG_RED / file).read('3D/3dmodel.model')).findall('.//m:object', space):
+        faces = o.findall('.//m:triangle', space)
+        yield (np.array([[float(v.get(k)) for k in 'xyz'] for v in o.findall('.//m:vertex', space)]),
+               np.array([[int(t.get(k)) for k in ('v1', 'v2', 'v3')] for t in faces]), [t.get('paint_color', '4') for t in faces])
+
+
+def normals(corners):
+    n = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+    return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+
+
+def painted(points, faces, at, colour):
+    """Each face's colour, from the same place on the four-colour truck. The ones inside it, where the parts meet, are the part's own colour."""
+    (v, f, codes), = meshes('Big-Red-A1-AMS.3mf')
+    truck, names = v[f], {code: name for name, code in FILAMENTS.items()}
+    ways, sides = normals(truck), np.roll(truck, -1, 1) - truck
+    corners, out = (points @ at[:3, :3].T + at[:3, 3])[faces], []
+    for middle, way in zip(corners.mean(1), normals(corners)):
+        near = np.flatnonzero((ways @ way > 0.999) & (np.abs(((middle - truck[:, 0]) * ways).sum(1)) < 0.02))
+        inside = (np.cross(sides[near], middle - truck[near]) @ way > -0.005).all(1)
+        out.append(names[codes[near[inside][0]]] if inside.any() else colour)
+    return out
+
+
+def big_red():
+    chassis, body, parcels = (Manifold(Mesh(v.astype(np.float32), f.astype(np.uint32))) for v, f, _ in meshes('Big-Red-A1-Kit.3mf'))
+    (charcoal, over), (red, low), (tan, high) = PLATES
+    pieces = [Piece(Part('big-red-chassis', 'Chassis', charcoal, chassis.transform(over[:3]), onto('x', 180))),
+              Piece(Part('big-red-body', 'Cab and flatbed', red, body), low, (0, 0, 42)),
+              Piece(Part('big-red-parcels', 'Parcels and deck', tan, parcels), high, (0, 0, 88))]
+    for p in pieces:
+        p.part.paint = painted(*triangles(p.part.solid), p.at, p.part.colour)
+    return pieces
+
+
+def big_red_in_colour():
+    """The kit's three plates, with the four-colour truck's paint and filaments, as a project for Bambu Studio."""
+    kit, truck = (zipfile.ZipFile(BIG_RED / f'Big-Red-A1-{name}.3mf') for name in ('Kit', 'AMS'))
+    files = {name: kit.read(name) for name in kit.namelist() if not name.endswith('.png')}  # its pictures are of the plain ones
+    model, plates = files['3D/3dmodel.model'].decode(), files['Metadata/model_settings.config'].decode()
+    paint = (FILAMENTS[c] for (v, f, _), (colour, at) in zip(meshes('Big-Red-A1-Kit.3mf'), PLATES) for c in painted(v, f, at, colour))
+    model = re.sub(r'(<triangle [^>]*?)/>', lambda t: f'{t[1]} paint_color="{next(paint)}"/>', model)
+    model = model.replace('Three plates', 'Three plates, four colours').replace('One colour per plate.', 'Four colours, in the order red, charcoal, tan and cream.')
+    order = list(FILAMENTS)
+    plates = re.sub(r'(value="\w+ - (\w+)"/>\s*<metadata key="extruder" value=")\d', lambda m: f'{m[1]}{order.index(m[2]) + 1}', plates)
+    model, plates = (re.sub(r'(Chassis|Body|Parcels) - \w+', r'\1', words) for words in (model, plates))
+    plates = re.sub(r'\s*<metadata key="thumbnail_file"[^>]*>', '', plates)
+    plain, settings = (json.loads(z.read('Metadata/project_settings.config')) for z in (kit, truck))
+    # The truck's filaments, without the supports that only the whole of it needs.
+    settings |= {key: plain[key] for key in ('enable_support', 'support_threshold_angle')}
+    settings['different_settings_to_system'][0] = plain['different_settings_to_system'][0]
+    settings |= {key: settings[key] * 3 for key in ('wipe_tower_x', 'wipe_tower_y')}
+    files |= {'3D/3dmodel.model': model.encode(), 'Metadata/model_settings.config': plates.encode(), 'Metadata/project_settings.config': json.dumps(settings, indent=4).encode()}
+    files['_rels/.rels'] = re.sub(rb'\s*<Relationship [^>]*thumbnail"/>', b'', files['_rels/.rels'])
+    return files
 
 
 # The lamppost. The post lies on its side to print, so nothing on it is thicker than it is.
@@ -634,8 +684,10 @@ def save(file, data):
 
 
 # The files to print.
-def stl(solid):
-    v, f = triangles(solid)
+def stl(part):
+    v, f = triangles(part.solid)
+    if part.paint:
+        f = f[np.argsort([list(COLOURS).index(c) for c in part.paint], kind='stable')]
     corners = v[f].astype('<f4')
     n = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
     data = np.zeros(len(f), np.dtype([('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')]))
@@ -659,6 +711,12 @@ def three_mf(title, counts):
     return {'[Content_Types].xml': '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
             '_rels/.rels': '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
             '3D/3dmodel.model': f'<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><metadata name="Title">{title}</metadata><resources><basematerials id="1">{bases}</basematerials>{"".join(objects)}</resources><build>{"".join(items)}</build></model>'}
+
+
+def zipped(file, files):
+    with zipfile.ZipFile(file, 'w', zipfile.ZIP_DEFLATED) as z:
+        for name, words in files.items():
+            z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), words, zipfile.ZIP_DEFLATED)  # the same date, so that the same kit is the same file
 
 
 def check(name, pieces):
@@ -702,15 +760,15 @@ def make(name):
         (VIEWS / f'{name}.html').write_text(views(pieces, ('Side', 'Front', 'Top') if name == 'big-red' else ('Front', 'Side', 'Top')))
     counts = {part: sum(p.part == part for p in own) for part in parts}
     for part in parts:
-        save(MODELS / f'{part.name}.stl', stl(part.solid))
+        save(MODELS / f'{part.name}.stl', stl(part))
     if name not in ('town', 'big-red'):
-        with zipfile.ZipFile(MODELS / f'{name}.3mf', 'w', zipfile.ZIP_DEFLATED) as z:
-            for file, words in three_mf(f'Tiny Tarmac: {name.replace("-", " ")}', {p: n for p, n in counts.items() if n}).items():
-                z.writestr(zipfile.ZipInfo(file, (2026, 1, 1, 0, 0, 0)), words, zipfile.ZIP_DEFLATED)  # the same date, so that the same kit is the same file
+        zipped(MODELS / f'{name}.3mf', three_mf(f'Tiny Tarmac: {name.replace("-", " ")}', {p: n for p, n in counts.items() if n}))
+    elif name == 'big-red':
+        zipped(MODELS / 'Big-Red-A1-AMS-Kit.3mf', big_red_in_colour())
     boxes = np.array([p.solid().bounding_box() for p in own])
     return name, {
         'size': [round(float(v)) for v in boxes[:, 3:].max(0) - boxes[:, :3].min(0)],
-        'parts': [{'name': p.name, 'title': p.title, 'colour': p.colour, 'count': counts[p], 'size': p.size, **({'change': [p.change[0], p.change[1]]} if p.change else {})} for p in parts],
+        'parts': [{'name': p.name, 'title': p.title, 'colour': p.colour, 'count': counts[p], 'size': p.size, **({'change': [p.change[0], p.change[1]]} if p.change else {}), **({'paint': {c: p.paint.count(c) for c in COLOURS if c in p.paint}} if p.paint else {})} for p in parts],
         'pieces': [{'part': parts.index(p.part), 'at': [round(float(v), 4) for v in p.at[:3].T.flatten()], 'lift': [round(float(v), 1) for v in p.lift]} for p in pieces],
     }, []
 

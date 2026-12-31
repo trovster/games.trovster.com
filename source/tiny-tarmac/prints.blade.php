@@ -17,6 +17,8 @@
         'cottage' => ['The Cottage', 'Nobody in. Left it behind the hedge.', 'A house in its own garden, with a roof that lifts off, so that you can finally see where all the parcels go.', '10 hours', 364, 'Leave the roof loose. Glue the windows, or the draught gets in.'],
     ];
     $dioramas = ['street', 'loading-bay', 'cottage'];
+    // Big Red's parts have more colours in the four-colour kit.
+    $extra = static fn (array $part): string => isset($part['paint']) ? ', or with ' . \Illuminate\Support\Arr::join(array_keys(array_diff_key($part['paint'], [$part['colour'] => 0])), ', ', ' and ') : '';
     $file = static fn (string $name): string => url("models/prints/{$name}");
 @endphp
 <x-layout :$page title="3D Prints | Tiny Tarmac" description="Big Red, a parcel, some trees, the town and the lamppost, as low-poly models to download and 3D print. Take each one apart first, and see how it goes together." image="img/tiny-tarmac/prints/og-image.jpg" large-image style="--game-background: #26272d; --game-text: #fff6e4; --game-accent: #ffbe3d;">
@@ -76,6 +78,10 @@
                 @if ($slug === 'big-red')
                 <a href="{{ $file('Big-Red-A1-Kit.3mf') }}" class="print__button game__button" download><x-icon name="download-01" /> Download the kit</a>
                 <p>
+                    Or <a href="{{ $file('Big-Red-A1-AMS-Kit.3mf') }}" download>the kit in four colours</a>, if you have
+                    an AMS. It takes 28¾ hours and 452 g, as it keeps changing its mind.
+                </p>
+                <p>
                     Or all in one piece, with supports:<br />
                     <a href="{{ $file('Big-Red-A1.3mf') }}" download>one colour</a>,
                     <a href="{{ $file('Big-Red-A1-AMS.3mf') }}" download>four colours</a> or
@@ -107,7 +113,7 @@
                                 {{ $part['title'] }}
                                 <small>
                                     <span class="print__colour" style="--colour: {{ $colours[$part['colour']] }}; --second: {{ $colours[$part['change'][1] ?? $part['colour']] }}"></span>
-                                    {{ ucfirst($part['colour']) }}@isset($part['change']), then {{ $part['change'][1] }} from {{ $part['change'][0] }}&nbsp;mm @endisset
+                                    {{ ucfirst($part['colour']) . $extra($part) }}@isset($part['change']), then {{ $part['change'][1] }} from {{ $part['change'][0] }}&nbsp;mm @endisset
                                 </small>
                             </th>
                             <td>{{ $part['count'] }}</td>

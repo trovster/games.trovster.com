@@ -63,12 +63,13 @@ export const createStage = async folder => {
         const { position } = geometry.attributes
         const shades = new Float32Array(position.count * 3)
         const [first, second] = [part.colour, part.change?.[1] ?? part.colour].map(name => new Color(colours[name]))
+        const painted = Object.entries(part.paint ?? {}).flatMap(([name, faces]) => Array(faces * 3).fill(new Color(colours[name]))) // Big Red, whose file has its faces in this order
         const spots = new Map()
 
         for (let i = 0; i < position.count; i++) {
           const corner = i - i % 3
           const middle = (position.getZ(corner) + position.getZ(corner + 1) + position.getZ(corner + 2)) / 3
-          ;(middle > (part.change?.[0] ?? Infinity) + 0.05 ? second : first).toArray(shades, i * 3)
+          ;(painted[i] ?? (middle > (part.change?.[0] ?? Infinity) + 0.05 ? second : first)).toArray(shades, i * 3)
           const spot = new Vector3().fromBufferAttribute(position, i)
           spots.set(spot.toArray().map(Math.round).join(), spot)
         }

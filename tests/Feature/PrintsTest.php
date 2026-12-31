@@ -37,6 +37,24 @@ final class PrintsTest extends TestCase
         }
     }
 
+    /** The page colours each part's faces in the order they're in its file. */
+    #[Test]
+    public function bigRedIsInFourColours(): void
+    {
+        $kits = json_decode((string) file_get_contents(self::buildPath('models/prints/kits.json')), true)['kits'];
+
+        foreach ($kits['big-red']['parts'] as $part) {
+            self::assertGreaterThan(1, count($part['paint']));
+            $faces = unpack('V', (string) file_get_contents(self::buildPath("models/prints/{$part['name']}.stl"), offset: 80, length: 4));
+            self::assertSame($faces[1] ?? 0, array_sum($part['paint']), $part['name']);
+        }
+
+        // They're the same wherever it's parked.
+        foreach (['town', 'street', 'loading-bay'] as $slug) {
+            self::assertSame(array_column($kits['big-red']['parts'], 'paint', 'name'), array_column($kits[$slug]['parts'], 'paint', 'name'), $slug);
+        }
+    }
+
     /** One of its own, and not the rest of Tiny Tarmac's. */
     #[Test]
     public function thePrintsHaveTheirOwnShareImage(): void
