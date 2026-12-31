@@ -1393,6 +1393,13 @@ main:has(.paper-toys, .felt-rocket) {
         }
     }
 
+    /* On phones, the first of nine spans both columns, leaving four even rows. */
+    @media (width < 30rem) {
+        > :first-child:nth-last-child(9) {
+            grid-column: span 2;
+        }
+    }
+
     figure {
         margin: 0;
     }
