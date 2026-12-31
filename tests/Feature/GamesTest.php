@@ -55,6 +55,7 @@ final class GamesTest extends TestCase
             'kickflip-gridlock',
             'inkwing',
             'riptide',
+            'nearly-home',
         ], $matches[1]);
         foreach ($matches[1] as $path) {
             $game = self::page($path);
@@ -624,7 +625,7 @@ final class GamesTest extends TestCase
             $matches[1] = [...$matches[1], ...$pageMatches[1]];
         }
 
-        self::assertCount(79, $matches[1]);
+        self::assertCount(80, $matches[1]);
 
         foreach ($matches[1] as $srcset) {
             self::assertSrcsetIsBuilt($srcset);
