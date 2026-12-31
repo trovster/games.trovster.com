@@ -15,7 +15,7 @@
         <div class="games__summary games__summary--intro">
             <p>
                 My son enjoys playing games on his iPad, but the ones he finds online are often frustrating,
-                and full of adverts and popups. So, I started making some for him instead.
+                and full of adverts and popups. So, I started making some for him instead. And then I couldn’t stop!
             </p>
             <p>
                 Every game starts with one of my own ideas, which I build up with AI into something he’ll want to play.
