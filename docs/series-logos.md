@@ -29,3 +29,15 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/sewniverse-logo.py 
 
 - Asset: `source/img/tiny-tarmac/lettering.webp`
 - Drawn by `node scripts/tiny-tarmac-lettering.mjs`: the first game's logo, without its truck, lamppost and tagline.
+
+Each game's `source/img/games/{game}/logo.webp` is a copy of its own `public/assets/ui/logo.webp`. In the Tiny Tarmacs that has space around it, so it's cropped to a box shared by the whole group, which keeps the lettering in the same place from one to the next. For example, `magick logo.webp -crop 1466x928+12+0 +repage -resize 1200x -quality 92 …`:
+
+| Group | Box |
+| --- | --- |
+| Originals | `1476x793+16+0` |
+| Odd Jobs and Escape! | `1466x928+12+0` |
+| Arcade | `1476x945+12+4` |
+| Flat Out and Off the Circuit | `1466x862+12+44` |
+| Two Wheels | `1466x927+12+10` |
+
+Tiny Tide's and Tiny Turbulence's are already cropped. Tiny Turbulence 2's comes from its `brand/lettering.webp`, without the tagline.
