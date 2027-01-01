@@ -25,16 +25,17 @@ const prepare = async shapes => {
   let clock = performance.now(), seed = 7
   Object.defineProperty(performance, 'now', { value: () => clock })
   Math.random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296 }
-  const { draw } = game, frames = n => { game.draw = () => {}; for (let i = 0; i < n; i++) { clock += 1000 / 60; game.frame() } game.draw = draw; game.frame() }
+  const { draw } = game, frames = (n, done = () => false) => { game.draw = () => {}; for (let i = 0; i < n && !done(); i++) { clock += 1000 / 60; game.frame() } game.draw = draw; game.frame() }
 
   window.kit = {
     THREE,
-    /** Starts a level, puts the loaded truck at [x, z, yaw], and drives for a while. `steer` is what the wheel does, by the second. Without a place, the game's own driver takes it from the start. With `load` it does both: the game's own driver fetches whatever the job is for that many seconds first. */
-    async drive({ level = 0, load = 0, at, seconds, steer = () => 0, throttle = () => 1 }) {
+    /** Starts a level, puts the loaded truck at [x, z, yaw], and drives for a while. `steer` is what the wheel does, by the second. Without a place, the game's own driver takes it from the start. With `load` it does both: the game's own driver fetches whatever the job is for that many seconds first. With `until`, it drives until that's true of the game before the seconds start. */
+    async drive({ level = 0, load = 0, until, at, seconds, steer = () => 0, throttle = () => 1 }) {
       game.start(level)
       const run = game.run ?? game.shift ?? game.round, v = run.vehicle ?? run.boat ?? run.plane
       if (load || !at) game.bot = new (await import('/src/game/Bot.ts')).Bot(run)
       frames(Math.round(load * 60))
+      if (until) { frames(60000, () => until(run)); if (!until(run)) throw new Error('It never happened') }
       if (at) {
         v.reset(...at)
         if (!load) { v.setBoxes(5); game.shown = 5 }
@@ -273,6 +274,35 @@ const PICTURES = {
   'no-skating': { ...job('snow'), draw: async ({ kind, width, height }) => {
     await kit.drive({ level: 1, load: 20, at: [180, 162, 1.9], seconds: 4.5, steer: t => t < 2.5 ? 0 : 1 })
     return kit.picture({ width, height, focus: { desktop: [200, 0, 156], tablet: [202, 0, 152], phone: [203, 0, 148] }[kind], pitch: 1.35, turn: 0.1, tall: { desktop: 58, tablet: 76, phone: 104 }[kind] })
+  } },
+
+  // Pizza for the whole quay, and it's getting cold.
+  'hold-the-anchovies': { ...job('pizza'), draw: async ({ kind, width, height }) => {
+    const { x, z } = (await kit.drive({ level: 3, until: run => run.vehicle.position.z > 196 && Math.abs(run.vehicle.forward.x) > 0.95, seconds: 1.5 })).position
+    return kit.picture({ width, height, focus: [x, 0, z + 3], pitch: 1.35, turn: 0.1, tall: { desktop: 44, tablet: 58, phone: 82 }[kind] })
+  } },
+  // All of it, on the back of a truck.
+  'detached': { ...job('moving-house'), draw: async ({ kind, width, height }) => {
+    const { x, z } = (await kit.drive({ level: 3, until: run => run.towing && run.vehicle.position.z > 196 && run.vehicle.position.x > 124, seconds: 0 })).position
+    return kit.picture({ width, height, focus: [x - 5, 0, z + 1], pitch: 1.3, turn: 0.1, tall: { desktop: 42, tablet: 56, phone: 80 }[kind] })
+  } },
+  // The queue at the beach.
+  'cone-zone': { ...job('ice-cream'), draw: async ({ kind, width, height }) => {
+    const { x, z } = (await kit.drive({ level: 2, until: run => run.sold > 1 && run.queue.length > 2 && run.vehicle.position.z > 150, seconds: 0.8 })).position
+    return kit.picture({ width, height, focus: [x + 1, 0, z + 4], pitch: 1.35, turn: 0.1, tall: { desktop: 38, tablet: 52, phone: 74 }[kind] })
+  } },
+  // Bonfire Night, and somebody has overdone it.
+  'hosepipe-ban': { ...job('fire'), draw: async ({ kind, width, height }) => {
+    const { x, z } = (await kit.drive({ level: 3, until: run => run.spraying && run.target?.kind === 'bonfire' && run.target.heat < 40, seconds: 0 })).position, { target } = game.run
+    return kit.picture({ width, height, focus: [(x + target.x) / 2, 0, (z + target.z) / 2], pitch: 1.3, turn: 0.1, tall: { desktop: 32, tablet: 42, phone: 58 }[kind], sky: 1.2 })
+  } },
+  // The bride, the guests, and the only thing they could find with wheels.
+  'something-borrowed': { ...job('wedding'), draw: async ({ kind, width, height }) => {
+    await kit.drive({ level: 3, until: run => run.stage === 1 && run.bride && run.convoy.chain.length >= 3 && run.goal?.kind === 'church' && Math.hypot(run.vehicle.position.x - run.goal.x, run.vehicle.position.z - run.goal.z) < 7, seconds: 0 })
+    const { x, z } = game.run.goal
+    for (const car of game.props.cars) for (const mark of car.marks) mark.visible = false // the rings round the guests, and how the bride feels about it
+    game.props.face.visible = false
+    return kit.picture({ width, height, focus: [x - (kind === 'phone' ? 12 : 4), 0, z - 8], pitch: 1.35, turn: 0.1, tall: { desktop: 58, tablet: 76, phone: 104 }[kind], sky: 1.3 })
   } },
 
   // And one for the sea and one for the sky.

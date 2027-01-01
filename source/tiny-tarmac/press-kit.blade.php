@@ -50,6 +50,11 @@
         'it-all-has-to-go-somewhere' => ['It All Has to Go Somewhere', 'Big Red at the recycling centre before dawn, in front of the blue, green and yellow bays for paper, glass and tins.', 'tiny-tarmac-garbage'],
         'one-small-step' => ['One Small Step', 'Big Red leaving a lander’s landing pad with supplies, and tyre tracks across the grey, cratered moon.', 'tiny-tarmac-moon'],
         'dont-wake-the-big-one' => ['Don’t Wake the Big One', 'Big Red creeping past a sleeping dinosaur with a load of its eggs.', 'tiny-tarmac-dinosaur-park'],
+        'hosepipe-ban' => ['Hosepipe Ban', 'Big Red the fire engine at night, spraying a bonfire in somebody’s front garden from the middle of the road.', 'tiny-tarmac-fire'],
+        'cone-zone' => ['Cone Zone', 'Big Red with a giant ice cream on its roof, serving a queue on the promenade above a row of bright beach huts.', 'tiny-tarmac-ice-cream'],
+        'detached' => ['Detached', 'Big Red towing a whole blue beach house along the quay, between the warehouses and the sea.', 'tiny-tarmac-moving-house'],
+        'hold-the-anchovies' => ['Hold the Anchovies', 'Big Red carrying pizzas past the numbered houses on the quay, with a fishing boat on the water beside it.', 'tiny-tarmac-pizza'],
+        'something-borrowed' => ['Something Borrowed', 'Big Red arriving at a church with a green dome at dusk, with the bride on the back and three cars of guests behind.', 'tiny-tarmac-wedding'],
         'mind-the-buoy' => ['Mind the Buoy', 'A little red boat of parcels leaving a wake across a bright blue sea, on its way round an island with a lighthouse.', 'tiny-tide'],
         'air-mail' => ['Air Mail', 'A little red and yellow plane crossing a river between bright yellow fields.', 'tiny-turbulence'],
     ];

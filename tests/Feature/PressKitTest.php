@@ -20,7 +20,7 @@ final class PressKitTest extends TestCase
         }
 
         $kit = array_map(static fn (string $file): string => substr($file, strlen(self::buildPath())), glob(self::buildPath('press-kit/tiny-tarmac/*/*')) ?: []);
-        self::assertCount(6 * 2 + 3 + 4 * 2 + 4 * 2 + 18 * 3, $kit);
+        self::assertCount(6 * 2 + 3 + 4 * 2 + 4 * 2 + 23 * 3, $kit);
         self::assertSame([], array_diff($kit, $files[1]));
     }
 
@@ -57,7 +57,7 @@ final class PressKitTest extends TestCase
     {
         preg_match_all('#<p>From <a href="https://games\.trovster\.com/([^"]+)">#', self::page('/tiny-tarmac/press-kit'), $games);
 
-        $jobs = ['airport', 'circus', 'construction', 'dinosaur-park', 'farm', 'garbage', 'harbour', 'moon', 'movie', 'snow'];
+        $jobs = ['airport', 'circus', 'construction', 'dinosaur-park', 'farm', 'fire', 'garbage', 'harbour', 'ice-cream', 'moon', 'movie', 'moving-house', 'pizza', 'snow', 'wedding'];
         self::assertEqualsCanonicalizing([...array_map(static fn (string $job): string => "tiny-tarmac-{$job}", $jobs), 'tiny-tide', 'tiny-turbulence'], $games[1]);
     }
 

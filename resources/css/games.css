@@ -2527,8 +2527,9 @@ body:has(:popover-open) :is(a, button):not(:popover-open *) {
 
 .press__grid--two { @media (min-width: 45rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .press__grid--trucks { @media (min-width: 45rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); } } /* there are three */
-.press__grid--three { /* there are six, or eighteen */
+.press__grid--three { /* there are six, or twenty-three */
     @media (min-width: 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 40rem) and (max-width: 59.99rem) { > :first-child:nth-last-child(odd) { grid-column: 1 / -1; } } /* so that the last isn't on its own */
     @media (min-width: 60rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
