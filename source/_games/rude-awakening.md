@@ -16,9 +16,9 @@ colours:
     accent: "#ffc13a"
 screenshots:
     - image: /img/games/rude-awakening/screenshot-1.webp
-      alt: "The Rude Awakening opening screen: an astronaut in a spaceship’s main hall, seen from above at an angle, with stairs to a gallery, a lift, and Wake up."
+      alt: "The Rude Awakening opening screen: an astronaut in a spaceship’s main hall, seen from above at an angle, with stairs to a gallery, a lift, three spare space suits by a glowing red eye, and Wake up."
     - image: /img/games/rude-awakening/screenshot-2.webp
-      alt: "Cryostasis in the dark: the astronaut’s torch lights up one of the sleeping pods, and amber lights in the floor lead to the door."
+      alt: "Cryostasis in the dark: the astronaut’s torch shines into an open locker, and a crew member is asleep under the clear glass of one of the pods."
     - image: /img/games/rude-awakening/screenshot-3.webp
       alt: "The main hall with its lights out: a spark has just hit a spiky Snuffer in the torchlight, and the game says to spark it again to finish it off."
     - image: /img/games/rude-awakening/screenshot-4.webp
@@ -26,7 +26,7 @@ screenshots:
     - image: /img/games/rude-awakening/screenshot-5.webp
       alt: "Riding the lift between decks: the platform shoots up through a glass and steel column."
     - image: /img/games/rude-awakening/screenshot-6.webp
-      alt: "The Gulper, a big green alien with plates down its back, charging across the cargo hold at the astronaut: “Get out of its way!”"
+      alt: "The Gulper, a big green alien with an armoured back and a wide, toothy mouth, charging across the cargo hold at the astronaut: “Get out of its way!”"
     - image: /img/games/rude-awakening/screenshot-7.webp
       alt: "The garden with its lights back on: rows of cabbages under lamps, a tree, and stairs down to the crew corridor."
     - image: /img/games/rude-awakening/screenshot-8.webp
