@@ -42,13 +42,15 @@ you and the last escape pod, and a red line on the floor shows the way.
 
 - **The torch:** point it with the mouse, or your other thumb. It shows you what’s there, and shows them where you are.
 - **Power:** lights, pumps, life support, the lift and the airlock share a few units. Turn one on, and something else goes dark.
+- **Key cards:** find three to open up the ship. On a computer, hover over them to see what each one opens, and which you’re missing.
 - **The crew:** the infected ones can’t move while a room’s lights are on. Your torch only makes them flinch.
 - **The tall one:** it’s blind, and hunts by sound. Crouch, or stand still.
 - **Lockers:** climb in and wait. Turn your torch off first, or it shines out through the slots.
 - **Water:** broken pipes flood the lowest deck, and deep water is live while the lights there are on.
 - **Five endings:** Vale isn’t the same in every game.
 
-A careful run takes about ten minutes, and the game saves as you go. It plays on phones
-and tablets, held either way up, with a thumb to walk and a thumb to point the torch.
+A careful run takes about ten minutes. The game saves as you go, and the map keeps every
+room you’ve been in, even if you die. It plays on phones and tablets, held either way up,
+with a thumb to walk and a thumb to point the torch.
 There are captions for the sounds, and settings for brightness and reduced motion. Once
 it has loaded it runs offline.
