@@ -22,7 +22,7 @@ screenshots:
     - image: /img/games/backyard-racer/screenshot-3.webp
       alt: "Walkies: a labrador many times the size of the buggy stands over the track in low sunlight, beside two toy blocks."
     - image: /img/games/backyard-racer/screenshot-4.webp
-      alt: "Mowing Day: driving through long grass towards a green robot mower, which is crossing the track."
+      alt: "Mowing Day: in the lead on the second lap, squeezing past the green robot mower as it crosses the track in the long grass."
     - image: /img/games/backyard-racer/screenshot-5.webp
       alt: "Washout: three buggies side by side, throwing up spray in a flooded corner by the shed, in heavy rain."
     - image: /img/games/backyard-racer/screenshot-6.webp
