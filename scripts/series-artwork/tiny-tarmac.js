@@ -3,12 +3,12 @@ import { Mesh, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
 export default async () => {
-  await document.fonts.add(new FontFace('Barlow', 'url(/tiny-tarmac/node_modules/@fontsource/barlow/files/barlow-latin-900-italic.woff2)', { weight: '900', style: 'italic' })).ready
+  await document.fonts.add(new FontFace('Barlow', 'url(/tiny/tiny-tarmac/node_modules/@fontsource/barlow/files/barlow-latin-900-italic.woff2)', { weight: '900', style: 'italic' })).ready
   await document.fonts.load('italic 900 100px Barlow')
   const [{ Truck }, { Vehicle }, { Light }, { Scenery }, { lampposts }, { Lampposts }, { AnimalModel }, { Depot }, { truck: lorry }] = await Promise.all([
     'tiny-tarmac/src/models.ts', 'tiny-tarmac/src/game/Vehicle.ts', 'tiny-tarmac/src/game/Mood.ts', 'tiny-tarmac/src/town/Scenery.ts', 'tiny-tarmac/src/town/Town.ts', 'tiny-tarmac/src/game/Effects.ts',
     'tiny-tarmac-circus/src/models.ts', 'tiny-tarmac-night-sort/src/game/Depot.ts', 'tiny-tarmac-night-sort/src/models.ts'
-  ].map(file => import(`/${file}`)))
+  ].map(file => import(`/tiny/${file}`)))
   const canvas = document.body.appendChild(document.createElement('canvas'))
   canvas.style.cssText = 'display:block;width:100vw;height:100vh'
   const renderer = new WebGLRenderer({ canvas, antialias: true }), scene = new Scene(), light = new Light(scene, renderer), mood = light.set('morning')

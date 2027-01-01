@@ -8,7 +8,7 @@ source/img/tiny-tarmac/prints/  each kit, together and apart, as line drawings
 resources/images/prints/        its three views, with dimensions, for the page to include
 
 Everything is in millimetres at Big Red's scale, 1:50, so a metre in the games is 20 mm here. Most sizes are the games' own.
-x goes right, y goes back and z goes up. Big Red is from ../games/tiny-tarmac/print/big-red. It stops if a part isn't solid, is
+x goes right, y goes back and z goes up. Big Red is from ../games/tiny/tiny-tarmac/print/big-red. It stops if a part isn't solid, is
 too big for a small printer, has a piece that starts in mid-air, or runs into another when they're put together."""
 import json, math, random, re, sys, xml.etree.ElementTree as ET, zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -21,7 +21,7 @@ from fontTools.ttLib import TTFont
 from manifold3d import CrossSection, Error, JoinType, Manifold, Mesh, OpType
 
 SITE = Path(__file__).resolve().parent.parent
-BIG_RED = SITE.parent / 'games/tiny-tarmac/print/big-red'
+BIG_RED = SITE.parent / 'games/tiny/tiny-tarmac/print/big-red'
 MODELS, PICTURES, VIEWS = SITE / 'source/models/prints', SITE / 'source/img/tiny-tarmac/prints', SITE / 'resources/images/prints'
 
 FIT = 0.2  # the gap on each side of anything that goes into something else: raise it if a printer's parts are tight

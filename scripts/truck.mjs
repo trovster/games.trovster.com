@@ -1,5 +1,5 @@
 // Takes Tiny Tarmac's truck out of the game, for the home page's Tiny Tarmac section: node scripts/truck.mjs
-// Needs ../games/tiny-tarmac beside this folder with its packages installed, Playwright's headless Chromium, and
+// Needs ../games/tiny/tiny-tarmac beside this folder with its packages installed, Playwright's headless Chromium, and
 // npm i --no-save playwright-core
 // It runs the game, builds the truck, loaded with its five boxes, and saves it as source/models/truck.glb.
 // The parts keep their names (body, wheel-0 to wheel-3) so that resources/js/tiny-tarmac.js can drive and sway it.
@@ -10,7 +10,7 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
-const game = resolve(root, '../games/tiny-tarmac')
+const game = resolve(root, '../games/tiny/tiny-tarmac')
 const url = 'http://127.0.0.1:5251/'
 const server = spawn('node', ['node_modules/.bin/vite', '--port', '5251', '--strictPort', '--host', '127.0.0.1'], { cwd: game, stdio: 'ignore' })
 const cache = join(homedir(), 'Library/Caches/ms-playwright')

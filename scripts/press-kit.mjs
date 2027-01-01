@@ -1,7 +1,7 @@
 // Draws Tiny Tarmac's press kit: node scripts/press-kit.mjs [name…]    as source/press-kit/tiny-tarmac/, with previews in source/img/tiny-tarmac/press-kit/
 // The names are `logos`, and those in PICTURES. Without one, all of them.
 // Add --draft=<folder> to look at the pictures at a quarter of the size, without saving them.
-// Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, ImageMagick, uv, and
+// Needs the games beside this folder, in ../games/tiny, with their packages installed, Playwright's headless Chromium, ImageMagick, uv, and
 // npm i --no-save playwright-core
 // The scenes are the games' own: each opens its game, drives the truck to the right spot, and takes a picture with a camera of its own.
 import { chromium } from 'playwright-core'
@@ -328,7 +328,7 @@ const PICTURES = {
 }
 
 // Each game's own logo, without the space around it. They have a white edge, so they work on anything.
-const from = async game => (await import(resolve(root, '../games', game, 'src/ui/logo.ts'))).LOGO
+const from = async game => (await import(resolve(root, '../games/tiny', game, 'src/ui/logo.ts'))).LOGO
 const LOGOS = {
   'tiny-tarmac-series': () => lettering,
   'tiny-tarmac': () => from('tiny-tarmac'),
@@ -337,7 +337,7 @@ const LOGOS = {
   'tiny-tide': () => from('tiny-tide'),
   'tiny-turbulence': () => from('tiny-turbulence'),
 }
-const font = readFileSync(resolve(root, '../games/tiny-tarmac/node_modules/@fontsource/barlow/files/barlow-latin-900-italic.woff2')).toString('base64')
+const font = readFileSync(resolve(root, '../games/tiny/tiny-tarmac/node_modules/@fontsource/barlow/files/barlow-latin-900-italic.woff2')).toString('base64')
 const FONT = `@font-face { font-family: Barlow; font-weight: 900; font-style: italic; src: url(data:font/woff2;base64,${font}) } * { margin: 0 }`
 /** The yellow title card from the games' films, 1920 × 1080, with the logo on it. */
 const card = logo => {
@@ -360,7 +360,7 @@ const browser = await chromium.launch({ executablePath: join(cache, shell, 'chro
 const servers = {}
 /** The game's address, once it's running. */
 const serve = async game => {
-  const { url } = servers[game] ??= (port => ({ url: `http://127.0.0.1:${port}/`, process: spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, '../games', game), stdio: 'ignore' }) }))(5290 + Object.keys(servers).length)
+  const { url } = servers[game] ??= (port => ({ url: `http://127.0.0.1:${port}/`, process: spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, '../games/tiny', game), stdio: 'ignore' }) }))(5290 + Object.keys(servers).length)
   for (let n = 0; !await fetch(url).catch(() => null); n++) { if (n > 100) throw new Error(`${game} did not start`); await new Promise(done => setTimeout(done, 200)) }
   return url
 }

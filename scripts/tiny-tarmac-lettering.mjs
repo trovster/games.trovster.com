@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path'
 import { lettering, plated } from './tiny-tarmac-logo.mjs'
 
 const root = resolve(import.meta.dirname, '..')
-const game = resolve(root, '../games/tiny-tarmac'), prints = plated('PRINTS', 330)
+const game = resolve(root, '../games/tiny/tiny-tarmac'), prints = plated('PRINTS', 330)
 const LOGOS = {
   'source/img/tiny-tarmac/lettering.webp': lettering,
   'source/img/tiny-tarmac/prints/logo.webp': prints,

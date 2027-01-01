@@ -36,7 +36,7 @@ const servers = []
 /** An empty page on a game's own server, which can import the game's code. */
 const open = async game => {
   const port = 5260 + Object.keys(GAMES).indexOf(game), url = `http://127.0.0.1:${port}/`
-  servers.push(spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, `../games/tiny-tarmac-${game}`), stdio: 'ignore' }))
+  servers.push(spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, `../games/tiny/tiny-tarmac-${game}`), stdio: 'ignore' }))
   for (let n = 0; !await fetch(url).catch(() => null); n++) { if (n > 100) throw new Error(`${game} did not start`); await new Promise(done => setTimeout(done, 200)) }
   const page = await browser.newPage()
   page.on('pageerror', error => console.error(game, error.message))

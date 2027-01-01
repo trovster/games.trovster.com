@@ -15,6 +15,7 @@ import { homedir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
+const home = game => resolve(root, game.startsWith('tiny-') ? '../games/tiny' : '../games', game)
 
 /** Tiny Tarmac's racers, the boats and the planes are all listed and built the same way, in their first colours. */
 const tiny = (list, defs, file, model) => `await import('/src/style.css'); await document.fonts.load('italic 900 100px Barlow')
@@ -234,7 +235,7 @@ if (mode === 'pictures') {
 } else if (mode === 'models') {
   const [wanted, only] = rest, queue = Object.entries(GAMES).map(([game, how], i) => ({ game, port: 5290 + i, ...how })).filter(({ game }) => !wanted || game === wanted)
   await inTurn(queue, async ({ game, port, code, backwards, floats, error, stand, ...how }) => {
-    const url = `http://127.0.0.1:${port}/`, server = spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, '../games', game), stdio: 'ignore' })
+    const url = `http://127.0.0.1:${port}/`, server = spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: home(game), stdio: 'ignore' })
     try {
       for (let n = 0; !await fetch(url).catch(() => null); n++) { if (n > 100) throw new Error(`${game} did not start`); await new Promise(done => setTimeout(done, 200)) }
       const page = await browser.newPage(), folder = join(root, 'source/models/vehicles', game)
@@ -244,7 +245,7 @@ if (mode === 'pictures') {
       mkdirSync(folder, { recursive: true })
       for (const id of await page.evaluate(make, code)) if (!only || id === only) await save(folder, id, await page.evaluate(grab, { id, ...how }), { backwards, floats, error })
       if (stand) {
-        const doc = await io.read(resolve(root, '../games', game, stand))
+        const doc = await io.read(join(home(game), stand))
         await doc.transform(weld(), meshopt({ encoder: MeshoptEncoder, level: 'high' }))
         await io.write(join(folder, basename(stand)), doc)
       }

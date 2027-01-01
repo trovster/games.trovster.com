@@ -39,7 +39,7 @@ try {
     // The games ask for their fabrics and pictures from the top of their own site.
     await page.route(`${url}assets/**`, route => {
       const { pathname } = new URL(route.request().url())
-      const file = readdirSync(games).map(game => join(games, game, 'public', pathname)).find(existsSync)
+      const file = readdirSync(games).flatMap(game => game === 'tiny' ? readdirSync(join(games, game)).map(tiny => join(game, tiny)) : game).map(game => join(games, game, 'public', pathname)).find(existsSync)
       return file ? route.fulfill({ path: file }) : route.abort()
     })
     await page.goto(`${url}empty`)

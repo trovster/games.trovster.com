@@ -1,7 +1,7 @@
 // Puts the dots from a racing game's title screen down the left of its artwork:
 //   node scripts/dots.mjs [game…]    as source/img/games/<game>/artwork.webp, with its smaller copies
 // It starts from brand/artwork.webp in the game's folder, which has no dots, and takes their colour from its styles, so it can be run again.
-// Needs the games beside this folder, in ../games, Playwright's headless Chromium, ImageMagick, and npm i --no-save playwright-core
+// Needs the games beside this folder, in ../games/tiny, Playwright's headless Chromium, ImageMagick, and npm i --no-save playwright-core
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -15,7 +15,7 @@ const browser = await chromium.launch({ executablePath: join(cache, shell, 'chro
 const page = await browser.newPage({ viewport: { width: 1200, height: 600 }, deviceScaleFactor: 2 }) // the dots are the size they are on a title screen 1200 pixels wide
 
 for (const game of process.argv.length > 2 ? process.argv.slice(2) : GAMES) {
-  const folder = resolve(root, '../games', game), css = readFileSync(join(folder, 'src/style.css'), 'utf8')
+  const folder = resolve(root, '../games/tiny', game), css = readFileSync(join(folder, 'src/style.css'), 'utf8')
   const rule = css.match(/^\.title::before \{ (.*) \}$/m)?.[1], colour = rule?.match(/var\((--[\w-]+)\)/)?.[1], value = css.match(new RegExp(`${colour}: *(#[0-9a-f]+)`, 'i'))?.[1]
   if (!value) throw new Error(`${game} has no dots on its title screen`)
   await page.setContent(`<style>:root { ${colour}: ${value} } body { margin: 0; isolation: isolate } img { display: block; width: 1200px; height: 600px } .title::before { ${rule} z-index: 1 }</style><div class="title"><img src="data:image/webp;base64,${readFileSync(join(folder, 'brand/artwork.webp'), 'base64')}"></div>`)

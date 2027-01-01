@@ -1,5 +1,5 @@
 // Takes the parcels out of Tiny Tarmac: Night Sort, for the conveyor belt before the Arcade games: node scripts/parcels.mjs
-// Needs ../games/tiny-tarmac-night-sort beside this folder with its packages installed, Playwright's headless Chromium, and
+// Needs ../games/tiny/tiny-tarmac-night-sort beside this folder with its packages installed, Playwright's headless Chromium, and
 // npm i --no-save playwright-core
 // It saves eight of the game's sixteen, two in each colour and two with each shape, as source/models/parcels.glb.
 import { chromium } from 'playwright-core'
@@ -9,7 +9,7 @@ import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..'), url = 'http://127.0.0.1:5252/'
-const server = spawn('node', ['node_modules/.bin/vite', '--port', '5252', '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, '../games/tiny-tarmac-night-sort'), stdio: 'ignore' })
+const server = spawn('node', ['node_modules/.bin/vite', '--port', '5252', '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, '../games/tiny/tiny-tarmac-night-sort'), stdio: 'ignore' })
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
 const shell = readdirSync(cache).filter(d => d.startsWith('chromium_headless_shell-')).sort().at(-1)
 const browser = await chromium.launch({ executablePath: join(cache, shell, 'chrome-headless-shell-mac-arm64/chrome-headless-shell'), args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] })

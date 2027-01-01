@@ -1,7 +1,7 @@
-// Tiny Tarmac's logo, from ../games/tiny-tarmac/src/ui/logo.ts, without the truck, the lamppost and the tagline, as an SVG. It needs Barlow's black italic.
+// Tiny Tarmac's logo, from ../games/tiny/tiny-tarmac/src/ui/logo.ts, without the truck, the lamppost and the tagline, as an SVG. It needs Barlow's black italic.
 import { resolve } from 'node:path'
 
-const { LOGO } = await import(resolve(import.meta.dirname, '../../games/tiny-tarmac/src/ui/logo.ts'))
+const { LOGO } = await import(resolve(import.meta.dirname, '../../games/tiny/tiny-tarmac/src/ui/logo.ts'))
 export const lettering = LOGO
   .replace(/<g transform="translate\(560 27\)">.*?<\/g><path d="M868 196.*?\/>/s, '') // the white edges round the truck and the lamppost
   .replace(/<g transform="translate\(562 26\)">.*(?=<\/g><\/svg>)/s, '') // the truck, the lamppost and the tagline

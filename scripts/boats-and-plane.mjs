@@ -1,5 +1,5 @@
 // Takes the boats out of the Tiny Tides and the plane out of Tiny Turbulence, for the dividers before their games: node scripts/boats-and-plane.mjs
-// Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
+// Needs the games beside this folder, in ../games/tiny, with their packages installed, Playwright's headless Chromium, and
 // npm i --no-save playwright-core
 // It saves the red boat and the tug, in that order, as source/models/boats.glb, and the plane, without its parcels, as source/models/plane.glb.
 // The plane's propeller is named `prop`, and its blur `disc`, so that resources/js/truck.js can spin it.
@@ -9,7 +9,7 @@ import { homedir, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { createServer } from 'vite'
 
-const root = resolve(import.meta.dirname, '..'), games = resolve(root, '../games'), work = mkdtempSync(join(tmpdir(), 'boats-and-plane-'))
+const root = resolve(import.meta.dirname, '..'), games = resolve(root, '../games/tiny'), work = mkdtempSync(join(tmpdir(), 'boats-and-plane-'))
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
 const shell = readdirSync(cache).filter(d => d.startsWith('chromium_headless_shell-')).sort().at(-1)
 // All the games at once, sharing one copy of three.js, as in series-artwork.mjs.

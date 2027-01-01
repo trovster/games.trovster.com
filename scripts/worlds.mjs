@@ -1,7 +1,7 @@
 // Takes a picture of the world in each of Tiny Tarmac's originals and odd jobs, and in the Tiny Tides and the Tiny Turbulences:
 //   node scripts/worlds.mjs [game…]    as source/img/games/<game>/world.webp, with smaller copies for its srcset, and its outline in the game's Markdown file
 // A game with several worlds has them under Worlds (or Courses) instead, laid out like the Flat Out games' tracks: world-<name>.webp.
-// Needs the games beside this folder, in ../games, with their packages installed, Playwright's headless Chromium, and
+// Needs the games beside this folder, in ../games/tiny, with their packages installed, Playwright's headless Chromium, and
 // npm i --no-save playwright-core
 import { chromium } from 'playwright-core'
 import { spawn } from 'node:child_process'
@@ -176,7 +176,7 @@ if (queue.some(game => !GAMES[game])) throw new Error(`The games are ${names.joi
 
 const take = async game => {
   const port = 5280 + names.indexOf(game), url = `http://127.0.0.1:${port}/`
-  const server = spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, '../games', game), stdio: 'ignore' })
+  const server = spawn('node', ['node_modules/.bin/vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: resolve(root, '../games/tiny', game), stdio: 'ignore' })
   servers.push(server)
   for (let n = 0; !await fetch(url).catch(() => null); n++) { if (n > 100) throw new Error(`${game} did not start`); await new Promise(done => setTimeout(done, 200)) }
   const { worlds = [GAMES[game]] } = GAMES[game], about = join(root, `source/_games/${game}.md`)
