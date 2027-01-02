@@ -30,9 +30,9 @@ screenshots:
     - image: /img/games/george-and-the-dragon/screenshot-7.webp
       alt: "George lands a sword blow on the champion in Sunspire’s crowded arena."
     - image: /img/games/george-and-the-dragon/screenshot-8.webp
-      alt: "George shelters under a glowing stone arch as the dragon breathes fire across Cindermaw."
+      alt: "George jumps across the lava towards a cracked stone platform in Cindermaw’s ruined nave."
     - image: /img/games/george-and-the-dragon/screenshot-9.webp
-      alt: "The Home at last screen shows George back in Hearthwick after completing all 24 levels."
+      alt: "George lowers his sword as the red dragon recoils beneath the last bell in Cindermaw."
 enabled: true
 order: 92
 ---
@@ -54,5 +54,6 @@ slide, E to interact and R to roll back. Hold F to aim and release to attack. On
 you’ve met the smith, press 1 for the slingshot, 2 for the sword or 0 to let George
 choose.
 
-On phones and tablets, use the on-screen controls and tap the weapon name to switch.
+On phones and tablets, tap Run once, then hold a direction and ↑ for a long jump.
+Tap the weapon name to switch.
 The game saves in your browser and works offline after the first load.
